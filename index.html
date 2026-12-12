@@ -2430,5 +2430,13 @@ if(!standalone&&!get().no&&!get().done)setTimeout(()=>{if(!document.getElementBy
 // رابطٌ دائم في أسفل الصفحة الرئيسيّة
 if(!standalone)new MutationObserver(()=>{const a=document.querySelector('.abls');if(a&&!(a.nextElementSibling&&a.nextElementSibling.classList.contains('instl'))){const x=document.createElement('button');x.className='instl';x.textContent='ثبّت التطبيق على هاتفك';a.after(x)}}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
 })();</script>
+<script data-goatcounter="https://haqaib.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>(()=>{const ev=(p,t)=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,title:t,event:true})}catch(e){}};
+ // فتحٌ من الأيقونة بعد التثبيت
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)addEventListener('load',()=>setTimeout(()=>ev('app-open','فتح من التطبيق المثبّت'),1500));
+ addEventListener('appinstalled',()=>ev('installed','تثبيت التطبيق'));
+ // أيّ الحقائب تُفتح أكثر (بلا أيّ بيانات شخصيّة)
+ addEventListener('load',()=>{if(typeof window.bag==='function'){const o=window.bag;window.bag=function(i){try{const b=BAGS[i];if(b)ev('bag-'+b.id,'حقيبة: '+b.name)}catch(e){}return o.apply(this,arguments)}}});
+})();</script>
 </body>
 </html>
