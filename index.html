@@ -2391,5 +2391,45 @@ window.HF={hfData,hfHome,sum};
 
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<style>
+#inst{position:fixed;inset:auto 0 0 0;z-index:9999;padding:0 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+#inst .ib{pointer-events:auto;max-width:460px;margin:0 auto;background:#fffaf2;border:1px solid rgba(139,94,60,.3);border-radius:20px;box-shadow:0 10px 40px rgba(60,40,20,.18);padding:16px 16px 14px;text-align:center;direction:rtl;animation:instUp .35s ease-out}
+@keyframes instUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+#inst h4{margin:0 0 4px;font:700 21px "Amiri",serif;color:#2a241c}
+#inst p{margin:0 0 12px;font:500 14.5px/1.9 "Noto Naskh Arabic",serif;color:#5a4f40}
+#inst p svg{width:18px;height:18px;vertical-align:-4px;stroke:#8b5e3c;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin:0 2px}
+#inst .ibr{display:flex;gap:8px;justify-content:center}
+#inst button{font:600 15px "Noto Naskh Arabic",serif;border-radius:12px;padding:10px 18px;border:1px solid rgba(139,94,60,.35);background:none;color:#5a4f40}
+#inst button.go{background:#8b5e3c;border-color:#8b5e3c;color:#fffaf2}
+.instl{display:block;margin:10px auto 0;background:none;border:0;border-bottom:1px solid rgba(139,94,60,.4);color:#8b5e3c;font:500 13px "Noto Naskh Arabic",serif;padding:4px 2px}
+</style>
+<script>(()=>{
+const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+ android=/Android/.test(ua),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,
+ iosSafari=iOS&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|Line\/|WhatsApp|GSA\//.test(ua);
+let ev=null;const K='haqaib-inst';
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}},put=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const SH='<svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+function close(){const b=document.getElementById('inst');if(b)b.remove()}
+function show(force){if(standalone)return;const st=get();if(!force&&st.no&&Date.now()-st.no<7*864e5)return;close();
+ let body,btns;
+ if(ev){body='ثبّته على هاتفك… يفتح كتطبيق، ويعمل بلا إنترنت.';btns='<button class="go" data-i="go">تثبيت</button><button data-i="no">لاحقًا</button>'}
+ else if(iosSafari){body='اضغط زرّ المشاركة '+SH+' في أسفل Safari، ثم اختر «إضافة إلى الشاشة الرئيسية».';btns='<button class="go" data-i="no">فهمت</button>'}
+ else if(iOS){body='لتثبيته على هاتفك: افتح هذا الرابط في <b>Safari</b>، ثم «مشاركة» ← «إضافة إلى الشاشة الرئيسية».';btns='<button class="go" data-i="cp">نسخ الرابط</button><button data-i="no">لاحقًا</button>'}
+ else if(android){body='من قائمة المتصفّح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';btns='<button class="go" data-i="no">فهمت</button>'}
+ else{if(!force)return;body='افتح هذا الرابط من هاتفك لتثبيته عليه.';btns='<button class="go" data-i="cp">نسخ الرابط</button><button data-i="no">حسنًا</button>'}
+ const d=document.createElement('div');d.id='inst';d.innerHTML='<div class="ib"><h4>حقائب المسافر على هاتفك</h4><p>'+body+'</p><div class="ibr">'+btns+'</div></div>';document.body.appendChild(d)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!get().no||Date.now()-get().no>7*864e5)setTimeout(()=>show(),1200)});
+addEventListener('appinstalled',()=>{close();put({done:Date.now()})});
+document.addEventListener('click',async e=>{const b=e.target.closest('#inst [data-i],.instl');if(!b)return;e.stopPropagation();
+ if(b.classList.contains('instl'))return show(true);
+ const a=b.dataset.i;if(a==='go'&&ev){ev.prompt();try{await ev.userChoice}catch(x){}ev=null;close();return}
+ if(a==='cp'){try{await navigator.clipboard.writeText(location.href.split('#')[0]);b.textContent='نُسخ ✓';return}catch(x){}}
+ put({no:Date.now()});close()},true);
+// أوّل فتح: إن لم يصل حدث التثبيت (iPhone، أو متصفّحات أخرى) نعرض الإرشاد
+if(!standalone&&!get().no&&!get().done)setTimeout(()=>{if(!document.getElementById('inst')&&(iOS||android))show()},2500);
+// رابطٌ دائم في أسفل الصفحة الرئيسيّة
+if(!standalone)new MutationObserver(()=>{const a=document.querySelector('.abls');if(a&&!(a.nextElementSibling&&a.nextElementSibling.classList.contains('instl'))){const x=document.createElement('button');x.className='instl';x.textContent='ثبّت التطبيق على هاتفك';a.after(x)}}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
+})();</script>
 </body>
 </html>
