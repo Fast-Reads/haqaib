@@ -504,6 +504,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:url("data:im
 .ti.lvt.cu .n{background:var(--ac)!important;color:#f5efe3}
 .lvk{font:600 13px "Noto Naskh Arabic",sans-serif;color:var(--ac);border:1px solid rgba(var(--acr),.45);border-radius:99px;padding:3px 14px;margin-bottom:6px}
 .endc .big{margin:6px 0 4px}.endc .lvok{color:#2f7a4a;font-weight:600}
+.lki{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}/*LOCKSKIN*/
 .mus{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.35em;margin:4px 0}
 .mut{margin:0;text-align:center;font:700 1.45em/1.3 "Amiri",serif;color:var(--ac)}.mum{margin:0 0 .2em;text-align:center;font:500 12px "Noto Naskh Arabic",sans-serif;color:rgba(42,36,28,0.74)}
 .muh{margin:0;text-align:center;font:700 .82em/1.5 "Noto Naskh Arabic",sans-serif;color:var(--ac)}.muh small{display:block;font:500 11.5px "Noto Naskh Arabic",sans-serif;color:rgba(42,36,28,0.7)}
@@ -1817,10 +1818,10 @@ const LVB=['b13','b14','b12','b3','b8','b11'];BAGS.forEach(b=>{if(LVB.includes(b
 const nLv=t=>t.cards.filter(c=>isQ(c)||c.t==='sort'||c.t==='num').length;
 const lvSt=(sc,n)=>!n?3:sc>=n?3:sc/n>=.7?2:sc/n>=.5?1:0;
 function lvStars(t){const v=(S.lvd||{})[t.id];if(v!=null)return v;const r=S[t.id];return r&&r.last?lvSt(r.best||0,nLv(t)):-1}
-function lvLocked(bi,ti){return false;/*NOLOCK*/const b=BAGS[bi];return !!(b&&b.lv&&ROAD==null&&ti>0&&lvStars(b.titles[ti-1])<1)}
-function lvList(i){const b=BAGS[i],T=b.titles,ss=T.map(lvStars),open=T.map(()=>true),cur=open.findIndex((o,j)=>o&&ss[j]<1),done=ss.filter(s=>s>=1).length;
+function lvLocked(bi,ti){const b=BAGS[bi];return !!(b&&b.lv&&ROAD==null&&ti>0&&lvStars(b.titles[ti-1])<1)}
+function lvList(i){const b=BAGS[i],T=b.titles,ss=T.map(lvStars),open=T.map((_,j)=>j===0||ss[j-1]>=1),cur=open.findIndex((o,j)=>o&&ss[j]<1),done=ss.filter(s=>s>=1).length;
  return `<div class="lvh2"><b>${ar(done)}</b> من ${ar(T.length)} مستويات اجتزتَها<div class="slbar"><i style="width:${done/T.length*100}%"></i></div></div>`+T.map((t,j)=>{const s=ss[j],op=open[j];
-  return `<button class="ti lvt${op?'':' lk'}${j===cur?' cu':''}" data-play="${i}.${j}"><span class="n">${op?(s>=1?'✓':ar(j+1)):'🔒'}</span><span><h3>${t.name}</h3><p>${op?(s>=0?`<span class="stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span>`:(j===cur?'ابدأ من هنا':'')):'يُفتح بعد «'+T[j-1].name+'»'}</p></span></button>`}).join('')}
+  return `<button class="ti lvt${op?'':' lk'}${j===cur?' cu':''}" data-play="${i}.${j}"><span class="n">${op?(s>=1?'✓':ar(j+1)):'<svg class="lki" viewBox="0 0 24 24" aria-label="مقفل"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</span><span><h3>${t.name}</h3><p>${op?(s>=0?`<span class="stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span>`:(j===cur?'ابدأ من هنا':'')):'يُفتح بعد «'+T[j-1].name+'»'}</p></span></button>`}).join('')}
 function treeHTML(){const n=(x,c)=>`<span class="trn${c?' '+c:''}">${x}</span>`,l=x=>`<span class="trl">${x}</span>`;
  return `<span class="kind">شجرة الأنبياء</span><div class="tr">${n('نوح')}<i class="trv dot"></i>${n('إبراهيم','mn')}<i class="trv"></i>
  <div class="trsp"><div class="trc"><i class="trv"></i>${n('إسماعيل')}<i class="trv dot"></i>${n('محمّد ﷺ','mn')}</div><div class="trc"><i class="trv"></i>${n('إسحاق')}<i class="trv"></i>${n('يعقوب')}<i class="trv"></i>${n('يوسف')}</div></div>
@@ -2056,7 +2057,7 @@ function end(){
  if(rb){document.getElementById('endin').innerHTML=`<div class="endc pop"><h2 class="rvh">${t.name}</h2><p>لا تنسَ عملَ اليوم.</p><button class="cta" data-rand="${G.bi}">آيةٌ أخرى</button><button class="ghost" data-home>إلى الحقائب</button></div>`;return}
  const LB=BAGS[G.bi];if(!G.daily&&!G.mix&&LB&&LB.lv&&G.ti!=null&&LB.titles[G.ti]&&LB.titles[G.ti].id===t.id){const n2=nLv(t),s2=lvSt(G.sc,n2),pv=lvStars(t);S.lvd=S.lvd||{};S.lvd[t.id]=Math.max(s2,pv);save();
   const nx=LB.titles[G.ti+1],pass=Math.max(s2,pv)>=1,newly=s2>=1&&pv<1&&nx;
-  document.getElementById('endin').innerHTML=`<div class="endc pop"><span class="lvk">المستوى ${ar(G.ti+1)} من ${ar(LB.titles.length)}</span><h2 class="rvh">${t.name}</h2><div class="big">${'★'.repeat(s2)}${'☆'.repeat(3-s2)}</div>${n2?`<p>أصبتَ ${ar(G.sc)} من ${ar(n2)}</p>`:''}<p${pass?' class="lvok"':''}>${s2<1?(pv>=1?'نجحتَ فيه من قبل':'جرّب مرّةً أخرى لتجمع نجومه… أو أكمل'):nx?'وبعده العنوان التالي':'أتممتَ الحقيبة كلّها… ما شاء الله'}</p>${nx?`<button class="cta" data-play="${G.bi}.${G.ti+1}">التالي: ${nx.name} ←</button>`:''}<button class="${nx?'ghost':'cta'}" data-again>${s2>=3?'من جديد ↺':s2>=1?'حاول بثلاث نجوم ↺':'حاول من جديد ↺'}</button><button class="ghost" data-bag="${G.bi}">خريطة الحقيبة</button></div>`;return}
+  document.getElementById('endin').innerHTML=`<div class="endc pop"><span class="lvk">المستوى ${ar(G.ti+1)} من ${ar(LB.titles.length)}</span><h2 class="rvh">${t.name}</h2><div class="big">${'★'.repeat(s2)}${'☆'.repeat(3-s2)}</div>${n2?`<p>أصبتَ ${ar(G.sc)} من ${ar(n2)}</p>`:''}<p${pass?' class="lvok"':''}>${s2<1?(pv>=1?'نجحتَ فيه من قبل… والمستوى التالي مفتوح':'تحتاج نصف الأسئلة على الأقلّ لتفتح المستوى التالي'):newly?'فُتح المستوى التالي':nx?'المستوى التالي مفتوح':'أتممتَ الحقيبة كلّها… ما شاء الله'}</p>${pass&&nx?`<button class="cta" data-play="${G.bi}.${G.ti+1}">التالي: ${nx.name} ←</button>`:''}<button class="${pass&&nx?'ghost':'cta'}" data-again>${s2>=3?'من جديد ↺':s2>=1?'حاول بثلاث نجوم ↺':'حاول من جديد ↺'}</button><button class="ghost" data-bag="${G.bi}">خريطة الحقيبة</button></div>`;return}
  const missed=games.some(i=>G.ans[i]===false);
  document.getElementById('endin').innerHTML=`<div class="endc pop"><h2 class="rvh">${G.daily?'زادُ اليوم':t.name}</h2>
  <p>${G.daily?'نلقاك غدًا بزادٍ جديد.':!games.length?(t.cards.some(c=>c.t==='dua')?(BAGS[G.bi].titles[G.ti+1]?'اللهمّ تقبّل… وبعدها أدعيةٌ أخرى.':'اللهمّ تقبّل. أتممتَ الأدعية كلّها.'):(BAGS[G.bi]&&BAGS[G.bi].titles[G.ti+1]?'وللحديث بقيّة…':(BAGS[G.bi]&&BAGS[G.bi].id==='b8'?'اللهمّ إنّا نسألك الفردوس.':'تمّت. تقبّل الله منك.'))):missed?'ما فاتك ينتظرك في «المراجعة»… متى شئت.':'وما عرفتَه سيظهر في «المراجعة» بعد أيّام… ليبقى.'}</p>
