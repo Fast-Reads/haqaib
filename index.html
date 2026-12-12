@@ -1208,7 +1208,7 @@ function home(){stop();ROAD=null;setAc(null);
  <button class="rdb" data-road><span><b>طريق المسافر</b><small>${roadAt()>=roadList().length?'أتممتَ الطريق':'المحطّة '+ar(roadAt()+1)+' من '+ar(roadList().length)}، وفي آخره امتحان</small></span><i style="--p:${roadAt()/roadList().length*100}%"></i></button>
  ${!S.showRv?'':(n=>n?`<button class="rvp" data-review>مراجعة ما قد تنساه <em>${ar(n)}</em></button>`:`<p class="rv0">المراجعة: لا شيء ينتظرك اليوم</p>`)(reviewCount())}
  <div class="bags">${BAGS.map((b,i)=>`<button class="bagc" data-bag="${i}" style="--c:${b.color}"><span class="ic"><svg viewBox="0 0 64 64"><use href="#bagL"/></svg></span><span class="bn">${b.name}</span>${BSUB[b.id]?`<small class="bsub">${BSUB[b.id]}</small>`:''}</button>`).join('')}</div>
- <div class="abls"><button class="abl" data-about>لماذا «حقائب المسافر»؟</button></div></section>`}
+ <div class="abls"><button class="abl" data-about>قبل أن تسافر</button></div></section>`}
 
 const EMO={s1:'🔑📖',s2:'🐄❓❓❓',s12:'✨☀️🌙🕳️',s18:'⛰️🐕💤',s19:'🌴💧',s27:'🐜🐦👑',s29:'🕸️🏠',s33:'⛺️🌬️',s57:'⚙️🔩',s67:'🌌🐦💧',s105:'🐘🐦🪨',s108:'🏞️🥛✨',s112:'☝️⅓'};
 const EMOR={s1:'مفتاح الكتاب: بها يُفتتح المصحف',s2:'بقرةٌ… وأسئلةٌ كثيرة من بني إسرائيل',s12:'أحد عشر كوكبًا، والشمس والقمر… والبئر',s18:'فتيةٌ في كهف… ﴿وكلبُهم باسطٌ ذراعيه﴾… وناموا سنين',s19:'﴿وهزّي إليكِ بجذع النخلة﴾… ﴿قد جعل ربّكِ تحتكِ سريًّا﴾',s27:'نملةٌ، وهدهد، وملكة سبأ',s29:'﴿وإنّ أوهنَ البيوت لبيتُ العنكبوت﴾',s33:'معسكر الأحزاب… وريحٌ أرسلها الله عليهم',s57:'﴿وأنزلنا الحديد فيه بأسٌ شديد﴾',s67:'السماء، و﴿الطير صافّات﴾، و﴿ماءٍ معين﴾',s105:'فيلٌ، وطيرٌ أبابيل، وحجارةٌ من سجّيل',s108:'نهرٌ في الجنّة… حوضٌ ماؤه أبيض من اللبن',s112:'﴿قل هو الله أحد﴾… وتعدل ثلث القرآن'};
@@ -1936,10 +1936,10 @@ const ABOUT=[['q','«كُن في الدنيا كأنّك غريبٌ أو عاب�
  ['b','خُذ حقيبةً واحدة اليوم. والطريق يُكمل الباقي.'],
  ['e','وإن كان عندك اقتراح، أو تصحيح، أو فكرة لحقيبةٍ جديدة… فالحقائب تتّسع.']];
 function about(){stop();ROAD=null;
- app.innerHTML=`<section class="scr open pop abp"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button></div><h2 class="bn">لماذا «حقائب المسافر»؟</h2>
+ app.innerHTML=`<section class="scr open pop abp"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button></div><h2 class="bn">قبل أن تسافر</h2>
  ${ABOUT.map(l=>typeof l==='string'?`<p>${l}</p>`:l[0]==='q'?`<blockquote>${l[1]}<small>${l[2]}</small></blockquote>`:l[0]==='s'?`<p class="abs">${l[1]}<small>${l[2]}</small></p>`:l[0]==='b'?`<p class="abb">${l[1]}</p>`:`<p class="abe">${l[1]}</p>`).join('')}
  <button class="cta" data-home>إلى الحقائب</button><button class="ghost" data-absh>شارك هذه الكلمة ↗</button></section>`;window.scrollTo(0,0)}
-function aboutShare(){shareTxt('لماذا «حقائب المسافر»؟\n\n'+ABOUT.map(l=>typeof l==='string'?l:l[0]==='q'?l[1]+' ('+l[2]+')':l[1]).join('\n\n')+'\n\n'+APPURL)}
+function aboutShare(){shareTxt('«حقائب المسافر»… قبل أن تسافر\n\n'+ABOUT.map(l=>typeof l==='string'?l:l[0]==='q'?l[1]+' ('+l[2]+')':l[1]).join('\n\n')+'\n\n'+APPURL)}
 function reviewCount(){return srsDue(new Set(),999).length+(chkCard()?1:0)}
 function startReview(){const ck=chkCard(),due=srsDue(new Set(),10);if(!ck&&!due.length){toast('لا شيء ينتظر المراجعة الآن');return}
  run({id:'_rev',name:'مراجعة',_rev:1,cards:[...(ck?[ck]:[]),...due]},{rev:true,bi:0})}
