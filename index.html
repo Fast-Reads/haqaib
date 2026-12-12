@@ -685,6 +685,9 @@ body{font-family:"Noto Naskh Arabic",serif}
 .hpg i::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:var(--p);background:var(--ac)}
 .rv0{margin:-6px auto 14px;text-align:center;font:500 12px "Noto Naskh Arabic",serif;color:#9a8b70}
 .abls{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:22px}
+.hlinks{display:flex;justify-content:center;align-items:flex-start;gap:26px;margin-top:12px}
+.hlinks .hpg{margin:0}
+.hlk{background:none;border:0;padding:4px 2px 0;font:600 15px "Noto Naskh Arabic",serif;color:var(--ac);border-bottom:2px solid rgba(var(--acr),.18);padding-bottom:5px}
 .abls .abl{margin:0}
 .trp .tpbig{text-align:center;margin:6px 0 10px}
 .trp .tpbig b{display:block;font:700 46px/1.1 "Amiri",serif;color:var(--ac)}
@@ -1191,7 +1194,7 @@ function tripShare(){const P=prog(),top=P.L.filter(x=>!x.u&&x.d).sort((a,b)=>b.d
  shareTxt(`«حقائب المسافر»… أين وصلتُ:\n\nأتممتُ ${ar(P.d)} من ${ar(P.n)} عنوانًا (${ar(P.p)}٪)`+(P.hz&&P.hz.ay?`\nوحفظتُ ${ar(P.hz.ay)} آيةً من سورة ${P.hz.name}`:'')+(top?`\nوأكثر حقيبةٍ قطعتُها: «${top.b.name}» (${ar(top.d)} من ${ar(top.n)})`:'')+`\n\nوأنت… أين وصلت؟\n${APPURL}`)}
 addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-hftg]')){S.showHf=e.target.checked;save();toast(S.showHf?'سيظهر الحفظ في الصفحة الرئيسيّة':'أُخفي الحفظ من الصفحة الرئيسيّة')}if(e.target.matches&&e.target.matches('[data-rvtg]')){S.showRv=e.target.checked;save();toast(S.showRv?'ستظهر المراجعة في الصفحة الرئيسيّة':'أُخفيت المراجعة من الصفحة الرئيسيّة')}});
 function learn(){stop();ROAD=null;setAc(null);
- app.innerHTML=`<section class="scr open pop abp lrn"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button></div><h2 class="bn">ماذا ستتعلّم؟</h2>
+ app.innerHTML=`<section class="scr open pop abp lrn"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button></div><h2 class="bn">ماذا في الحقائب؟</h2>
  <p class="lrin">في كلّ حقيبةٍ قصصٌ قصيرة وأسئلة… وهذا ما تخرج به منها:</p>
  ${BAGS.map((b,i)=>LEARN[b.id]?`<button class="lrr" data-bag="${i}"><b>${b.name}</b><span>${LEARN[b.id]}</span></button>`:'').join('')}
  <h3 class="lrh">وكيف يبقى معك؟</h3>
@@ -1199,12 +1202,12 @@ function learn(){stop();ROAD=null;setAc(null);
  </section>`;window.scrollTo(0,0)}
 function home(){stop();ROAD=null;setAc(null);
  const meta=b=>b.kind==='prizes'?`${ar(b.items.length)} جائزة`:(b.titles.length===0?'قريبًا':b.titles.length===1?'عنوان واحد':`${ar(b.titles.length)} عناوين`);
- app.innerHTML=`<section class="scr home pop"><div class="hd"><span class="orn2"></span><h1>حقائب المسافر</h1><p class="tag">قصصٌ قصيرة… وزادٌ يبقى</p>${progLine()}</div>
+ app.innerHTML=`<section class="scr home pop"><div class="hd"><span class="orn2"></span><h1>حقائب المسافر</h1><p class="tag">قصصٌ قصيرة… وزادٌ يبقى</p><div class="hlinks">${progLine()}<button class="hlk" data-learn>ماذا في الحقائب؟</button></div></div>
  <button class="dly" data-daily><span class="dl">زادُ اليوم</span><span class="dp"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></button>
  <button class="rdb" data-road><span><b>طريق المسافر</b><small>${roadAt()>=roadList().length?'أتممتَ الطريق':'المحطّة '+ar(roadAt()+1)+' من '+ar(roadList().length)}، وفي آخره امتحان</small></span><i style="--p:${roadAt()/roadList().length*100}%"></i></button>
  ${!S.showRv?'':(n=>n?`<button class="rvp" data-review>مراجعة ما قد تنساه <em>${ar(n)}</em></button>`:`<p class="rv0">المراجعة: لا شيء ينتظرك اليوم</p>`)(reviewCount())}
  <div class="bags">${BAGS.map((b,i)=>`<button class="bagc" data-bag="${i}" style="--c:${b.color}"><span class="ic"><svg viewBox="0 0 64 64"><use href="#bagL"/></svg></span><span class="bn">${b.name}</span>${BSUB[b.id]?`<small class="bsub">${BSUB[b.id]}</small>`:''}</button>`).join('')}</div>
- <div class="abls"><button class="abl" data-learn>ماذا ستتعلّم؟</button><button class="abl" data-about>لماذا «حقائب المسافر»؟</button></div></section>`}
+ <div class="abls"><button class="abl" data-about>لماذا «حقائب المسافر»؟</button></div></section>`}
 
 const EMO={s1:'🔑📖',s2:'🐄❓❓❓',s12:'✨☀️🌙🕳️',s18:'⛰️🐕💤',s19:'🌴💧',s27:'🐜🐦👑',s29:'🕸️🏠',s33:'⛺️🌬️',s57:'⚙️🔩',s67:'🌌🐦💧',s105:'🐘🐦🪨',s108:'🏞️🥛✨',s112:'☝️⅓'};
 const EMOR={s1:'مفتاح الكتاب: بها يُفتتح المصحف',s2:'بقرةٌ… وأسئلةٌ كثيرة من بني إسرائيل',s12:'أحد عشر كوكبًا، والشمس والقمر… والبئر',s18:'فتيةٌ في كهف… ﴿وكلبُهم باسطٌ ذراعيه﴾… وناموا سنين',s19:'﴿وهزّي إليكِ بجذع النخلة﴾… ﴿قد جعل ربّكِ تحتكِ سريًّا﴾',s27:'نملةٌ، وهدهد، وملكة سبأ',s29:'﴿وإنّ أوهنَ البيوت لبيتُ العنكبوت﴾',s33:'معسكر الأحزاب… وريحٌ أرسلها الله عليهم',s57:'﴿وأنزلنا الحديد فيه بأسٌ شديد﴾',s67:'السماء، و﴿الطير صافّات﴾، و﴿ماءٍ معين﴾',s105:'فيلٌ، وطيرٌ أبابيل، وحجارةٌ من سجّيل',s108:'نهرٌ في الجنّة… حوضٌ ماؤه أبيض من اللبن',s112:'﴿قل هو الله أحد﴾… وتعدل ثلث القرآن'};
