@@ -2476,7 +2476,7 @@ const css=`.sty{position:fixed;inset:0;z-index:60;display:flex;flex-direction:co
 .sty .rev{margin:0}
 .stl{margin:0;text-align:center;font:700 23px/1.8 "Amiri",serif;color:#2a241c}
 .stend{display:grid;gap:0}
-.stnav{display:flex;gap:10px;align-items:stretch;padding-top:10px}
+.stnav{display:none!important}
 .stnav .cta,.stnav .ghost{margin:0}
 .stnav .ghost{flex:0 0 34%}.stnav .cta{flex:1}
 .stnav .cta.off{opacity:.35}
@@ -2525,7 +2525,7 @@ function key(e){const k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest
 const canScroll=(box,d)=>d>0?box.scrollTop+box.clientHeight<box.scrollHeight-2:box.scrollTop>2;
 /* k: هل كان المحتوى قابلًا للتمرير لحظة بدء السحب؟ حتى لا يقلب سحبٌ واحد المشهدَ بعد أن مرّره إلى آخره */
 const edge=()=>{const box=ov.querySelector('.stc');return {1:canScroll(box,1),'-1':canScroll(box,-1)}};
-function swipe(dx,dy,t,k){if(t&&t.closest&&t.closest('button'))return;
+function swipe(dx,dy,t,k){
  if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)*1.2){const d=dy<0?1:-1;if(!k[d])go(d)}
  else if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2)go(dx<0?1:-1)}
 function open(){if(ov)return;const s=ld();cur=s.i&&!s.done&&s.i<SC.length?s.i:0;ans={};dir='fw';
@@ -2541,7 +2541,7 @@ function open(){if(ov)return;const s=ld();cur=s.i&&!s.done&&s.i<SC.length?s.i:0;
  ov.addEventListener('touchend',e=>{if(!p0)return;const t=e.changedTouches[0];swipe(t.clientX-p0.x,t.clientY-p0.y,e.target,p0.k);p0=null},{passive:true});
  let m0=null;
  ov.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')m0={x:e.clientX,y:e.clientY,k:edge()}});
- ov.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&m0&&!(getSelection&&String(getSelection()).length))swipe(e.clientX-m0.x,e.clientY-m0.y,e.target,m0.k);m0=null});
+ ov.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&m0){const dx=e.clientX-m0.x,dy=e.clientY-m0.y,sl=getSelection?String(getSelection()):'';if(!sl.length||(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)*1.2)){if(sl.length)getSelection().removeAllRanges();swipe(dx,dy,e.target,m0.k)}}m0=null});
  ov.addEventListener('wheel',e=>{const box=ov.querySelector('.stc'),d=e.deltaY>0?1:-1;if(Math.abs(e.deltaY)<25||canScroll(box,d))return;const now=Date.now();if(now-wt<800){wt=now;return}wt=now;go(d)},{passive:true});
  ov.addEventListener('click',e=>{const t=e.target;
   if(t.closest('[data-stx]'))return close();
@@ -2700,7 +2700,7 @@ const css=`.hj .hjgw{border-bottom:1.5px dotted rgba(var(--acr),.75);cursor:poin
 .hjstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hjstats div{padding:10px;border-radius:12px;background:#fbf7ee;border:1px solid #e2d8c4;text-align:center}
 .hjstats b{display:block;font:700 26px/1.2 "Amiri",serif;color:var(--ac)}.hjstats span{font:500 12px "Noto Naskh Arabic",serif;color:#7a6e5c}
-.hjnav{display:flex;gap:10px;padding-top:8px}
+.hjnav{display:none!important}
 .hjnav .cta,.hjnav .ghost{margin:0}
 .hjnav .ghost{flex:0 0 34%}.hjnav .cta{flex:1}
 .hjnav .cta.off{opacity:.35}
@@ -2770,7 +2770,7 @@ function glPop(k){const g=HGL[k];if(typeof gwPop==='function')gwPop(g[1],g[2],g[
 function body(c,i){
  const tail=`${c.y?`<p class="hjp">${c.y}</p>`:''}${c.z?`<p class="hjp sm">${c.z}</p>`:''}${c.n?`<p class="hjnote">${c.n}</p>`:''}`;
  const br=bridge(i);
- if(!c.k)return `${br}<h3 class="hjh">${c.h}</h3><p class="hjp">${c.x}</p>${c.hd?`<p class="hjhd">«${c.hd}»</p>`:''}${c.st?`<div class="hjst"><b>${c.st[0]}</b><span>${c.st[1]}</span></div>`:''}${c.v?aya(c.v):''}${tail}${c.pl?`<p class="hjp sm">تمرّ الرحلة بسبعة أقسام، بالترتيب:</p>${plist()}<p class="gwh hjgwh">الكلمات المنقَّط تحتها… اضغطها لمعناها</p>`:''}${gift(c)}${src(c)}`;
+ if(!c.k)return `${br}<h3 class="hjh">${c.h}</h3><p class="hjp">${c.x}</p>${c.hd?`<p class="hjhd">«${c.hd}»</p>`:''}${c.st?`<div class="hjst"><b>${c.st[0]}</b><span>${c.st[1]}</span></div>`:''}${c.v?aya(c.v):''}${tail}${c.pl?`<p class="hjp sm">تمرّ الرحلة بسبعة أقسام، بالترتيب:</p>${plist()}`:''}${gift(c)}${src(c)}`;
  if(c.k==='mv')return `${br}<span class="hjk">على الطريق</span><h3 class="hjh">${c.h}</h3><div class="hjmap hjmapc">${mapSvg()}</div><p class="hjp">${c.x}</p>`;
  if(c.k==='p'){const a=ans[i];return `${br}<span class="hjk">توقّع</span><p class="hjq">${c.q}</p>${opts(c,i)}${a==null?'':`<div class="rev ${a===c.a?'ok':'no'}"><b>${a===c.a?'توقّعتَ صحيحًا':'ليس هذا… بل الأخضر'}</b></div><p class="hjp">${c.x}</p>${c.hd?`<p class="hjhd">«${c.hd}»</p>`:''}${c.v?aya(c.v):''}${tail}${gift(c)}${src(c)}`}`}
  if(c.k==='o'){const d=ord[i]||[],sh=shuf(i),fin=d.length===c.o.length;return `<h3 class="hjh">${c.h}</h3><p class="hjq">${c.q}</p><div class="hjord">${sh.map(k=>{const p=d.indexOf(k);return `<button data-hjord="${k}" class="${p>=0?'ok':''}"${p>=0?' disabled':''}>${p>=0?`<b>${ar(p+1)}</b> `:''}${c.o[k]}</button>`}).join('')}</div>${fin?`<div class="rev ok"><b>${(c._miss||0)===0?'رتّبتها كلّها من أوّل مرّة':'رتّبتها · أخطأتَ '+ar(c._miss)+' '+(c._miss===1?'مرّة':'مرّات')}</b></div>`:''}`}
@@ -2807,7 +2807,7 @@ function key(e){const k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest
  else if(k==='ArrowRight'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();go(-1)}}
 const canScroll=(box,d)=>d>0?box.scrollTop+box.clientHeight<box.scrollHeight-2:box.scrollTop>2;
 const edge=()=>{const box=ov.querySelector('.hjc');return {1:canScroll(box,1),'-1':canScroll(box,-1)}};
-function swipe(dx,dy,t,k){if(t&&t.closest&&(t.closest('button')||t.closest('.hjsheet')))return;
+function swipe(dx,dy,t,k){if(t&&t.closest&&t.closest('.hjsheet'))return;
  if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)*1.2){const d=dy<0?1:-1;if(!k[d])go(d)}
  else if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2)go(dx<0?1:-1)}
 function open(){if(ov)return;const s=ld();cur=s.i&&!s.done&&s.i<SC.length?s.i:0;ans={};ord={};dir='fw';rlen=0;SC.forEach(c=>{delete c._sh;delete c._miss});
@@ -2823,7 +2823,7 @@ function open(){if(ov)return;const s=ld();cur=s.i&&!s.done&&s.i<SC.length?s.i:0;
  ov.addEventListener('touchend',e=>{if(!p0)return;const t=e.changedTouches[0];if(!ov.querySelector('.hjsheet'))swipe(t.clientX-p0.x,t.clientY-p0.y,e.target,p0.k);p0=null},{passive:true});
  let m0=null;
  ov.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')m0={x:e.clientX,y:e.clientY,k:edge()}});
- ov.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&m0&&!ov.querySelector('.hjsheet')&&!(getSelection&&String(getSelection()).length))swipe(e.clientX-m0.x,e.clientY-m0.y,e.target,m0.k);m0=null});
+ ov.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&m0&&!ov.querySelector('.hjsheet')){const dx=e.clientX-m0.x,dy=e.clientY-m0.y,sl=getSelection?String(getSelection()):'';if(!sl.length||(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)*1.2)){if(sl.length)getSelection().removeAllRanges();swipe(dx,dy,e.target,m0.k)}}m0=null});
  ov.addEventListener('wheel',e=>{if(ov.querySelector('.hjsheet'))return;const box=ov.querySelector('.hjc'),d=e.deltaY>0?1:-1;if(Math.abs(e.deltaY)<25||canScroll(box,d))return;const now=Date.now();if(now-wt<800){wt=now;return}wt=now;go(d)},{passive:true});
  ov.addEventListener('click',e=>{const t=e.target;
   const gw=t.closest('.hjgw');if(gw){glPop(+gw.dataset.g);return}
@@ -2966,7 +2966,7 @@ const css=`.md .mdgw{border-bottom:1.5px dotted rgba(var(--acr),.75);cursor:poin
 .mdstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mdstats div{padding:10px;border-radius:12px;background:#fbf7ee;border:1px solid #e2d8c4;text-align:center}
 .mdstats b{display:block;font:700 26px/1.2 "Amiri",serif;color:var(--ac)}.mdstats span{font:500 12px "Noto Naskh Arabic",serif;color:#7a6e5c}
-.mdnav{display:flex;gap:10px;padding-top:8px}
+.mdnav{display:none!important}
 .mdnav .cta,.mdnav .ghost{margin:0}
 .mdnav .ghost{flex:0 0 34%}.mdnav .cta{flex:1}
 .mdnav .cta.off{opacity:.35}
@@ -3020,7 +3020,7 @@ function glPop(k){const g=HGL[k];if(typeof gwPop==='function')gwPop(g[1],g[2],g[
 function body(c,i){
  const tail=`${c.y?`<p class="mdp">${c.y}</p>`:''}${c.z?`<p class="mdp sm">${c.z}</p>`:''}${c.n?`<p class="mdnote">${c.n}</p>`:''}`;
  const br=bridge(i);
- if(!c.k)return `${br}<h3 class="mdh">${c.h}</h3><p class="mdp">${c.x}</p>${c.hd?`<p class="mdhd">«${c.hd}»</p>`:''}${c.st?`<div class="mdst"><b>${c.st[0]}</b><span>${c.st[1]}</span></div>`:''}${c.v?aya(c.v):''}${tail}${c.pl?`<p class="mdp sm">تمرّ القصّة بستّة أقسام، بالترتيب:</p>${plist()}<p class="gwh mdgwh">الكلمات المنقَّط تحتها… اضغطها لمعناها</p>`:''}${gift(c)}${src(c)}`;
+ if(!c.k)return `${br}<h3 class="mdh">${c.h}</h3><p class="mdp">${c.x}</p>${c.hd?`<p class="mdhd">«${c.hd}»</p>`:''}${c.st?`<div class="mdst"><b>${c.st[0]}</b><span>${c.st[1]}</span></div>`:''}${c.v?aya(c.v):''}${tail}${c.pl?`<p class="mdp sm">تمرّ القصّة بستّة أقسام، بالترتيب:</p>${plist()}`:''}${gift(c)}${src(c)}`;
 
  if(c.k==='p'){const a=ans[i];return `${br}<span class="mdk">توقّع</span><p class="mdq">${c.q}</p>${opts(c,i)}${a==null?'':`<div class="rev ${a===c.a?'ok':'no'}"><b>${a===c.a?'توقّعتَ صحيحًا':'ليس هذا… بل الأخضر'}</b></div><p class="mdp">${c.x}</p>${c.hd?`<p class="mdhd">«${c.hd}»</p>`:''}${c.v?aya(c.v):''}${tail}${gift(c)}${src(c)}`}`}
  if(c.k==='o'){const d=ord[i]||[],sh=shuf(i),fin=d.length===c.o.length;return `<h3 class="mdh">${c.h}</h3><p class="mdq">${c.q}</p><div class="mdord">${sh.map(k=>{const p=d.indexOf(k);return `<button data-mdord="${k}" class="${p>=0?'ok':''}"${p>=0?' disabled':''}>${p>=0?`<b>${ar(p+1)}</b> `:''}${c.o[k]}</button>`}).join('')}</div>${fin?`<div class="rev ok"><b>${(c._miss||0)===0?'رتّبتها كلّها من أوّل مرّة':'رتّبتها · أخطأتَ '+ar(c._miss)+' '+(c._miss===1?'مرّة':'مرّات')}</b></div>`:''}`}
@@ -3057,7 +3057,7 @@ function key(e){const k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest
  else if(k==='ArrowRight'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();go(-1)}}
 const canScroll=(box,d)=>d>0?box.scrollTop+box.clientHeight<box.scrollHeight-2:box.scrollTop>2;
 const edge=()=>{const box=ov.querySelector('.mdc');return {1:canScroll(box,1),'-1':canScroll(box,-1)}};
-function swipe(dx,dy,t,k){if(t&&t.closest&&(t.closest('button')||t.closest('.mdsheet')))return;
+function swipe(dx,dy,t,k){if(t&&t.closest&&t.closest('.mdsheet'))return;
  if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)*1.2){const d=dy<0?1:-1;if(!k[d])go(d)}
  else if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2)go(dx<0?1:-1)}
 function open(){if(ov)return;const s=ld();cur=s.i&&!s.done&&s.i<SC.length?s.i:0;ans={};ord={};dir='fw';rlen=0;SC.forEach(c=>{delete c._sh;delete c._miss});
@@ -3073,7 +3073,7 @@ function open(){if(ov)return;const s=ld();cur=s.i&&!s.done&&s.i<SC.length?s.i:0;
  ov.addEventListener('touchend',e=>{if(!p0)return;const t=e.changedTouches[0];if(!ov.querySelector('.mdsheet'))swipe(t.clientX-p0.x,t.clientY-p0.y,e.target,p0.k);p0=null},{passive:true});
  let m0=null;
  ov.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')m0={x:e.clientX,y:e.clientY,k:edge()}});
- ov.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&m0&&!ov.querySelector('.mdsheet')&&!(getSelection&&String(getSelection()).length))swipe(e.clientX-m0.x,e.clientY-m0.y,e.target,m0.k);m0=null});
+ ov.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&m0&&!ov.querySelector('.mdsheet')){const dx=e.clientX-m0.x,dy=e.clientY-m0.y,sl=getSelection?String(getSelection()):'';if(!sl.length||(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)*1.2)){if(sl.length)getSelection().removeAllRanges();swipe(dx,dy,e.target,m0.k)}}m0=null});
  ov.addEventListener('wheel',e=>{if(ov.querySelector('.mdsheet'))return;const box=ov.querySelector('.mdc'),d=e.deltaY>0?1:-1;if(Math.abs(e.deltaY)<25||canScroll(box,d))return;const now=Date.now();if(now-wt<800){wt=now;return}wt=now;go(d)},{passive:true});
  ov.addEventListener('click',e=>{const t=e.target;
   const gw=t.closest('.mdgw');if(gw){glPop(+gw.dataset.g);return}
