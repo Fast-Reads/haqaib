@@ -2631,7 +2631,8 @@ const css=`.hj .hjgw{border-bottom:1.5px dotted rgba(var(--acr),.75);cursor:poin
 @keyframes hjbump{40%{transform:scale(1.15)}}
 .hjw{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;padding:6px 20px max(14px,env(safe-area-inset-bottom))}
 .hjmap{position:relative;flex:none;margin:4px 0 0}
-.hjmap svg{direction:ltr;display:block;width:100%;height:auto;max-height:22vh}
+.hjmap svg{direction:ltr;display:block;width:100%;height:auto;max-height:13vh;transition:max-height .35s ease}
+.hjw.sc .hjmap svg{max-height:38px}
 .hjmap .rt{fill:none;stroke:#cdbb9c;stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round}
 .hjmap .dn{fill:none;stroke:var(--ac);stroke-width:2.6;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.3,.7,.3,1)}
 .hjmap .pt{fill:#f5efe3;stroke:#b9a687;stroke-width:1.5}.hjmap .pt.on{fill:var(--ac);stroke:var(--ac)}
@@ -2648,7 +2649,7 @@ const css=`.hj .hjgw{border-bottom:1.5px dotted rgba(var(--acr),.75);cursor:poin
 .hjbar{height:2px;background:#e2d8c4;border-radius:2px;margin:6px 0 0;overflow:hidden}.hjbar i{display:block;height:100%;background:var(--ac);transition:width .4s}
 .hjc{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none;padding:4px 2px}
 .hjc::-webkit-scrollbar{display:none}
-.hjin{margin:auto 0;display:flex;flex-direction:column;gap:12px;padding:12px 0}
+.hjin{margin:auto 0;display:flex;flex-direction:column;gap:11px;padding:8px 0}
 .hjin.fw{animation:hjfw .45s cubic-bezier(.2,.8,.3,1) both}.hjin.bk{animation:hjbk .45s cubic-bezier(.2,.8,.3,1) both}
 @keyframes hjfw{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes hjbk{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
@@ -2690,7 +2691,7 @@ const css=`.hj .hjgw{border-bottom:1.5px dotted rgba(var(--acr),.75);cursor:poin
 .hjnav .cta.off{opacity:.35}
 .hjnav [hidden],.hjnav[hidden]{display:none!important}
 .hjhint{margin:6px 0 0;min-height:18px;text-align:center;font:500 13px "Noto Naskh Arabic",serif;color:rgba(42,36,28,.62)}
-.hjhint.sh{animation:shake .4s}
+.hjhint.sh{animation:shake .4s}.hjhint:empty{display:none}
 .hjsheet{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(42,36,28,.28);animation:hjfade .25s both}
 @keyframes hjfade{from{opacity:0}}
 .hjsheet>div{max-height:82%;overflow-y:auto;width:100%;max-width:560px;margin:0 auto;background:#f5efe3;border-radius:22px 22px 0 0;padding:18px 20px max(18px,env(safe-area-inset-bottom));animation:hjup .35s cubic-bezier(.2,.8,.3,1) both}
@@ -2710,8 +2711,8 @@ const css=`.hj .hjgw{border-bottom:1.5px dotted rgba(var(--acr),.75);cursor:poin
 .hjban b{display:block;font:700 20px/1.4 "Amiri",serif;color:#2a241c}
 .hjban small{display:block;font:500 13px/1.7 "Noto Naskh Arabic",serif;color:#7a6e5c}
 .hjban em{flex:none;font:500 11px "Noto Naskh Arabic",serif;font-style:normal;color:var(--ac);border:1px solid rgba(var(--acr),.4);border-radius:99px;padding:0 8px}
-@media (min-height:760px){.hjmap svg{max-height:150px}}
-@media (max-height:640px){.hjmap svg{max-height:15vh}.hjh{font-size:25px}}`;
+@media (min-height:760px){.hjmap svg{max-height:112px}}
+@media (max-height:640px){.hjmap svg{max-height:11vh}.hjh{font-size:25px}.hjp{font-size:17.5px;line-height:1.85}.hjin{gap:9px;padding:6px 0}}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
 let ov=null,cur=0,ans={},ord={},dir='fw',wt=0;
@@ -2766,7 +2767,7 @@ function bagCount(){ov.querySelector('.hjbagb span').textContent=ar(got().length
 function draw(){const c=SC[cur],L=isLock(cur);
  mapGo(c.m);ov.querySelector('.hjd').textContent=dateAt(cur);
  ov.querySelector('.hjn').textContent=ar(cur+1)+' / '+ar(SC.length);ov.querySelector('.hjbar i').style.width=((cur+1)/SC.length*100)+'%';
- const box=ov.querySelector('.hjc');box.innerHTML=`<div class="hjin ${dir}">${body(c,cur)}</div>`;glz(box);box.scrollTop=0;
+ const box=ov.querySelector('.hjc');box.innerHTML=`<div class="hjin ${dir}">${body(c,cur)}</div>`;glz(box);box.scrollTop=0;ov.querySelector('.hjw').classList.remove('sc');
  if(!c.k)give(c);bagCount();
  const nx=ov.querySelector('.hjnx'),pv=ov.querySelector('.hjpv');
  nx.hidden=c.k==='e';nx.classList.toggle('off',L);nx.setAttribute('aria-disabled',L?'true':'false');pv.hidden=cur===0||c.k==='e';ov.querySelector('.hjnav').hidden=nx.hidden&&pv.hidden;
@@ -2776,7 +2777,7 @@ function go(d){if(d>0&&isLock(cur)){hint(SC[cur].k==='o'?'رتّبها لتكم�
  const n=cur+d;if(n<0||n>=SC.length)return;cur=n;dir=d>0?'fw':'bk';draw()}
 function sheet(){const g=got();const el=document.createElement('div');el.className='hjsheet';
  el.innerHTML=`<div role="dialog" aria-label="حقيبة الهجرة"><h3>حقيبة الهجرة</h3><p>${g.length?`جمعتَ ${ar(g.length)} من ${ar(GK.length)} تذكارات من الطريق`:'ستجمع هنا تذكاراتٍ من الطريق'}</p>
- <div class="hjitems">${GK.map(k=>g.includes(k)?`<div class="hjitem"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>${G[k].n}</b><small>${G[k].w} · ${pg(G[k].s)}</small></span></div>`:`<div class="hjitem lk"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>؟</b><small>لم تصل إليه بعد</small></span></div>`).join('')}</div>
+ <div class="hjitems">${GK.map(k=>g.includes(k)?`<div class="hjitem"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>${G[k].n}</b><small>${G[k].w}</small></span></div>`:`<div class="hjitem lk"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>؟</b><small>لم تصل إليه بعد</small></span></div>`).join('')}</div>
  <button class="ghost" data-hjshx>متابعة الطريق</button></div>`;
  ov.appendChild(el)}
 function close(){if(!ov)return;ov.remove();ov=null;document.documentElement.style.overflow='';document.removeEventListener('keydown',key);const bi=BAGS.findIndex(b=>b.id===HOST);if(bi>=0)bag(bi)}
@@ -2801,6 +2802,7 @@ function open(){if(ov)return;const s=ld();cur=s.i&&!s.done&&s.i<SC.length?s.i:0;
  <div class="hjnav"><button class="ghost hjpv" data-hjpv>→ السابق</button><button class="cta hjnx" data-hjnx>التالي ←</button></div><p class="hjhint"></p></div>`;
  document.body.appendChild(ov);document.documentElement.style.overflow='hidden';document.addEventListener('keydown',key);
  let p0=null;
+ ov.querySelector('.hjc').addEventListener('scroll',e=>{const b=e.target,w=ov.querySelector('.hjw'),m=ov.querySelector('.hjmap svg').getBoundingClientRect().height;if(b.scrollTop<2)w.classList.remove('sc');else if(b.scrollTop>12&&!w.classList.contains('sc')&&b.scrollHeight-b.clientHeight>m-38+16)w.classList.add('sc')},{passive:true});
  ov.addEventListener('touchstart',e=>{const t=e.touches[0];p0={x:t.clientX,y:t.clientY,k:edge()}},{passive:true});
  ov.addEventListener('touchend',e=>{if(!p0)return;const t=e.changedTouches[0];if(!ov.querySelector('.hjsheet'))swipe(t.clientX-p0.x,t.clientY-p0.y,e.target,p0.k);p0=null},{passive:true});
  let m0=null;
