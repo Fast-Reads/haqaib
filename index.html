@@ -2580,7 +2580,7 @@ const G={
  zimam:{n:'زمام الناقة',w:'«خلّوا سبيلها فإنّها مأمورة»',s:156,ic:'<path d="M20 80c10-30 30-50 60-60"/><circle cx="80" cy="20" r="6"/><path d="M20 80l-6 8"/>'}};
 const GK=Object.keys(G);
 const SC=[
- {m:0,h:'من مكّة… إلى المدينة',x:'بعد بيعة العقبة الثانية صار للإسلام وطنٌ ينتظره في يثرب. فأذن النبيّ ﷺ لأصحابه أن يهاجروا إليه.',y:'لم تكن الهجرة سفرًا عاديًّا: كان المهاجر يترك ماله ومصالحه، ويمضي إلى مستقبلٍ لا يدري ما فيه. وكانت قريش تحاول أن تمنع من يخرج.',n:'كلّ ما في هذه الرحلة من كتاب «الرحيق المختوم» لصفيّ الرحمن المباركفوري (دار الهلال، بيروت)، ص١٤٠–١٥٧، بصياغتنا.',s:140},
+ {m:0,pl:1,h:'من مكّة… إلى المدينة',x:'بعد بيعة العقبة الثانية صار للإسلام وطنٌ ينتظره في يثرب. فأذن النبيّ ﷺ لأصحابه أن يهاجروا إليه.',y:'لم تكن الهجرة سفرًا عاديًّا: كان المهاجر يترك ماله ومصالحه، ويمضي إلى مستقبلٍ لا يدري ما فيه. وكانت قريش تحاول أن تمنع من يخرج.',s:140},
  {m:0,h:'أمّ سلمة',x:'هاجر أبو سلمة قبل بيعة العقبة الكبرى بسنة، على ما قاله ابن إسحاق. فلمّا عزم على الخروج بزوجته وابنه، أخذ أهلُ زوجته أمَّ سلمة منه، وأخذ أهلُه ابنَه منها، فمضى إلى المدينة وحده.',y:'وبقيت أمّ سلمة نحو سنة تخرج كلّ صباح إلى الأبطح تبكي حتى المساء، حتى رقّ لها رجلٌ من أهلها، فتركوها تلحق بزوجها، واستردّت ابنها.',s:140,r:'ابن هشام'},
  {m:0,k:'p',q:'استردّت أمّ سلمة ابنها، وخرجت تريد المدينة وليس معها أحد، في رحلةٍ يقدّرها الكتاب بخمسمئة كيلومتر. ماذا تتوقّع أن حدث؟',o:['رجعت إلى مكّة خائفة','رافقها رجلٌ لقيته في الطريق حتى أوصلها','انتظرت قافلةً من المسلمين'],a:1,x:'لقيها عثمان بن طلحة عند التنعيم، فلمّا عرف حالها رافقها حتى أوصلها. ولمّا أشرفا على قباء قال لها: زوجك في هذه القرية، ثم رجع إلى مكّة.',s:140,r:'ابن هشام'},
  {m:0,k:'p',q:'قال المشركون لصُهيب: جئتنا فقيرًا وكثر مالك عندنا، ولن تخرج بنفسك ومالك. ماذا اختار؟',o:['بقي في مكّة ليحفظ ماله','ترك لهم ماله كلّه ومضى','أخذ نصف ماله وهرب'],a:1,x:'ترك لهم ماله ليخلّوا سبيله. فلمّا بلغ النبيَّ ﷺ ذلك قال:',hd:'ربح صهيب، ربح صهيب',s:141,r:'ابن هشام'},
@@ -2623,12 +2623,25 @@ const SC=[
  {m:7,k:'o',h:'رتّب الرحلة',q:'اضغط المحطّات بترتيبها، من الأولى إلى الأخيرة:',o:['دار الندوة','غار ثور','ذات النطاقين','سراقة','خيمة أمّ معبد','قباء','الجمعة في بني سالم']},
  {m:7,k:'e',h:'من مكّة… إلى المدينة'}];
 
+const PARTS=[[1,'هجرة الصحابة','بدأ الصحابة يهاجرون، ولم يكن الخروج سهلًا:'],
+ [6,'مؤامرة قريش','خرج الصحابة إلى المدينة… فماذا فعلت قريش؟'],
+ [10,'الخروج من مكّة','قريشٌ على الباب، والإذن بالهجرة قد نزل:'],
+ [13,'في غار ثور','خرجا من مكّة قبل الفجر:'],
+ [22,'طريق الساحل','هدأ الطلب، وجاء الدليل بالراحلتين:'],
+ [31,'قباء','بعد الطريق الطويل على الساحل:'],
+ [35,'المدينة','وجاء يوم الجمعة:']];
+const partAt=i=>{let r=-1;PARTS.forEach((p,k)=>{if(i>=p[0])r=k});return i>=SC.length-2?-1:r};
+const plist=()=>`<ol class="hjparts">${PARTS.map((p,k)=>`<li><b>${ar(k+1)}</b>${p[1]}</li>`).join('')}</ol>`;
+const bridge=i=>{const p=PARTS.find(p=>p[0]===i);return p?`<p class="hjbr">${p[2]}</p>`:''};
 const css=`.hj .hjgw{border-bottom:1.5px dotted rgba(var(--acr),.75);cursor:pointer;padding-bottom:1px}.hj .hjgw:focus-visible{outline:2px solid rgba(var(--acr),.5);outline-offset:2px}.hj .hjgwh{margin:14px 0 0}
 .hj{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background-color:#f5efe3;color:#2a241c;overflow:hidden;overscroll-behavior:contain;--ac:#c4486f;--acr:196,72,111}
 .hj:focus{outline:none}
 .hj .hjtop{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;width:100%;max-width:560px;margin:0 auto;padding:max(16px,calc(env(safe-area-inset-top) + 8px)) 16px 0}
 .hj .hjx{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-size:15px}
 .hjt{text-align:center;font:700 19px/1.3 "Amiri",serif}
+.hjpt{display:block;font:600 12px/1.4 "Noto Naskh Arabic",serif;color:var(--ac)}.hjpt:empty{display:none}
+.hjbr{margin:0;text-align:center;font:500 15px/1.8 "Noto Naskh Arabic",serif;color:#6f6352}.hjbr span{display:block;margin:0 auto 4px;font:700 13px "Noto Naskh Arabic",serif;color:var(--ac);letter-spacing:.02em}
+.hjparts{list-style:none;margin:0 auto;padding:0;display:grid;gap:6px;width:min(100%,320px)}.hjparts li{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:12px;background:#fbf7ee;border:1px solid #e2d8c4;font:500 15px "Noto Naskh Arabic",serif}.hjparts b{flex:none;width:1.6em;text-align:center;font:700 16px "Amiri",serif;color:var(--ac)}
 .hjbagb{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:99px;border:1px solid rgba(var(--acr),.35);color:var(--ac);font:600 13px "Noto Naskh Arabic",serif}
 .hjbagb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .hjbagb.bump{animation:hjbump .5s}
@@ -2752,21 +2765,23 @@ function glz(root){const done=new Set(),els=root.querySelectorAll('.hjp,.hjhd,.h
  els.forEach(el=>{const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
   ns.forEach(t=>{let cur=t;for(;;){let best=-1,bi=-1;HGL.forEach((g,k)=>{if(done.has(k))return;const i=cur.nodeValue.indexOf(g[0]);if(i>=0&&(bi<0||i<bi)){bi=i;best=k}});if(best<0)break;
    done.add(best);any=1;const mid=cur.splitText(bi),rest=mid.splitText(HGL[best][0].length),sp=document.createElement('span');sp.className='hjgw';sp.setAttribute('role','button');sp.tabIndex=0;sp.dataset.g=best;mid.replaceWith(sp);sp.appendChild(mid);cur=rest}})});
- if(any){const h=document.createElement('p');h.className='gwh hjgwh';h.textContent='الكلمات المنقَّط تحتها… اضغطها لمعناها';const host=root.firstElementChild,sr=host.querySelector(':scope>.hjsrc');host.insertBefore(h,sr)}}
+}
 function glPop(k){const g=HGL[k];if(typeof gwPop==='function')gwPop(g[1],g[2],g[3]);const p=document.getElementById('gwp');if(p)p.style.zIndex='70'}
 function body(c,i){
  const tail=`${c.y?`<p class="hjp">${c.y}</p>`:''}${c.z?`<p class="hjp sm">${c.z}</p>`:''}${c.n?`<p class="hjnote">${c.n}</p>`:''}`;
- if(!c.k)return `<h3 class="hjh">${c.h}</h3><p class="hjp">${c.x}</p>${c.hd?`<p class="hjhd">«${c.hd}»</p>`:''}${c.st?`<div class="hjst"><b>${c.st[0]}</b><span>${c.st[1]}</span></div>`:''}${c.v?aya(c.v):''}${tail}${gift(c)}${src(c)}`;
- if(c.k==='mv')return `<span class="hjk">على الطريق</span><h3 class="hjh">${c.h}</h3><div class="hjmap hjmapc">${mapSvg()}</div><p class="hjp">${c.x}</p>`;
- if(c.k==='p'){const a=ans[i];return `<span class="hjk">توقّع</span><p class="hjq">${c.q}</p>${opts(c,i)}${a==null?'':`<div class="rev ${a===c.a?'ok':'no'}"><b>${a===c.a?'توقّعتَ صحيحًا':'ليس هذا… بل الأخضر'}</b></div><p class="hjp">${c.x}</p>${c.hd?`<p class="hjhd">«${c.hd}»</p>`:''}${c.v?aya(c.v):''}${tail}${gift(c)}${src(c)}`}`}
+ const br=bridge(i);
+ if(!c.k)return `${br}<h3 class="hjh">${c.h}</h3><p class="hjp">${c.x}</p>${c.hd?`<p class="hjhd">«${c.hd}»</p>`:''}${c.st?`<div class="hjst"><b>${c.st[0]}</b><span>${c.st[1]}</span></div>`:''}${c.v?aya(c.v):''}${tail}${c.pl?`<p class="hjp sm">تمرّ الرحلة بسبعة أقسام، بالترتيب:</p>${plist()}<p class="gwh hjgwh">الكلمات المنقَّط تحتها… اضغطها لمعناها</p>`:''}${gift(c)}${src(c)}`;
+ if(c.k==='mv')return `${br}<span class="hjk">على الطريق</span><h3 class="hjh">${c.h}</h3><div class="hjmap hjmapc">${mapSvg()}</div><p class="hjp">${c.x}</p>`;
+ if(c.k==='p'){const a=ans[i];return `${br}<span class="hjk">توقّع</span><p class="hjq">${c.q}</p>${opts(c,i)}${a==null?'':`<div class="rev ${a===c.a?'ok':'no'}"><b>${a===c.a?'توقّعتَ صحيحًا':'ليس هذا… بل الأخضر'}</b></div><p class="hjp">${c.x}</p>${c.hd?`<p class="hjhd">«${c.hd}»</p>`:''}${c.v?aya(c.v):''}${tail}${gift(c)}${src(c)}`}`}
  if(c.k==='o'){const d=ord[i]||[],sh=shuf(i),fin=d.length===c.o.length;return `<h3 class="hjh">${c.h}</h3><p class="hjq">${c.q}</p><div class="hjord">${sh.map(k=>{const p=d.indexOf(k);return `<button data-hjord="${k}" class="${p>=0?'ok':''}"${p>=0?' disabled':''}>${p>=0?`<b>${ar(p+1)}</b> `:''}${c.o[k]}</button>`}).join('')}</div>${fin?`<div class="rev ok"><b>${(c._miss||0)===0?'رتّبتها كلّها من أوّل مرّة':'رتّبتها · أخطأتَ '+ar(c._miss)+' '+(c._miss===1?'مرّة':'مرّات')}</b></div>`:''}`}
  const g=got();
  return `<h3 class="hjh">${c.h}</h3><p class="hjp">من ليلة ٢٧ صفر إلى يوم الإثنين ٨ ربيع الأوّل: ثلاث ليالٍ في الغار، ثم طريقٌ طويل على الساحل… حتى قباء، ثم المدينة.</p>
  <div class="hjstats"><div><b>٣</b><span>ليالٍ في غار ثور</span></div><div><b>١٠٠</b><span>ناقة جائزة قريش عن كلّ واحد</span></div><div><b>٤</b><span>أيّام في قباء</span></div><div><b>${ar(g.length)}/${ar(GK.length)}</b><span>تذكارًا في حقيبتك</span></div></div>
+ <p class="hjnote">كلّ ما في هذه الرحلة من كتاب «الرحيق المختوم» لصفيّ الرحمن المباركفوري (دار الهلال، بيروت)، ص١٤٠–١٥٧، بصياغتنا.</p>
  <div class="hjend"><button class="ghost" data-hjbag>افتح حقيبة الهجرة</button><button class="cta" data-hjagain>سافر معها من جديد ↺</button><button class="ghost" data-hjx>رجوع إلى الحقيبة</button></div>`}
 function hint(t,sh){const h=ov.querySelector('.hjhint');h.textContent=t;h.classList.remove('sh');if(sh){void h.offsetWidth;h.classList.add('sh')}}
 function bagCount(){ov.querySelector('.hjbagb span').textContent=ar(got().length)}
-function draw(){const c=SC[cur],L=isLock(cur);
+function draw(){const c=SC[cur],L=isLock(cur);{const k=partAt(cur);ov.querySelector('.hjpt').textContent=k<0?'':ar(k+1)+' · '+PARTS[k][1]}
  ov.querySelector('.hjd').textContent=dateAt(cur);
  ov.querySelector('.hjn').textContent=ar(cur+1)+' / '+ar(SC.length);ov.querySelector('.hjbar i').style.width=((cur+1)/SC.length*100)+'%';
  const box=ov.querySelector('.hjc');box.innerHTML=`<div class="hjin ${dir}">${body(c,cur)}</div>`;glz(box);box.scrollTop=0;if(c.k==='mv')mapRun(box,c);
@@ -2799,7 +2814,7 @@ function open(){if(ov)return;const s=ld();cur=s.i&&!s.done&&s.i<SC.length?s.i:0;
  setAc(null);
  ov=document.createElement('section');ov.className='hj';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','طريق الهجرة');ov.tabIndex=-1;
  ov.style.backgroundImage=getComputedStyle(document.body).backgroundImage;
- ov.innerHTML=`<div class="hjtop"><button class="x hjx" data-hjx aria-label="إغلاق">✕</button><span class="hjt">طريق الهجرة</span><button class="hjbagb" data-hjbag aria-label="حقيبة الهجرة">${BAGI}<span></span></button></div>
+ ov.innerHTML=`<div class="hjtop"><button class="x hjx" data-hjx aria-label="إغلاق">✕</button><span class="hjt">طريق الهجرة<small class="hjpt"></small></span><button class="hjbagb" data-hjbag aria-label="حقيبة الهجرة">${BAGI}<span></span></button></div>
  <div class="hjw"><div class="hjmeta"><span class="hjd"></span><span class="hjn"></span></div><div class="hjbar"><i></i></div><div class="hjc" aria-live="polite"></div>
  <div class="hjnav"><button class="ghost hjpv" data-hjpv>→ السابق</button><button class="cta hjnx" data-hjnx>التالي ←</button></div><p class="hjhint"></p></div>`;
  document.body.appendChild(ov);document.documentElement.style.overflow='hidden';document.addEventListener('keydown',key);
