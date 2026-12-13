@@ -2512,7 +2512,7 @@ function draw(){const c=SC[cur],L=locked();
  const box=ov.querySelector('.stc');box.innerHTML=icon(c.ic)+`<div class="stin ${dir}">${body(c,cur)}</div>`;box.scrollTop=0;
  const nx=ov.querySelector('.stnx'),pv=ov.querySelector('.stpv');
  nx.hidden=c.k==='e';nx.classList.toggle('off',L);nx.setAttribute('aria-disabled',L?'true':'false');pv.hidden=cur===0||(c.k==='e'&&ans[cur]!=null);ov.querySelector('.stnav').hidden=nx.hidden&&pv.hidden;
- hint(c.k==='e'?'':L?'اختر جوابًا لتكمل':cur===0?(matchMedia('(pointer:fine)').matches?'اضغط «التالي» أو استعمل الأسهم':'اضغط «التالي» أو اسحب للأعلى'):'');
+ hint(c.k==='e'?'':L?'اختر جوابًا لتكمل':'');
  const s=ld();s.i=cur;if(c.k==='e'&&ans[cur]!=null)s.done=1;sv(s)}
 function go(d){if(d>0&&locked()){hint('اختر جوابًا لتكمل',1);return}
  const n=cur+d;if(n<0||n>=SC.length)return;cur=n;dir=d>0?'fw':'bk';draw();}
