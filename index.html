@@ -2003,7 +2003,7 @@ function buildDaily(){/*DAILY2*/
  BAGS.forEach(b=>{
   (b.titles||[]).forEach(t=>{if(t.hisn||t.list||b.id==='b11')return;t.cards.concat(t.more||[]).forEach((c,ci)=>{if(!alone(c,b))return;const k=t.id+':'+ci,cc={...c,from:b.name,key:k,_k:k,_b:b.id,_t:t.id};
    if(c.t==='reel'||c.t==='dua')P.reel.push(cc);else if(c.t==='game')P.game.push(cc);else if(XT.includes(c.t))P.x.push(cc)})});
-  (b.items||[]).forEach(x=>{const others=sh(b.items.filter(y=>y.d!==x.d)).slice(0,2).map(y=>y.d),o=sh([x.d,...others]);
+  (b.kind==='prizes'?b.items:[]).forEach(x=>{/*PZONLY*/if(!x.p||!x.d)return;const others=sh(b.items.filter(y=>y.d!==x.d)).slice(0,2).map(y=>y.d),o=sh([x.d,...others]);
    P.game.push({t:'game',k:'خمّن العمل',bg:'gold',q:`جائزتُه: «${x.p}»… فما العمل؟`,o,a:o.indexOf(x.d),r:x.t,s:x.s,from:b.name,key:'pz:'+x.p,_b:b.id,_t:'pz'+x.p})});
  });
  const usedT=new Set(),cntB={},usedK=new Set();
