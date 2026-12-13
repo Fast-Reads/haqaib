@@ -2476,7 +2476,7 @@ const css=`.sty{position:fixed;inset:0;z-index:60;display:flex;flex-direction:co
 .sty .rev{margin:0}
 .stl{margin:0;text-align:center;font:700 23px/1.8 "Amiri",serif;color:#2a241c}
 .stend{display:grid;gap:0}
-.stnav{display:none!important}
+.stnav{display:none!important} .stbk{display:block;align-self:flex-start;margin:8px 0 0;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(42,36,28,.042);border:1px solid rgba(42,36,28,.07);color:#2a241c;font:600 14px "Noto Naskh Arabic",sans-serif} .sty:has(.stend) .stbk{display:none}
 .stnav .cta,.stnav .ghost{margin:0}
 .stnav .ghost{flex:0 0 34%}.stnav .cta{flex:1}
 .stnav .cta.off{opacity:.35}
@@ -2534,7 +2534,7 @@ function open(){if(ov)return;const s=ld();cur=s.i&&!s.done&&s.i<SC.length?s.i:0;
  ov.style.backgroundImage=getComputedStyle(document.body).backgroundImage;
  ov.innerHTML=`<div class="sttop"><button class="x stx" data-stx aria-label="إغلاق">✕</button><span class="stt">قصّة يوسف</span><span></span></div>
  <div class="stw"><div class="stbar" aria-hidden="true"></div><span class="stn"></span><div class="stc" aria-live="polite"></div>
- <div class="stnav"><button class="ghost stpv" data-stpv>→ السابق</button><button class="cta stnx" data-stnx>التالي ←</button></div><p class="sthint"></p></div>`;
+ <div class="stnav"><button class="ghost stpv" data-stpv>→ السابق</button><button class="cta stnx" data-stnx>التالي ←</button></div><p class="sthint"></p><button class="stbk" data-stx>› رجوع إلى الحقيبة</button></div>`;
  document.body.appendChild(ov);document.documentElement.style.overflow='hidden';document.addEventListener('keydown',key);
  let p0=null;
  ov.addEventListener('touchstart',e=>{const t=e.touches[0];p0={x:t.clientX,y:t.clientY,k:edge()}},{passive:true});
@@ -2556,7 +2556,29 @@ bag=function(i){const r=_bag.apply(this,arguments);const b=BAGS[i];if(!b||b.id!=
 document.addEventListener('click',e=>{if(e.target.closest('[data-story]'))open()});
 window.STORY={open,SC};
 })();</script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>/*SYSBACK*/(function(){
+/* زرّ الرجوع في الهاتف (أندرويد، وسحبة الرجوع في آيفون داخل المتصفّح):
+   يفعل ما يفعله زرّ الرجوع الظاهر في الشاشة، خطوةً واحدة كلّ مرّة.
+   في الرئيسية لا يُمسك شيئًا، فيخرج الرجوع من التطبيق كالعادة. */
+if(!window.history||!history.pushState)return;
+try{history.scrollRestoration='manual'}catch(e){}
+const vis=e=>!!e&&e.getClientRects().length>0;
+function act(){
+ const g=document.getElementById('gwp');if(g&&g.classList.contains('s'))return()=>g.classList.remove('s');
+ const L=['.hjsheet [data-hjshx]','.mdsheet [data-mdshx]','body>.hj [data-hjx]','body>.md [data-mdx]','body>.sty [data-stx]','[data-pzclose]'];
+ for(const s of L){const e=[...document.querySelectorAll(s)].find(vis);if(e)return()=>e.click()}
+ const e=[...document.querySelectorAll('#app [aria-label="رجوع"],#app [aria-label="خروج"]')].find(vis);
+ return e?()=>e.click():null}
+const armed=()=>!!(history.state&&history.state.hqb===1);
+let skip=false;
+function sync(){try{const need=!!act();
+ if(need&&!armed())history.pushState({hqb:1},'');
+ else if(!need&&armed()){skip=true;history.back()}}catch(e){}}
+addEventListener('popstate',()=>{if(skip){skip=false;return}const f=act();if(f){f();setTimeout(sync,60)}});
+document.addEventListener('click',()=>setTimeout(sync,60));
+document.addEventListener('keyup',()=>setTimeout(sync,60));
+window.SYSBACK={sync};setTimeout(sync,300);
+})();</script> <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>/*SEERAH-HIJRA*/(function(){
 /* طريق الهجرة: من «الرحيق المختوم» (تجربة)
    كلّ محطّة شاشة: خريطةٌ صغيرة تتقدّم عليها القافلة، وتاريخٌ يتقدّم معها، ووقفاتُ «توقّع»، وتذكاراتٌ تُجمع في «حقيبة الهجرة».
@@ -2700,7 +2722,7 @@ const css=`.hj .hjgw{border-bottom:1.5px dotted rgba(var(--acr),.75);cursor:poin
 .hjstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hjstats div{padding:10px;border-radius:12px;background:#fbf7ee;border:1px solid #e2d8c4;text-align:center}
 .hjstats b{display:block;font:700 26px/1.2 "Amiri",serif;color:var(--ac)}.hjstats span{font:500 12px "Noto Naskh Arabic",serif;color:#7a6e5c}
-.hjnav{display:none!important}
+.hjnav{display:none!important} .hjbk{display:block;align-self:flex-start;margin:8px 0 0;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(42,36,28,.042);border:1px solid rgba(42,36,28,.07);color:#2a241c;font:600 14px "Noto Naskh Arabic",sans-serif} .hj:has(.hjend) .hjbk{display:none}
 .hjnav .cta,.hjnav .ghost{margin:0}
 .hjnav .ghost{flex:0 0 34%}.hjnav .cta{flex:1}
 .hjnav .cta.off{opacity:.35}
@@ -2816,7 +2838,7 @@ function open(){if(ov)return;const s=ld();cur=s.i&&!s.done&&s.i<SC.length?s.i:0;
  ov.style.backgroundImage=getComputedStyle(document.body).backgroundImage;
  ov.innerHTML=`<div class="hjtop"><button class="x hjx" data-hjx aria-label="إغلاق">✕</button><span class="hjt">طريق الهجرة<small class="hjpt"></small></span><button class="hjbagb" data-hjbag aria-label="حقيبة الهجرة">${BAGI}<span></span></button></div>
  <div class="hjw"><div class="hjmeta"><span class="hjd"></span><span class="hjn"></span></div><div class="hjbar"><i></i></div><div class="hjc" aria-live="polite"></div>
- <div class="hjnav"><button class="ghost hjpv" data-hjpv>→ السابق</button><button class="cta hjnx" data-hjnx>التالي ←</button></div><p class="hjhint"></p></div>`;
+ <div class="hjnav"><button class="ghost hjpv" data-hjpv>→ السابق</button><button class="cta hjnx" data-hjnx>التالي ←</button></div><p class="hjhint"></p><button class="hjbk" data-hjx>› رجوع إلى الحقيبة</button></div>`;
  document.body.appendChild(ov);document.documentElement.style.overflow='hidden';document.addEventListener('keydown',key);
  let p0=null;
  ov.addEventListener('touchstart',e=>{const t=e.touches[0];p0={x:t.clientX,y:t.clientY,k:edge()}},{passive:true});
@@ -2966,7 +2988,7 @@ const css=`.md .mdgw{border-bottom:1.5px dotted rgba(var(--acr),.75);cursor:poin
 .mdstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mdstats div{padding:10px;border-radius:12px;background:#fbf7ee;border:1px solid #e2d8c4;text-align:center}
 .mdstats b{display:block;font:700 26px/1.2 "Amiri",serif;color:var(--ac)}.mdstats span{font:500 12px "Noto Naskh Arabic",serif;color:#7a6e5c}
-.mdnav{display:none!important}
+.mdnav{display:none!important} .mdbk{display:block;align-self:flex-start;margin:8px 0 0;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(42,36,28,.042);border:1px solid rgba(42,36,28,.07);color:#2a241c;font:600 14px "Noto Naskh Arabic",sans-serif} .md:has(.mdend) .mdbk{display:none}
 .mdnav .cta,.mdnav .ghost{margin:0}
 .mdnav .ghost{flex:0 0 34%}.mdnav .cta{flex:1}
 .mdnav .cta.off{opacity:.35}
@@ -3066,7 +3088,7 @@ function open(){if(ov)return;const s=ld();cur=s.i&&!s.done&&s.i<SC.length?s.i:0;
  ov.style.backgroundImage=getComputedStyle(document.body).backgroundImage;
  ov.innerHTML=`<div class="mdtop"><button class="x mdx" data-mdx aria-label="إغلاق">✕</button><span class="mdt">الحياة في المدينة<small class="mdpt"></small></span><button class="mdbagb" data-mdbag aria-label="حقيبة المدينة">${BAGI}<span></span></button></div>
  <div class="mdw"><div class="mdmeta"><span class="mdd"></span><span class="mdn"></span></div><div class="mdbar"><i></i></div><div class="mdc" aria-live="polite"></div>
- <div class="mdnav"><button class="ghost mdpv" data-mdpv>→ السابق</button><button class="cta mdnx" data-mdnx>التالي ←</button></div><p class="mdhint"></p></div>`;
+ <div class="mdnav"><button class="ghost mdpv" data-mdpv>→ السابق</button><button class="cta mdnx" data-mdnx>التالي ←</button></div><p class="mdhint"></p><button class="mdbk" data-mdx>› رجوع إلى الحقيبة</button></div>`;
  document.body.appendChild(ov);document.documentElement.style.overflow='hidden';document.addEventListener('keydown',key);
  let p0=null;
  ov.addEventListener('touchstart',e=>{const t=e.touches[0];p0={x:t.clientX,y:t.clientY,k:edge()}},{passive:true});
@@ -3111,7 +3133,7 @@ const css=`.kpset .kprow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
 .kpl b{display:block;font:700 15px "Noto Naskh Arabic",serif;color:#2a241c}.kpl small{display:block;font:500 12px/1.7 "Noto Naskh Arabic",serif;color:#7a6e5c}
 .kpl li.lk{opacity:.5}.kpl li.lk svg{stroke:#b9a687!important}
 .kpgo{margin:10px 0 0}
-.kpg{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:420px;margin:0 auto;padding:20px 0 40px}
+.kp{padding-bottom:90px}.kpbk{position:fixed;right:max(16px,calc(50% - 210px));bottom:max(18px,env(safe-area-inset-bottom));min-height:40px;padding:0 16px;border-radius:999px;background:rgba(42,36,28,.042);border:1px solid rgba(42,36,28,.07);color:#2a241c;font:600 14px "Noto Naskh Arabic",sans-serif;backdrop-filter:blur(6px)} .kpg{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:420px;margin:0 auto;padding:20px 0 40px}
 .kpic{display:block;aspect-ratio:1}.kpic svg{display:block;width:100%;height:100%;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const ic=(g,c,dim)=>`<svg viewBox="0 0 100 100" aria-hidden="true" style="stroke:${dim?'#cdbb9c':c}">${g.ic}</svg>`;
@@ -3120,7 +3142,7 @@ function block(){const L=ST();if(!L.length)return '';let n=0,N=0,row='';
  return `<div class="tpset kpset"><h4>تذكارات القصص</h4><p>${n?`جمعتَ ${ar(n)} من ${ar(N)} تذكارًا من القصص.`:`تجمع هنا التذكارات التي تلقاها في القصص، واحدًا بعد واحد.`}</p>${row?`<div class="kprow">${row}</div>`:''}${n?'<button class="rvp tprv" data-kp>افتحها كلّها</button>':''}</div>`}
 let BY=0;function page(){BY=window.scrollY;if(typeof stop==='function')stop();const L=ST();let items='';
  L.forEach(([,,k,S,c])=>{const g=got(k);Object.keys(S.G).forEach(x=>{if(g.includes(x))items+=`<span class="kpic" role="img" aria-label="${S.G[x].n}">${ic(S.G[x],c)}</span>`})});
- app.innerHTML=`<section class="scr open pop trp kp" aria-label="تذكاراتي"><div class="bar"><button class="x" data-kpb aria-label="رجوع">›</button></div><div class="kpg">${items}</div></section>`;window.scrollTo(0,0)}
+ app.innerHTML=`<section class="scr open pop trp kp" aria-label="تذكاراتي"><div class="bar"><button class="x" data-kpb aria-label="رجوع">›</button></div><div class="kpg">${items}</div><button class="kpbk" data-kpb>› رجوع</button></section>`;window.scrollTo(0,0)}
 const _trip=trip;
 trip=function(){const r=_trip.apply(this,arguments);const at=document.querySelector('.trp .tpset');if(at)at.insertAdjacentHTML('beforebegin',block());return r};
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
