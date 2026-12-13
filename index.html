@@ -3118,13 +3118,13 @@ const ic=(g,c,dim)=>`<svg viewBox="0 0 100 100" aria-hidden="true" style="stroke
 function block(){const L=ST();if(!L.length)return '';let n=0,N=0,row='';
  L.forEach(([,,k,S,c])=>{const g=got(k);Object.keys(S.G).forEach(id=>{N++;if(g.includes(id)){n++;row+=ic(S.G[id],c)}})});
  return `<div class="tpset kpset"><h4>تذكارات القصص</h4><p>${n?`جمعتَ ${ar(n)} من ${ar(N)} تذكارًا من القصص.`:`تجمع هنا التذكارات التي تلقاها في القصص، واحدًا بعد واحد.`}</p>${row?`<div class="kprow">${row}</div>`:''}${n?'<button class="rvp tprv" data-kp>افتحها كلّها</button>':''}</div>`}
-function page(){if(typeof stop==='function')stop();const L=ST();let items='';
+let BY=0;function page(){BY=window.scrollY;if(typeof stop==='function')stop();const L=ST();let items='';
  L.forEach(([,,k,S,c])=>{const g=got(k);Object.keys(S.G).forEach(x=>{if(g.includes(x))items+=`<span class="kpic" role="img" aria-label="${S.G[x].n}">${ic(S.G[x],c)}</span>`})});
- app.innerHTML=`<section class="scr open pop trp kp" aria-label="تذكاراتي"><div class="bar"><button class="x" data-trip aria-label="رجوع">›</button></div><div class="kpg">${items}</div></section>`;window.scrollTo(0,0)}
+ app.innerHTML=`<section class="scr open pop trp kp" aria-label="تذكاراتي"><div class="bar"><button class="x" data-kpb aria-label="رجوع">›</button></div><div class="kpg">${items}</div></section>`;window.scrollTo(0,0)}
 const _trip=trip;
 trip=function(){const r=_trip.apply(this,arguments);const at=document.querySelector('.trp .tpset');if(at)at.insertAdjacentHTML('beforebegin',block());return r};
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
- if(t.closest('[data-kp]'))return page();
+ if(t.closest('[data-kp]'))return page();  if(t.closest('[data-kpb]')){trip();window.scrollTo(0,BY);return}
  const o=t.closest('[data-kpopen]');if(o){const S=o.dataset.kpopen==='hijra'?window.HIJRA:window.MADINA;if(S&&S.open)S.open()}});
 window.KEEPSAKES={page};
 })();</script>
