@@ -3111,8 +3111,8 @@ const css=`.kpset .kprow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
 .kpl b{display:block;font:700 15px "Noto Naskh Arabic",serif;color:#2a241c}.kpl small{display:block;font:500 12px/1.7 "Noto Naskh Arabic",serif;color:#7a6e5c}
 .kpl li.lk{opacity:.5}.kpl li.lk svg{stroke:#b9a687!important}
 .kpgo{margin:10px 0 0}
-.kpg{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:28px 4px 40px}
-.kpic{display:grid;place-items:center;width:76px;height:76px}.kpic svg{width:100%;height:100%;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}`;
+.kpg{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:420px;margin:0 auto;padding:20px 0 40px}
+.kpic{display:block;aspect-ratio:1}.kpic svg{display:block;width:100%;height:100%;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const ic=(g,c,dim)=>`<svg viewBox="0 0 100 100" aria-hidden="true" style="stroke:${dim?'#cdbb9c':c}">${g.ic}</svg>`;
 function block(){const L=ST();if(!L.length)return '';let n=0,N=0,row='';
