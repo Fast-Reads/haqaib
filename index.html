@@ -2401,7 +2401,7 @@ window.HF={hfData,hfHome,sum};
 <script>/*SEERAH-HIJRA*/(function(){
 /* طريق الهجرة: من «الرحيق المختوم» (تجربة)
    كلّ محطّة شاشة: خريطةٌ صغيرة تتقدّم عليها القافلة، وتاريخٌ يتقدّم معها، ووقفاتُ «توقّع»، وتذكاراتٌ تُجمع في «حقيبة الهجرة».
-   كلّ معلومة مأخوذة من «الرحيق المختوم» للمباركفوري (دار الهلال، بيروت، ٢٠٠٢)، بصياغتنا، ورقم صفحتها ظاهرٌ تحتها.
+   كلّ معلومة مأخوذة من «الرحيق المختوم» للمباركفوري (دار الهلال، بيروت، ٢٠٠٢)، بصياغتنا.
    s: الصفحة في المطبوع، r: من يعزو إليه الكتابُ الخبرَ.
    الآيات بالرسم العثمانيّ كما في صفحات «السُّوَر»: v=[السورة، رقم الآية، النصّ، مقتطعٌ من أوّلها؟، مقتطعٌ من آخرها؟]. */
 if(typeof BAGS==='undefined'||typeof bag!=='function')return;
@@ -2421,7 +2421,7 @@ const G={
  zimam:{n:'زمام الناقة',w:'«خلّوا سبيلها فإنّها مأمورة»',s:156,ic:'<path d="M20 80c10-30 30-50 60-60"/><circle cx="80" cy="20" r="6"/><path d="M20 80l-6 8"/>'}};
 const GK=Object.keys(G);
 const SC=[
- {m:0,h:'من مكّة… إلى المدينة',x:'بعد بيعة العقبة الثانية صار للإسلام وطنٌ ينتظره في يثرب. فأذن النبيّ ﷺ لأصحابه أن يهاجروا إليه.',y:'لم تكن الهجرة سفرًا عاديًّا: كان المهاجر يترك ماله ومصالحه، ويمضي إلى مستقبلٍ لا يدري ما فيه. وكانت قريش تحاول أن تمنع من يخرج.',n:'كلّ ما في هذه الرحلة من كتاب «الرحيق المختوم» لصفيّ الرحمن المباركفوري، بصياغتنا. وتحت كلّ بطاقة رقمُ صفحتها في الكتاب.',s:140},
+ {m:0,h:'من مكّة… إلى المدينة',x:'بعد بيعة العقبة الثانية صار للإسلام وطنٌ ينتظره في يثرب. فأذن النبيّ ﷺ لأصحابه أن يهاجروا إليه.',y:'لم تكن الهجرة سفرًا عاديًّا: كان المهاجر يترك ماله ومصالحه، ويمضي إلى مستقبلٍ لا يدري ما فيه. وكانت قريش تحاول أن تمنع من يخرج.',n:'كلّ ما في هذه الرحلة من كتاب «الرحيق المختوم» لصفيّ الرحمن المباركفوري (دار الهلال، بيروت)، ص١٤٠–١٥٧، بصياغتنا.',s:140},
  {m:0,h:'أمّ سلمة',x:'هاجر أبو سلمة قبل بيعة العقبة الكبرى بسنة، على ما قاله ابن إسحاق. فلمّا عزم على الخروج بزوجته وابنه، أخذ أهلُ زوجته أمَّ سلمة منه، وأخذ أهلُه ابنَه منها، فمضى إلى المدينة وحده.',y:'وبقيت أمّ سلمة نحو سنة تخرج كلّ صباح إلى الأبطح تبكي حتى المساء، حتى رقّ لها رجلٌ من أهلها، فتركوها تلحق بزوجها، واستردّت ابنها.',s:140,r:'ابن هشام'},
  {m:0,k:'p',q:'خرجت أمّ سلمة بابنها وحدها، في طريقٍ يقدّره الكتاب بنحو خمسمئة كيلومتر. ماذا تتوقّع أن حدث؟',o:['رجعت إلى مكّة خائفة','رافقها رجلٌ لقيته في الطريق حتى أوصلها','انتظرت قافلةً من المسلمين'],a:1,x:'لقيها عثمان بن طلحة عند التنعيم، فلمّا عرف حالها رافقها حتى أوصلها. ولمّا أشرفا على قباء قال لها: زوجك في هذه القرية، ثم رجع إلى مكّة.',s:140,r:'ابن هشام'},
  {m:0,k:'p',q:'قال المشركون لصُهيب: جئتنا فقيرًا وكثر مالك عندنا، ولن تخرج بنفسك ومالك. ماذا اختار؟',o:['بقي في مكّة ليحفظ ماله','ترك لهم ماله كلّه ومضى','أخذ نصف ماله وهرب'],a:1,x:'ترك لهم ماله ليخلّوا سبيله. فلمّا بلغ النبيَّ ﷺ ذلك قال:',hd:'ربح صهيب، ربح صهيب',s:141,r:'ابن هشام'},
@@ -2579,7 +2579,7 @@ function mapGo(m){const svg=ov.querySelector('.hjmap svg'),dn=svg.querySelector(
  svg.querySelectorAll('.pt').forEach(c=>c.classList.toggle('on',+c.dataset.p<=m))}
 const dateAt=i=>{for(let k=i;k>=0;k--)if(SC[k].d)return SC[k].d;return ''};
 const aya=v=>`<p class="hjv">${v[3]?'… ':''}${v[2]}${v[4]?' …':''} <span class="mn">﴿${ar(v[1])}﴾</span><small>سورة ${v[0]}</small></p>`;
-const src=c=>c.s?`<div class="hjsrc">${c.r?`<button data-hjsrc aria-expanded="false">${pg(c.s)}</button><small hidden>وعزاه المؤلّف إلى: ${c.r}.</small>`:`<span>${pg(c.s)}</span>`}</div>`:'';
+const src=c=>'';
 const gift=c=>gl(c).map(k=>`<div class="hjg"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>${G[k].n}</b><small>في حقيبتك الآن</small></span></div>`).join('');
 const isLock=i=>{const c=SC[i];return (c.k==='p'&&ans[i]==null)||(c.k==='o'&&(ord[i]||[]).length<c.o.length)};
 const got=()=>{const s=ld();return s.g||[]};
@@ -2601,7 +2601,6 @@ function body(c,i){
  const g=got();
  return `<h3 class="hjh">${c.h}</h3><p class="hjp">من ليلة ٢٧ صفر إلى يوم الإثنين ٨ ربيع الأوّل: ثلاث ليالٍ في الغار، ثم طريقٌ طويل على الساحل… حتى قباء، ثم المدينة.</p>
  <div class="hjstats"><div><b>٣</b><span>ليالٍ في غار ثور</span></div><div><b>١٠٠</b><span>ناقة جائزة قريش عن كلّ واحد</span></div><div><b>٤</b><span>أيّام في قباء</span></div><div><b>${ar(g.length)}/${ar(GK.length)}</b><span>تذكارًا في حقيبتك</span></div></div>
- <p class="hjnote">كلّ ما في هذه الرحلة من «${BOOK}» للمباركفوري (دار الهلال، بيروت)، الصفحات ١٤٠–١٥٧، بصياغتنا.</p>
  <div class="hjend"><button class="ghost" data-hjbag>افتح حقيبة الهجرة</button><button class="cta" data-hjagain>سافر معها من جديد ↺</button><button class="ghost" data-hjx>رجوع إلى الحقيبة</button></div>`}
 function hint(t,sh){const h=ov.querySelector('.hjhint');h.textContent=t;h.classList.remove('sh');if(sh){void h.offsetWidth;h.classList.add('sh')}}
 function bagCount(){ov.querySelector('.hjbagb span').textContent=ar(got().length)}
@@ -2666,7 +2665,7 @@ function open(){if(ov)return;const s=ld();cur=s.i&&!s.done&&s.i<SC.length?s.i:0;
  draw();ov.focus({preventScroll:true})}
 const _bag=bag;
 bag=function(i){const r=_bag.apply(this,arguments);const b=BAGS[i];if(!b||b.id!==HOST)return r;const sub=document.querySelector('.scr .sub');if(!sub)return r;const s=ld(),g=(s.g||[]).length;
- sub.insertAdjacentHTML('afterend',`<button class="hjban" data-hijra><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 80c18-6 22-26 40-30s26-24 32-36"/><circle cx="14" cy="80" r="4"/><circle cx="86" cy="14" r="4"/><path d="M54 50l-4-6"/></svg><span><b>طريق الهجرة</b><small>${s.done?'وصلتَ المدينة · سافر معها من جديد':s.i?'أكمل من حيث توقّفت'+(g?' · في حقيبتك '+ar(g)+' تذكارات':''):'من مكّة إلى المدينة، محطّةً محطّة… من «الرحيق المختوم»'}</small></span><em>تجربة</em></button>`);return r};
+ sub.insertAdjacentHTML('afterend',`<button class="hjban" data-hijra><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 80c18-6 22-26 40-30s26-24 32-36"/><circle cx="14" cy="80" r="4"/><circle cx="86" cy="14" r="4"/><path d="M54 50l-4-6"/></svg><span><b>طريق الهجرة</b><small>${s.done?'وصلتَ المدينة · سافر معها من جديد':s.i?'أكمل من حيث توقّفت'+(g?' · في حقيبتك '+ar(g)+' تذكارات':''):'من مكّة إلى المدينة، محطّةً محطّة'}</small></span><em>تجربة</em></button>`);return r};
 document.addEventListener('click',e=>{if(e.target.closest('[data-hijra]'))open()});
 window.HIJRA={open,SC,G};
 })();</script>
