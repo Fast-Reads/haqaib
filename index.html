@@ -3110,18 +3110,17 @@ const css=`.kpset .kprow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
 .kpl .kpi{font:600 13px "Noto Naskh Arabic",serif;color:#9a8b70;text-align:center}
 .kpl b{display:block;font:700 15px "Noto Naskh Arabic",serif;color:#2a241c}.kpl small{display:block;font:500 12px/1.7 "Noto Naskh Arabic",serif;color:#7a6e5c}
 .kpl li.lk{opacity:.5}.kpl li.lk svg{stroke:#b9a687!important}
-.kpgo{margin:10px 0 0}`;
+.kpgo{margin:10px 0 0}
+.kpg{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:28px 4px 40px}
+.kpic{display:grid;place-items:center;width:76px;height:76px}.kpic svg{width:100%;height:100%;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const ic=(g,c,dim)=>`<svg viewBox="0 0 100 100" aria-hidden="true" style="stroke:${dim?'#cdbb9c':c}">${g.ic}</svg>`;
 function block(){const L=ST();if(!L.length)return '';let n=0,N=0,row='';
  L.forEach(([,,k,S,c])=>{const g=got(k);Object.keys(S.G).forEach(id=>{N++;if(g.includes(id)){n++;row+=ic(S.G[id],c)}})});
- return `<div class="tpset kpset"><h4>تذكارات القصص</h4><p>${n?`جمعتَ ${ar(n)} من ${ar(N)} تذكارًا من القصص.`:`تجمع هنا التذكارات التي تلقاها في القصص، واحدًا بعد واحد.`}</p>${row?`<div class="kprow">${row}</div>`:''}<button class="rvp tprv" data-kp>${n?'افتحها كلّها':'شاهدها'}</button></div>`}
-function page(){if(typeof stop==='function')stop();const L=ST();
- app.innerHTML=`<section class="scr open pop trp kp"><div class="bar"><button class="x" data-trip aria-label="رجوع">›</button></div><h2 class="bn">تذكاراتي</h2><p class="kpsub">من القصص، واحدًا بعد واحد</p>
- ${L.map(([id,name,k,S,c])=>{const g=got(k),ks=Object.keys(S.G);let i=0;return `<h3 class="kph" style="--k:${c}">${name}<span>${ar(ks.filter(x=>g.includes(x)).length)} / ${ar(ks.length)}</span></h3>
- <ol class="kpl">${ks.map(x=>{const G=S.G[x],h=g.includes(x);i++;return `<li class="${h?'':'lk'}"><span class="kpi">${ar(i)}</span>${ic(G,c,!h)}<span><b>${h?G.n:'؟'}</b><small>${h?G.w:'لم تصل إليه بعد'}</small></span></li>`}).join('')}</ol>
- <button class="ghost kpgo" data-kpopen="${id}">${g.length?'افتح القصّة':'ابدأ القصّة'}</button>`}).join('')}
- </section>`;window.scrollTo(0,0)}
+ return `<div class="tpset kpset"><h4>تذكارات القصص</h4><p>${n?`جمعتَ ${ar(n)} من ${ar(N)} تذكارًا من القصص.`:`تجمع هنا التذكارات التي تلقاها في القصص، واحدًا بعد واحد.`}</p>${row?`<div class="kprow">${row}</div>`:''}${n?'<button class="rvp tprv" data-kp>افتحها كلّها</button>':''}</div>`}
+function page(){if(typeof stop==='function')stop();const L=ST();let items='';
+ L.forEach(([,,k,S,c])=>{const g=got(k);Object.keys(S.G).forEach(x=>{if(g.includes(x))items+=`<span class="kpic" role="img" aria-label="${S.G[x].n}">${ic(S.G[x],c)}</span>`})});
+ app.innerHTML=`<section class="scr open pop trp kp" aria-label="تذكاراتي"><div class="bar"><button class="x" data-trip aria-label="رجوع">›</button></div><div class="kpg">${items}</div></section>`;window.scrollTo(0,0)}
 const _trip=trip;
 trip=function(){const r=_trip.apply(this,arguments);const at=document.querySelector('.trp .tpset');if(at)at.insertAdjacentHTML('beforebegin',block());return r};
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
