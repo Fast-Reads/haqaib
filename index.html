@@ -4211,9 +4211,115 @@ const ON=[['مزهريّةٌ ووردة','مزهريّةٌ وياسمين'],['ف
  ['ساعةٌ رمليّة','ساعةٌ رمليّةٌ نحاسيّة'],['محبرةٌ وقلم','محبرةٌ لازورديّة'],['دلّةٌ ذهبيّة','دلّةٌ نحاسيّة'],['مسبحةُ كهرمان','مسبحةُ فيروز'],
  ['أسطرلاب','أسطرلابٌ نحاسيّ'],['شمعدان','شمعدانٌ نحاسيّ'],['صحنٌ فيروزيّ','صحنٌ لازورديّ'],['صندوقُ صدف','صندوقُ عاج']];
 const ONUM=24,OTH=(j,T)=>j<ONUM-1?(j+1)*5:Math.max(T,(ONUM-1)*5+2);
-const oName=j=>ON[j%12][Math.floor(j/12)%2];
+const oName=j=>j%2?ON2[(j-1)/2]:ON[j/2][(j/2)%2];
 let OID=0;
-function orn(j,cls){const P=OP[Math.floor(j/12)%2],s=j%12,id='rwo'+(OID++),M=`url(#${id}m)`,Z=`url(#${id}g)`,d=P.m[2];
+/* ١٢ تحفة جديدة، لكلّ واحدةٍ شكلٌ لا يتكرّر */
+const ON2=['مصحفٌ على كرسيّ','قارورةُ عطر','قُلّةُ فخّار','كرةٌ أرضيّة','مشكاةٌ زجاجيّة','غصنُ زيتونٍ في جرّة','مخطوطاتٌ في حامل','ساعةُ مكتبٍ نحاسيّة','قنديلُ زيت','نخلةٌ في أصيص','طبقُ تمرٍ نحاسيّ','أغصانُ قطنٍ في زجاج'];
+function orn2(n,id,cls){const L=(k,c,v)=>`<linearGradient id="${id}${k}" x1="0" x2="${v?0:1}" y1="0" y2="${v?1:0}">${c.map((x,i)=>`<stop offset="${(i/(c.length-1)).toFixed(2)}" stop-color="${x}"/>`).join('')}</linearGradient>`;
+ const R=(k,c,cx,cy)=>`<radialGradient id="${id}${k}" cx="${cx||.38}" cy="${cy||.34}" r=".75">${c.map((x,i)=>`<stop offset="${(i/(c.length-1)).toFixed(2)}" stop-color="${x}"/>`).join('')}</radialGradient>`;
+ const u=k=>`url(#${id}${k})`,sh=rx=>`<ellipse cx="32" cy="82.6" rx="${rx}" ry="1.5" fill="#000" opacity=".22"/>`;
+ const GOLD=['#7a5520','#f3d791','#c9963f','#6e4a1a'],BR=['#5e3518','#e0a477','#a8603a','#4f2a12'];
+ let d=L('a',GOLD)+L('b',BR),b='';
+ if(n===0){d+=L('w',['#4a2a14','#8a5a33','#5c361a'])+L('p',['#e9dcc0','#fffaf0'],1)+L('c',['#1d4a3e','#2f6b5a','#173a31']);
+  b=sh(18)+`<path d="M14 81L44 47M50 81L20 47" stroke="${u('w')}" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M14 81L44 47M50 81L20 47" stroke="#2e1a0b" stroke-width=".5" stroke-dasharray="1 5" opacity=".5"/>
+  <circle cx="32" cy="64.4" r="2.2" fill="${u('a')}" stroke="#5a3d12" stroke-width=".4"/>
+  <path d="M9 46.6L32 52.6 55 46.6 53 43 32 48.4 11 43z" fill="${u('c')}" stroke="#0f2a22" stroke-width=".4"/>
+  <path d="M11 43C18 38.6 26 39.6 32 44.4 38 39.6 46 38.6 53 43L32 48.4z" fill="${u('p')}" stroke="#c9b893" stroke-width=".4"/>
+  <path d="M15 41.6c5-2 10-1.6 14.6 1.6M15.4 43.6c4.6-1.6 9.4-1.2 13.6 1.6M34.4 43.2c4.6-3.2 9.6-3.6 14.6-1.6M35 45.2c4.2-2.8 8.8-3.2 13.6-1.6" stroke="#b8a98a" stroke-width=".45" fill="none"/>
+  <path d="M32 44.4V48.4" stroke="#a8946c" stroke-width=".5"/><path d="M31 48.2l1 6 1-6" fill="#8e1f2b"/>
+  <path d="M9 46.6L32 52.6 55 46.6" stroke="${u('a')}" stroke-width=".9" fill="none"/>`}
+ else if(n===1){d+=L('g',['#5b1730','#c4587a','#f3b6c6','#8a2a48'])+L('n',['#f7e7ee','#ffffff'],1);
+  b=sh(11)+`<path d="M32 4.6c3.4 4 5 7.4 5 10.4a5 5 0 0 1-10 0c0-3 1.6-6.4 5-10.4z" fill="${u('a')}" stroke="#6e4a1a" stroke-width=".4"/>
+  <path d="M30 19.6h4l.6 4h-5.2z" fill="${u('a')}"/><rect x="27.4" y="23.4" width="9.2" height="3" rx="1" fill="${u('a')}"/>
+  <path d="M29.4 26.4h5.2v4.4l10.8 8.2v32.4l-5 7.4H23.6l-5-7.4V39l10.8-8.2z" fill="${u('g')}" stroke="#4a1024" stroke-width=".5"/>
+  <path d="M18.6 39h26.8M18.6 71.4h26.8M29.4 30.8L32 39l2.6-8.2M23.6 78.8L32 71.4l8.4 7.4" stroke="#f9d3dd" stroke-width=".5" fill="none" opacity=".8"/>
+  <path d="M23.4 42.4v25.4" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="${kh(32,55,6)}" fill="none" stroke="${u('a')}" stroke-width="1"/><circle cx="32" cy="55" r="1.6" fill="${u('a')}"/>
+  <rect x="22" y="78.4" width="20" height="3.6" rx="1" fill="${u('a')}"/>`}
+ else if(n===2){d+=L('t',['#6e2f16','#c8754a','#e9a27a','#8c3d1e'])+L('k',['#8c3d1e','#5a240f'],1);
+  b=sh(14)+`<path d="M26 12.6h12l-1.4 3c0 2 .6 4.6 1.4 7.6 9 4 14 11 14 22 0 14-8 26-18 31.6h-4C20 71 12 59 12 45.2c0-11 5-18 14-22 .8-3 1.4-5.6 1.4-7.6z" fill="${u('t')}" stroke="#5a240f" stroke-width=".5"/>
+  <ellipse cx="32" cy="12.6" rx="7.6" ry="2" fill="#5a240f"/><ellipse cx="32" cy="12.2" rx="6.4" ry="1.3" fill="#2e1206"/>
+  <path d="M25.8 23.2c-6 1-9.4-3-8.6-7.4M38.2 23.2c6 1 9.4-3 8.6-7.4" stroke="${u('k')}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M15.4 36.4c11 3.4 22.2 3.4 33.2 0M13.2 50c12.4 3.6 25.2 3.6 37.6 0" stroke="#f1c3a3" stroke-width=".7" fill="none" opacity=".75"/>
+  <path d="M15 38.6l3 4 3-4 3 4 3-4 3 4 3-4 3 4 3-4 3 4 3-4 3 4 2-2.8" stroke="#5a240f" stroke-width=".6" fill="none" opacity=".7"/>
+  <path d="M20 30c-3 5-4 12-3 19" stroke="#fff" stroke-width="1.6" opacity=".22" stroke-linecap="round" fill="none"/>
+  <path d="M28 76.8h8l1.6 5.2H26.4z" fill="#7a3418"/>`}
+ else if(n===3){d+=R('o',['#7fb8d6','#2f6f99','#173c5a'])+L('s',GOLD);
+  b=sh(14)+`<path d="M26 82h12l-2-6h-8z" fill="${u('s')}"/><path d="M32 76V67" stroke="${u('s')}" stroke-width="2.6"/>
+  <ellipse cx="32" cy="66.4" rx="7" ry="1.8" fill="${u('s')}"/>
+  <circle cx="32" cy="38" r="19" fill="${u('o')}"/>
+  <path d="M22 26c3-2 7-1.6 9 1 1.4 2-1 3.4.4 5.4 1.6 2.4 5.4 1.4 6 4.4.6 3.4-3 4.6-5.4 6.6-2 1.6-1.4 4.6-3.6 5.4-2.6 1-4.4-2-4.4-5 0-2.4-2.6-3.4-3.6-5.6-1.2-2.8 1-5.2.4-8.6-.2-1.4.2-2.8 1.2-3.6zM40 22.6c2.4-.6 5 1 6.4 3.4 1.6 2.6 1 5.6-1 6.2-1.6.4-2.4-1.6-4-1.6-1.8 0-2.6-1.8-2.6-3.6 0-1.6-.6-3.8 1.2-4.4zM44 44.6c1.6-.4 3 1 2.6 3-.6 3-3 6-5 6.4-1.4.2-1.6-1.6-.8-3 1-1.8 1.4-6 3.2-6.4z" fill="#e6dcc0" opacity=".85"/>
+  <path d="M13 38h38M32 19c-6 5-6 33 0 38M32 19c6 5 6 33 0 38" stroke="#cfe6f2" stroke-width=".4" fill="none" opacity=".55"/>
+  <path d="M19.6 24.4a20 20 0 0 0 0 27.2" stroke="#fff" stroke-width="1.6" opacity=".25" fill="none"/>
+  <path d="M32 15.6a22.4 22.4 0 0 1 0 44.8" stroke="${u('s')}" stroke-width="2.2" fill="none"/><path d="M32 15.6a22.4 22.4 0 0 0-15.8 38.2" stroke="${u('s')}" stroke-width="1" fill="none" opacity=".6"/>
+  <circle cx="32" cy="15.6" r="1.6" fill="${u('s')}"/>`}
+ else if(n===4){d+=L('g',['#cfd9cf','#f7f6ea','#e4eadf'])+R('h',['#fff2c2','#ffd76a','rgba(255,215,106,0)'],.5,.6);
+  b=sh(13)+`<circle cx="32" cy="50" r="18" fill="${u('h')}" opacity=".35"/>
+  <path d="M19 10h26l-6 22c8 3 12 9 12 17 0 9-6 15-14 17v4h-10v-4c-8-2-14-8-14-17 0-8 4-14 12-17z" fill="${u('g')}" fill-opacity=".92" stroke="#9fae9f" stroke-width=".5"/>
+  <path d="M20 13.6h24M21.4 18.6h21.2" stroke="#1f5a8a" stroke-width="1.6"/><path d="M22.6 16.2h18.8" stroke="${u('a')}" stroke-width=".9"/>
+  <path d="M15 47c11 3.6 23 3.6 34 0" stroke="#1f5a8a" stroke-width="3" fill="none"/><path d="M15.4 44.6c10.8 3.4 22.4 3.4 33.2 0M15.4 49.6c10.8 3.4 22.4 3.4 33.2 0" stroke="${u('a')}" stroke-width=".7" fill="none"/>
+  <circle cx="22" cy="47.4" r="1.6" fill="#a3262f"/><circle cx="32" cy="48.8" r="1.6" fill="#a3262f"/><circle cx="42" cy="47.4" r="1.6" fill="#a3262f"/>
+  
+  <path d="M32 46c-2-2.6-1.4-5.6 0-8 1.4 2.4 2 5.4 0 8z" fill="#fff6d0"/>
+  <path d="M20.4 52c1.4 4 4 7 7.6 8.6" stroke="#fff" stroke-width="1.2" opacity=".5" fill="none"/>
+  <path d="M27 70h10l2 8H25z" fill="${u('a')}"/><rect x="21" y="77.6" width="22" height="4.4" rx="1" fill="${u('a')}"/>`}
+ else if(n===5){d+=L('v',['#b9b2a2','#f8f5ee','#ddd6c6','#a49c8a'])+L('l',['#6f8466','#a9b9a0'],1);
+  let lv='';[[31,40,-28],[33,34,30],[30,28,-36],[34,22,34],[31,16,-30],[35,12,24],[28,20,-50],[37,30,46],[27,34,-58],[38,38,58]].forEach(([x,y,r],k)=>{lv+=`<ellipse cx="${x}" cy="${y}" rx="1.5" ry="5.4" fill="${k%2?'#8fa186':'#6f8466'}" transform="rotate(${r} ${x} ${y}) translate(0 -4)"/>`});
+  b=sh(9)+`<path d="M32 54C31 40 33 24 33.6 9" stroke="#6a5a42" stroke-width=".9" fill="none"/>`+lv+`<circle cx="36.6" cy="27" r="1.4" fill="#3d4a2a"/><circle cx="29" cy="32.6" r="1.3" fill="#3d4a2a"/><circle cx="34" cy="17" r="1.2" fill="#4c5a33"/>
+  <path d="M28.6 46h6.8v4.4c0 2 4.6 4 5.6 9 1.4 7-.4 15.6-3 22.6H26c-2.6-7-4.4-15.6-3-22.6 1-5 5.6-7 5.6-9z" fill="${u('v')}" stroke="#8f8774" stroke-width=".5"/>
+  <ellipse cx="32" cy="46" rx="4.6" ry="1.2" fill="#8f8774"/><path d="M25.4 61c4.4 1.4 8.8 1.4 13.2 0" stroke="#4a6b8a" stroke-width=".8" fill="none"/><path d="M26 64c4 1.2 8 1.2 12 0" stroke="#4a6b8a" stroke-width=".5" fill="none"/>
+  <path d="M26.6 58c-1 6-.6 13 .8 20" stroke="#fff" stroke-width="1.2" opacity=".6" fill="none"/>`}
+ else if(n===6){d+=L('h',['#3d1e12','#7a3f26','#4e2616'])+L('p',['#d9c79e','#f6ecd2','#cdb98d'])+L('q',['#c8b385','#efe2c2'],1);
+  const sc=(x,y,r)=>`<g transform="rotate(${r} ${x} 60)"><rect x="${x-3.4}" y="${y}" width="6.8" height="${60-y}" fill="${u('p')}" stroke="#a8946a" stroke-width=".4"/><ellipse cx="${x}" cy="${y}" rx="3.4" ry="1.3" fill="${u('q')}" stroke="#a8946a" stroke-width=".4"/><circle cx="${x}" cy="${y}" r=".8" fill="#8a7650"/><rect x="${x-3.6}" y="${y+5}" width="7.2" height="1.6" fill="#8e1f2b"/></g>`;
+  b=sh(12)+sc(25,18,-12)+sc(38,14,10)+sc(31.4,10,0)+
+  `<path d="M20 44h24l-1.4 36H21.4z" fill="${u('h')}" stroke="#2a130a" stroke-width=".5"/><ellipse cx="32" cy="44" rx="12" ry="2.4" fill="#2a130a"/>
+  <path d="M20.6 50h22.8M21 74h22" stroke="${u('a')}" stroke-width="1.2"/><path d="${kh(32,62,5)}" fill="none" stroke="${u('a')}" stroke-width=".8"/><path d="${kh(32,62,2)}" fill="${u('a')}"/>
+  <path d="M41.4 52l1 18" stroke="#000" stroke-width="2" opacity=".2"/><rect x="20.4" y="80" width="23.2" height="2.4" rx=".8" fill="#2a130a"/>`}
+ else if(n===7){d+=R('f',['#fffaf0','#f1e7d2','#d9c9a6'],.45,.4);
+  let tk='';for(let k=0;k<12;k++){const a=k*30*Math.PI/180,r1=k%3?10.4:9.4;tk+=`M${(32+r1*Math.sin(a)).toFixed(2)} ${(44-r1*Math.cos(a)).toFixed(2)}L${(32+11.6*Math.sin(a)).toFixed(2)} ${(44-11.6*Math.cos(a)).toFixed(2)}`}
+  b=sh(17)+`<path d="M14 80V40c0-12 8-20 18-20s18 8 18 20v40z" fill="${u('b')}" stroke="#3f200c" stroke-width=".6"/>
+  <path d="M17 77V41c0-10 6.6-17 15-17s15 7 15 17v36z" fill="none" stroke="#f0c29a" stroke-width=".6" opacity=".6"/>
+  <circle cx="32" cy="15.6" r="3" fill="${u('a')}"/><path d="M29 18.6h6l1 2H28z" fill="${u('a')}"/>
+  <circle cx="32" cy="44" r="14" fill="${u('a')}" stroke="#5a3d12" stroke-width=".5"/><circle cx="32" cy="44" r="12.4" fill="${u('f')}"/>
+  <path d="${tk}" stroke="#3a2a1a" stroke-width=".8"/><path d="M32 44l-4.6-5.4M32 44l.8-9.4" stroke="#2a1d12" stroke-width="1" stroke-linecap="round"/><circle cx="32" cy="44" r="1.1" fill="#2a1d12"/>
+  <path d="M24 66h16" stroke="${u('a')}" stroke-width="1"/><circle cx="32" cy="70.4" r="2.4" fill="${u('a')}"/>
+  <rect x="11" y="78.4" width="42" height="3.6" rx="1.2" fill="${u('a')}"/>`}
+ else if(n===8){d+=L('o',BR)+R('h',['#fff1b8','rgba(255,214,110,0)'],.5,.5);
+  b=sh(19)+`<circle cx="9.6" cy="56" r="9" fill="${u('h')}"/>
+  <path d="M8 54c-1.6-3.4-.2-6.6 1.8-9 .6 2.6 2.8 4.2 2 7.2-.4 1.6-2 2.4-3.8 1.8z" fill="#ffd66e"/><path d="M9.4 53c-.6-1.6 0-3.2.8-4.2.4 1.4 1.4 2.4.8 3.8-.2.6-1 .8-1.6.4z" fill="#fff8d6"/>
+  <path d="M11 57.6c4 0 8-1.4 12-1.4 4-4.4 9-6 14-6 6 0 11 2.4 13 6 3 0 5.4-1.6 7-3.4l1.6 1.6c-1.6 3-4.4 5.4-8.6 6-1.4 4-6 7-13 7-8 0-13-2.6-15-6.4-4 0-7.6-.6-11-2.4z" fill="${u('o')}" stroke="#4f2a12" stroke-width=".5"/>
+  <path d="M51 57.2c4.4-1.4 7.6.6 7.6 4s-3 5.6-7 5" stroke="${u('o')}" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M31 50.4c0-2.6 2.4-4.4 6-4.4s6 1.8 6 4.4z" fill="${u('a')}"/><circle cx="37" cy="44.6" r="1.4" fill="${u('a')}"/>
+  <path d="M27.4 60.6c6 2 14 2 20-.6" stroke="#f0c29a" stroke-width=".7" fill="none" opacity=".7"/>
+  <path d="M31 67.6h12l2.4 5H28.6z" fill="${u('o')}"/><rect x="26" y="72.4" width="22" height="3" rx="1" fill="${u('a')}"/>`}
+ else if(n===9){d+=L('c',['#123b52','#2b7a96','#5fb2c4','#174a63'])+L('t',['#5a3a1c','#8a5f34'],1);
+  const fr=(a,len,c)=>{const r=a*Math.PI/180,x2=32+len*Math.cos(r),y2=32+len*Math.sin(r),mx=32+len*.55*Math.cos(r)+(Math.cos(r)>0?2:-2),my=32+len*.55*Math.sin(r)-6;let lf='';for(let k=1;k<9;k++){const t=k/9,px=(1-t)*(1-t)*32+2*(1-t)*t*mx+t*t*x2,py=(1-t)*(1-t)*32+2*(1-t)*t*my+t*t*y2;lf+=`M${px.toFixed(1)} ${py.toFixed(1)}l${(Math.cos(r)*3+1.2).toFixed(1)} ${(4.6-k*.3).toFixed(1)}M${px.toFixed(1)} ${py.toFixed(1)}l${(Math.cos(r)*3-1.2).toFixed(1)} ${(4.6-k*.3).toFixed(1)}`}
+   return `<path d="M32 32Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="1" fill="none"/><path d="${lf}" stroke="${c}" stroke-width="1.1" stroke-linecap="round"/>`};
+  b=sh(13)+`<path d="M30.6 33c.6 8 .2 15-.6 22h4c-.8-7-1.2-14-.6-22z" fill="${u('t')}"/><path d="M30.4 38h3.4M30.4 43h3.4M30.4 48h3.4" stroke="#3d2610" stroke-width=".6"/>`+
+  fr(-150,18,'#3f6b3a')+fr(-30,18,'#3f6b3a')+fr(-115,16,'#557d45')+fr(-65,16,'#557d45')+fr(170,16,'#4a7440')+fr(10,16,'#4a7440')+
+  `<circle cx="30" cy="36" r="1.2" fill="#8a4a1a"/><circle cx="33" cy="37" r="1.2" fill="#a35a22"/><circle cx="31.6" cy="38.6" r="1.1" fill="#7a3f15"/>
+  <path d="M19 54h26l-3 26H22z" fill="${u('c')}" stroke="#0c2a3a" stroke-width=".5"/><rect x="17.4" y="52.4" width="29.2" height="4" rx="1.2" fill="${u('c')}" stroke="#0c2a3a" stroke-width=".5"/>
+  <path d="M21 64c7 1.6 15 1.6 22 0" stroke="#e9dcc0" stroke-width=".8" fill="none"/><path d="${kh(32,71,3.6)}" fill="none" stroke="#e9dcc0" stroke-width=".7"/>
+  <rect x="21" y="79.6" width="22" height="2.4" rx=".8" fill="#0c2a3a"/>`}
+ else if(n===10){d+=L('o',GOLD)+R('t',['#a0532a','#5a2410','#2e1006'],.35,.3);
+  let dt='';[[23,52],[29,51],[35,51],[41,52],[26,47.6],[32,47],[38,47.6],[29,43.6],[35,43.6],[32,40]].forEach(([x,y],k)=>{dt+=`<ellipse cx="${x}" cy="${y}" rx="3.4" ry="2.2" fill="${u('t')}" transform="rotate(${(k*37)%40-20} ${x} ${y})"/><path d="M${x-1.6} ${y-.8}q1.6-.8 3.2 0" stroke="#d98a55" stroke-width=".4" fill="none" opacity=".7"/>`});
+  b=sh(14)+dt+`<path d="M13 54h38c-1 7-8 12-19 12S14 61 13 54z" fill="${u('o')}" stroke="#5a3d12" stroke-width=".5"/>
+  <path d="M13 54h38" stroke="#fff4cf" stroke-width=".8"/><path d="M17 58.4c9 2.6 21 2.6 30 0" stroke="#7a5520" stroke-width=".6" fill="none"/>
+  <path d="M15.4 56l2.4 2.8M20 57.6l1.6 3M26 58.6l.8 3.2M38 58.6l-.8 3.2M44 57.6l-1.6 3M48.6 56l-2.4 2.8" stroke="#7a5520" stroke-width=".5"/>
+  <path d="M29 65.4h6l1 9h-8z" fill="${u('o')}"/><ellipse cx="32" cy="70" rx="4.4" ry="1.4" fill="${u('o')}"/>
+  <path d="M22 81.4c0-4 4.6-7 10-7s10 3 10 7z" fill="${u('o')}" stroke="#5a3d12" stroke-width=".5"/>`}
+ else {d+=L('g',['#cfe0df','#f4faf9','#dbe8e6'])+L('w',['#e6ecea','#ffffff'],1);
+  const ct=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#fbfaf6" stroke="#dcd6c8" stroke-width=".4"/><circle cx="${x-1.6}" cy="${y+1.4}" r="2.2" fill="#f4f1ea"/><circle cx="${x+1.7}" cy="${y+1.3}" r="2.2" fill="#f7f4ee"/><path d="M${x-3} ${y+3}l1.6-1.4M${x+3} ${y+3}l-1.6-1.4M${x} ${y+3.6}v-1.4" stroke="#5a3a1c" stroke-width=".7"/>`;
+  b=sh(11)+`<path d="M30 56C29 42 24 28 20 16M32 56C32 40 33 26 34 10M34 56c2-12 7-24 12-32M31 56c-3-9-8-16-14-22" stroke="#5a3a1c" stroke-width="1" fill="none"/>
+  <path d="M26 33l-2.6-1.4M33 30l2.6-1M39 34l2.4.4" stroke="#5a3a1c" stroke-width=".7"/>`+ct(20,15)+ct(34,9)+ct(46,23)+ct(17,33)+ct(29,22)+
+  `<rect x="22" y="44" width="20" height="38" rx="2" fill="${u('g')}" fill-opacity=".6" stroke="#9fb4b2" stroke-width=".6"/>
+  <rect x="22.6" y="60" width="18.8" height="21.4" rx="1.6" fill="#cfe0dd" opacity=".5"/><path d="M22 60h20" stroke="#b8cccb" stroke-width=".5"/>
+  <path d="M24.6 46v34" stroke="#fff" stroke-width="1.6" opacity=".7"/><path d="M39.4 46v34" stroke="#9fb4b2" stroke-width=".6" opacity=".7"/>
+  <ellipse cx="32" cy="44" rx="10" ry="1.4" fill="none" stroke="#9fb4b2" stroke-width=".6"/>`}
+ return `<svg class="${cls||''}" viewBox="0 0 64 84" aria-hidden="true"><defs>${d}</defs>${b}</svg>`}
+
+function orn(j,cls){if(j%2)return orn2((j-1)/2,'rwo'+(OID++),cls);const P=OP[(j/2)%2],s=j/2,id='rwo'+(OID++),M=`url(#${id}m)`,Z=`url(#${id}g)`,d=P.m[2];
  const cyl=(n,c)=>`<linearGradient id="${id}${n}" x1="0" x2="1"><stop offset="0" stop-color="${c[2]}"/><stop offset=".34" stop-color="${c[0]}"/><stop offset=".7" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`;
  let defs=cyl('m',P.m)+cyl('g',P.g),b='';
  const sh=(rx)=>`<ellipse cx="32" cy="82.6" rx="${rx}" ry="1.5" fill="#000" opacity=".22"/>`;
@@ -4394,7 +4500,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* بطاقة «رحلتي» بدل كتلة التذكارات القديمة */
 function tripBlock(){const M=m();if(!M)return null;const B=bags(),n=learned(B);
  return `<div class="tpset"><h4>${TT[M]}</h4><p>${M===1?`أضأتَ ${ar(n)} نجمة من ${ar(total(B))}.`:M===2?`على رفّك ${ar(n)} كتابًا من ${ar(total(B))}.`:'تذكارات القصص والحقائب، في أماكنها.'}</p><button class="rvp tprv" data-rwpg>افتح ${TT[M]}</button></div>`}
-window.RW={m,gift,seen,page,tripBlock,bags,celebrate,RQ};
+window.RW={m,gift,seen,page,tripBlock,bags,celebrate,RQ,orn,oName};
 })();</script>
 <style>
 #inst{position:fixed;inset:auto 0 0 0;z-index:9999;padding:0 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
