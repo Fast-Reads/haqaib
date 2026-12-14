@@ -4205,10 +4205,17 @@ html.rw1 .hjstats>div:last-child,html.rw1 .mdstats>div:last-child,html.rw1 .bdst
 .rdp .rdn.dn.rwbkn{background:var(--c)!important;border-color:var(--c)!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
 .rdp .rdn.rwbkn svg{width:24px;height:24px}
 .rdp .rdn.lk[style*="--c"],.rdp .rdn.cu[style*="--c"]{}
-.rwrdo{flex:none;display:flex;flex-direction:column;align-items:center;margin-inline-start:4px;opacity:.9}
-.rwrdo>span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fff8e6,#f1e2c2);box-shadow:inset 0 0 0 1px rgba(185,135,58,.45)}
-.rwrdo svg{width:26px;height:26px}.rwrdo small{font:600 10px "Noto Naskh Arabic",sans-serif;color:#8b5e3c}
 .rwln.solo{width:auto!important}.rwln.solo .rwbk{position:relative!important;transform:none!important;right:auto!important}.rwln.solo .rwlnsh{display:none}
+
+.rwpair{display:flex;gap:10px;margin:2px 0 14px}
+.rwpair>button{flex:1 1 0;min-width:0;margin:0!important;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start;gap:8px;padding:12px 12px 14px!important;border-radius:16px!important;text-align:start}
+.rwpair .rwi{flex:none;width:40px!important;height:40px!important;border-radius:12px;display:grid;place-items:center}
+.rwpair .rwi svg{width:26px!important;height:26px!important}
+.rwpair .rdb .rwi{background:#f3e8d4}.rwpair .rdb .rwi svg{width:30px!important;height:22px!important}
+.rwpair .rwh b{font-size:16px!important;line-height:1.35}.rwpair .rwh b em{display:block;font-size:12px;font-family:"Noto Naskh Arabic",serif}
+.rwpair .rwh small,.rwpair .rdb small{font-size:11.5px!important;line-height:1.6!important}
+.rwpair .rdb>span:not(.rwi){display:block}.rwpair .rdb b{font-size:16px!important;line-height:1.35}
+.rwpair .rwh span.t{width:100%}
 @media (prefers-reduced-motion:reduce){.rwcon .st.on,.rwa.nx>svg>path{animation:none}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -4597,22 +4604,25 @@ function roadHead(){const B=bags(),n=learned(B),T=total(B),k=ornN(n,T),O=ordBook
  const left=k<ONUM?OTH(k,T)-n:0;
  const sp=last.map((z,j)=>{const h=22+hsh(z.t.k)%10,w=6+hsh(z.t.k+'w')%3;return `<rect x="${0}" y="${34-h}" width="${w}" height="${h}" rx="1" fill="${z.x.color}"/><rect x="0" y="${34-h+4}" width="${w}" height="1.2" fill="#e3c27a" opacity=".8"/>`});
  let x=4;const g=sp.map((r,j)=>{const z=last[j],w=6+hsh(z.t.k+'w')%3,o=`<g transform="translate(${x} 0)">${r}</g>`;x+=w+1.2;return o}).join('');
- return `<button class="rwrh" data-rwpg><span class="sh"><svg viewBox="0 0 ${Math.max(x+4,60)} 38" aria-hidden="true">${g}<rect x="0" y="34" width="${Math.max(x+4,60)}" height="4" rx="1" fill="#6b4626"/></svg></span><span class="t"><b>${n?`مكتبتك: ${pl(n,'كتابٌ واحد','كتابان','كتب','كتابًا')}`:'مكتبتك تنتظر أوّل كتاب'}</b><small>كلّ محطّةٍ تُتمّها تضع كتابها على رفّك${k<ONUM?`، والتحفة التالية بعد ${pl(left,'كتابٍ واحد','كتابين','كتب','كتابًا')}`:''}</small></span><i>←</i></button>`}
+ return `<button class="rwrh" data-rwpg><span class="sh"><svg viewBox="0 0 ${Math.max(x+4,60)} 38" aria-hidden="true">${g}<rect x="0" y="34" width="${Math.max(x+4,60)}" height="4" rx="1" fill="#6b4626"/></svg></span><span class="t"><b>${n?`مكتبتك: ${pl(n,'كتابٌ واحد','كتابان','كتب','كتابًا')}`:'مكتبتك تنتظر أوّل كتاب'}</b><small>كلّ محطّةٍ تُتمّها تضع كتابها على رفّك</small></span><i>←</i></button>`}
 /* في المعاينة بعد تقدّمٍ كبير: الطريق متقدّمٌ أيضًا */
 if(typeof roadAt==='function'){const _ra=roadAt;roadAt=function(){return DEMO()?(FULL()?roadList().length:Math.min(40,roadList().length)):_ra()}}
 if(typeof road==='function'){const _road=road;road=function(){const r=_road.apply(this,arguments);if(m()!==2)return r;
  const B=bags(),col={},dn=new Set();B.forEach(x=>{col[x.id]=x.color;x.it.forEach(t=>{if(t.d)dn.add(t.k)})});
- const n=learned(B),T=total(B);let oj=ornN(n,T),c=n;const L=roadList(),at=roadAt();
+ const L=roadList(),at=roadAt();
  document.querySelectorAll('.rdp .rdr').forEach((row,k)=>{const s=L[k];if(!s)return;const b=s.k==='t'?BAGS[s.bi]:null,btn=row.querySelector('.rdn');
   if(b&&col[b.id]){btn.style.setProperty('--c',col[b.id]);if(k<at&&dn.has(rdKey(s))){btn.classList.add('rwbkn');btn.innerHTML=BKI;btn.setAttribute('aria-label','محطّة '+ar(k+1)+'، كتابها على رفّك')}}
-  if(k>=at&&s.k==='t'&&!dn.has(rdKey(s))&&oj<ONUM){c++;if(c>=OTH(oj,T)){row.insertAdjacentHTML('beforeend',`<span class="rwrdo" title="${esc(oName(oj))}"><span>${orn(oj)}</span><small>تحفة</small></span>`);oj++}}});
+  });
  const ex=document.querySelector('.rdp .rdex');if(ex)ex.insertAdjacentHTML('afterend',roadHead());
- const en=document.querySelector('.rdp .rdexe');if(en)en.insertAdjacentHTML('afterend','<button class="rwrl end" data-rwpg><span class="t"><b>ومكتبتك</b><small>حيث تجتمع كتب الطريق كلّها، وتحفه، وشهادات حقائبه</small></span><i>←</i></button>');
+ const en=document.querySelector('.rdp .rdexe');if(en)en.insertAdjacentHTML('afterend','<button class="rwrl end" data-rwpg><span class="t"><b>ومكتبتك</b><small>حيث تجتمع كتب الطريق كلّها، وشهادات حقائبه</small></span><i>←</i></button>');
  requestAnimationFrame(()=>{if(typeof roadLines==='function')roadLines()});return r}}
 /* ===== الربط بالتطبيق ===== */
-const _home=home;home=function(){const r=_home.apply(this,arguments);const s=strip();if(s){const at=document.querySelector('.home .dly');if(at)at.insertAdjacentHTML('beforebegin',s)}sw();return r};
+const _home=home;home=function(){const r=_home.apply(this,arguments);const s=strip();if(s){const at=document.querySelector('.home .dly');if(at)at.insertAdjacentHTML('beforebegin',s);pairRoad()}sw();return r};
+/* الطريق حدّ المكتبة في الصفحة الرئيسيّة */
+function pairRoad(){if(m()!==2)return;const h=document.querySelector('.home .rwh'),d=document.querySelector('.home .rdb');if(!h||!d||h.parentNode.classList.contains('rwpair'))return;const w=document.createElement('div');w.className='rwpair';h.before(w);w.append(h,d);
+ if(!d.querySelector('.rwi'))d.insertAdjacentHTML('afterbegin','<span class="rwi"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M6 34C18 34 16 20 30 20S42 6 54 6" fill="none" stroke="#c9a457" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="6" cy="34" r="3.6" fill="#8b5e3c"/><circle cx="30" cy="20" r="3.6" fill="#8b5e3c"/><circle cx="54" cy="6" r="3.6" fill="none" stroke="#8b5e3c" stroke-width="1.8"/></svg></span>')}
 if(typeof bag==='function'){const _bag=bag;bag=function(){const r=_bag.apply(this,arguments);const M=m();if(M===1||M===2)document.querySelectorAll('.hjban small,.mdban small,.bdban small,.uhban small').forEach(e=>{e.textContent=e.textContent.replace(/\s*·\s*في حقيبتك.*$/,'')});return r}}
-if(document.querySelector('.home .dly')&&!document.querySelector('.rwh')){const s=strip();if(s)document.querySelector('.home .dly').insertAdjacentHTML('beforebegin',s);setTimeout(sw,0)}
+if(document.querySelector('.home .dly')&&!document.querySelector('.rwh')){const s=strip();if(s){document.querySelector('.home .dly').insertAdjacentHTML('beforebegin',s);pairRoad()}setTimeout(sw,0)}
 const _trip=trip;trip=function(){const r=_trip.apply(this,arguments);sw();return r};
 if(typeof end==='function'){const _end=end;end=function(){const t=G&&G.t,rvx=t&&t.id==='_rv',ch=t&&t.id&&String(t.id).indexOf('_ch.')===0,b0=m()?doneKeys():null;const r=_end.apply(this,arguments);
  if(ch){const id=t.id.slice(4),n=t.cards.filter(c=>c.t==='game').length,ok=G.sc>=Math.min(n,4);const o=R();o.ch=o.ch||{};const p=o.ch[id]||{};o.ch[id]={b:Math.max(p.b||0,G.sc),n,p:!!(p.p||ok)};RS(o);
