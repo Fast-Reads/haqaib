@@ -3867,7 +3867,7 @@ window.KEEPSAKES={page};
    ٠: كما كان (التذكارات القديمة). العدّ من إتمام العناوين نفسه (isDone)، والقصص الطويلة تُعدّ من إتمامها. */
 if(typeof BAGS==='undefined'||typeof trip!=='function'||typeof home!=='function')return;
 const MK='hqRwMode',RK='hqRw',DEF=window.RW_DEFAULT||0;
-const m=()=>{const v=parseInt(localStorage.getItem(MK),10);return isNaN(v)?DEF:v};
+const m=()=>{const v=parseInt(localStorage.getItem(MK),10),r=isNaN(v)?DEF:v;return r?2:0};
 const R=()=>{try{return JSON.parse(localStorage.getItem(RK))||{}}catch(e){return {}}};
 const RS=o=>{try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}};
 const lj=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
@@ -4065,6 +4065,27 @@ const css=`
 html.rw1 .hjbagb,html.rw1 .mdbagb,html.rw1 .bdbagb,html.rw1 .uhbagb,html.rw2 .hjbagb,html.rw2 .mdbagb,html.rw2 .bdbagb,html.rw2 .uhbagb{display:none!important}
 html.rw1 [data-hjbag].ghost,html.rw1 [data-mdbag].ghost,html.rw1 [data-bdbag].ghost,html.rw1 [data-uhbag].ghost,html.rw2 [data-hjbag].ghost,html.rw2 [data-mdbag].ghost,html.rw2 [data-bdbag].ghost,html.rw2 [data-uhbag].ghost{display:none!important}
 html.rw1 .hjstats>div:last-child,html.rw1 .mdstats>div:last-child,html.rw1 .bdstats>div:last-child,html.rw1 .uhstats>div:last-child,html.rw2 .hjstats>div:last-child,html.rw2 .mdstats>div:last-child,html.rw2 .bdstats>div:last-child,html.rw2 .uhstats>div:last-child{display:none!important}
+/* رفّ التحف */
+.rwor{margin:0 0 26px;padding:14px 12px 12px;border-radius:18px;background:radial-gradient(120% 80% at 50% 0,#3a2a1c,#22180f 70%);color:#efe3c8;box-shadow:0 6px 16px rgba(40,25,10,.2),inset 0 0 0 1px rgba(201,164,87,.25)}
+.rwor h4{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 10px;font:700 19px "Amiri",serif;color:#f0d692}
+.rwor h4 span{font:500 12.5px "Noto Naskh Arabic",serif;color:#bfae8c}
+.rwnis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;padding:4px 2px 0}
+.rwni{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:112px;padding:10px 4px 0;border:0;border-radius:40px 40px 4px 4px;background:radial-gradient(70% 55% at 50% 38%,rgba(255,226,160,.22),transparent 70%),linear-gradient(180deg,#2a1e13,#1a120b);box-shadow:inset 0 0 0 1px rgba(201,164,87,.35),inset 0 -8px 0 #5a3d24,inset 0 -9px 0 rgba(255,220,150,.25);cursor:pointer;font:inherit;color:inherit}
+.rwni svg{width:auto;height:84px;max-width:100%;margin-bottom:8px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.rwni.on{box-shadow:inset 0 0 0 1.5px #e3c27a,inset 0 -8px 0 #5a3d24,0 0 14px rgba(240,214,146,.3)}
+.rwni.nx{cursor:default;background:linear-gradient(180deg,#22180f,#170f09)}
+.rwni .sil{filter:brightness(0) opacity(.42);margin-bottom:8px}
+.rwni em{position:absolute;top:8px;left:0;right:0;font:600 10.5px/1.4 "Noto Naskh Arabic",serif;font-style:normal;color:#cdb98d;text-align:center}
+.rwni em b{color:#f0d692}
+.rworcap{margin:12px 4px 2px;font:500 13px/1.8 "Noto Naskh Arabic",serif;color:#d8c8a6;text-align:center}
+.rworcap b{color:#f0d692;font-weight:700}
+.rwbe{flex:none;align-self:flex-end;display:flex;align-items:flex-end;height:80px;margin-inline-start:auto;padding:0 4px;cursor:pointer}
+.rwbe svg{height:78px;width:auto;filter:drop-shadow(0 2px 3px rgba(60,35,10,.35))}
+.rwcel .ci svg[viewBox="0 0 64 84"]{width:auto;height:100%}
+/* سياق سؤال المراجعة */
+.gq .rvc{display:block;margin:0 auto 16px;max-width:30em;max-height:10.5em;overflow:auto;padding:10px 14px;border-radius:12px;background:rgba(127,127,127,.1);border:1px solid rgba(127,127,127,.25);font:500 14.5px/1.85 "Noto Naskh Arabic",serif;color:inherit;opacity:.88;text-align:right}
+.gq .rvc b{display:block;margin-bottom:2px;font:700 12px "Noto Naskh Arabic",serif;opacity:.7}
+@media (max-width:380px){.rwnis{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.rwcon .st.on,.rwa.nx>svg>path{animation:none}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -4091,7 +4112,7 @@ function pgSky(nw){const B=bags(),n=learned(B),T=total(B);
  <div class="rwsky">${B.slice().sort((a,b)=>(b.full-a.full)||(b.d/b.n-a.d/a.n)).map(x=>con(x,nw)).join('')}</div>`}
 /* ===== المكتبة (الخيار ٢) ===== */
 function shade(c,k){const n=parseInt(c.slice(1),16);let r=n>>16&255,g=n>>8&255,b=n&255;const f=[1,.82,.68,.9,.76][k%5];return `rgb(${r*f|0},${g*f|0},${b*f|0})`}
-function shelf(x,nw){const q=QS(x.b).length,pass=chPass(x.id),rv=new Set(RV());let nx=0;
+function shelf(x,nw,u){const q=QS(x.b).length,pass=chPass(x.id),rv=new Set(RV());let nx=0;
  const books=x.it.map((t,k)=>{const h=hsh(t.k),w=t.long?34:22+h%9,hh=t.long?110:86+h%22;
   if(t.d&&rv.has(t.k))return `<button class="rwbk mv" style="--c:${x.color};--w:${w}px;--h:${hh-6}px" ${SEL?`data-rwpk="${esc(t.k)}"`:`data-rwt="${esc(t.n)}"`} aria-label="${esc(t.n)} على رفّ المراجعة"><span></span></button>`;
   if(t.d)return `<button class="rwbk${nw&&nw.has(t.k)?' new':''}${SEL?' pk':''}" style="--c:${shade(x.color,h)};--w:${w}px;--h:${hh}px" ${SEL?`data-rwpk="${esc(t.k)}"`:`data-rwt="${esc(t.n)}"`} aria-label="${esc(t.n)}"><span>${esc(t.n)}</span></button>`;
@@ -4099,7 +4120,7 @@ function shelf(x,nw){const q=QS(x.b).length,pass=chPass(x.id),rv=new Set(RV());l
  const left=x.n-x.d;
  const scr=x.full?`<div class="rwscr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 18h48a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V30"/><path d="M22 30a8 8 0 0 1 0-12M36 40h30M36 52h30M36 64h20"/></svg><span><b>خلاصة الحقيبة</b>${pass||!q?'وأتممتَ تحدّيها':'ومعها تحدٍّ من ٥ أسئلة'}</span><button class="gh" data-rwsum="${x.i}">اقرأها</button>${q&&!pass?`<button data-rwch="${x.i}">التحدّي</button>`:''}</div>`
   :`<div class="rwscr lk"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 46V34a20 20 0 0 1 40 0v12M24 46h52v40H24zM50 60v12"/></svg><span>بقي ${cnt(left,'كتابٌ واحد','كتابان','كتب','كتابًا')} ليكتمل الرفّ وتصلك خلاصة الحقيبة${q?' وتحدّيها':''}</span></div>`;
- return `<div class="rwshelf" style="--c:${x.color}"><h4>${esc(x.name)}<span>${ar(x.d)} / ${ar(x.n)}</span></h4><div class="rwbooks">${books}</div>${scr}</div>`}
+ return `<div class="rwshelf" style="--c:${x.color}"><h4>${esc(x.name)}<span>${ar(x.d)} / ${ar(x.n)}</span></h4><div class="rwbooks">${books}${u>=0?`<span class="rwbe" data-rworn="${u}" aria-label="${esc(oName(u))}">${orn(u)}</span>`:''}</div>${scr}</div>`}
 function cnt(n,o,t,f,m){return n===1?o:n===2?t:`<b style="display:inline">${ar(n)}</b> ${n<=10?f:m}`}
 function rkBox(n){const k=rank(n),nx=RANKS[k+1];const p=nx?Math.round((n-RANKS[k][0])/(nx[0]-RANKS[k][0])*100):100;
  return `<div class="rwrk"><span class="rwbg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${kh(50,50,47)}" fill="url(#rwbgg)" stroke="#9c7330" stroke-width="1.5"/><path d="${kh(50,50,39)}" fill="none" stroke="#fff3cf" stroke-opacity=".6" stroke-width="1"/><defs><radialGradient id="rwbgg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f3d995"/><stop offset="1" stop-color="#b9873a"/></radialGradient></defs></svg><i>${ar(k+1)}</i></span><span><b>${RANKS[k][1]}</b><small>${nx?`بقي ${ar(nx[0]-n)} لتصير «${nx[1]}»`:'بلغتَ آخر الألقاب'}</small><i><u style="--p:${p}%"></u></i></span></div>`}
@@ -4109,8 +4130,21 @@ const RVs=a=>{const o=R();o.rv=a;RS(o)};
 const tOf=k=>{const [bid,tid]=k.split('/');const b=BAGS.find(z=>z.id===bid);return b&&(b.titles||[]).find(t=>t.id===tid)};
 const RVT={order:1,match:1,sort:1,num:1,build:1,spot:1},rvOk=c=>c&&(c.t==='game'?c.o&&c.a!=null&&!(c.k==='ماذا حدث؟'&&(c.q||'').length<45):RVT[c.t]&&(c.t!=='order'||c.o));
 /* أسئلة القصص الطويلة (الهجرة، المدينة، بدر، أُحد، يوسف) من وقفات «توقّع» فيها، بنصّها وجوابها كما هي */
-const LQ=id=>{const L=LONG().find(x=>x[0]===id);if(!L)return[];const sr=id!=='yusuf';return (L[4].SC||[]).filter(x=>x&&x.q&&Array.isArray(x.o)&&x.a!=null&&x.x).map(x=>({t:'game',k:L[1],bg:'gold',q:x.q,o:x.o,a:x.a,r:x.x,s:sr&&x.s!=null?'«الرحيق المختوم» · ص'+ar(x.s):''}))};
-const RQ=keys=>{const a=[];keys.forEach(k=>{if(k.indexOf('long/')===0){a.push(...LQ(k.slice(5)));return}const t=tOf(k);if(t)(t.cards||[]).concat(t.more||[]).forEach(c=>{if(rvOk(c))a.push(c)})});return a};
+/* سياق السؤال: ما قبله في القصّة، حتى يُفهم السؤال وحده */
+const tx=v=>String(v==null?'':v).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+const tail=(a,n)=>{const t=a.filter(Boolean).join(' ');if(t.length<=n)return t;const c=t.slice(t.length-n),i=c.indexOf(' ');return '… '+c.slice(i+1)};
+const ctxBox=(t,l)=>t?`<span class="rvc"><b>${l||'قبلها في القصّة'}</b>${esc(t)}</span>`:'';
+const vtx=v=>!Array.isArray(v)?'':typeof v[0]==='string'?'﴿'+tx(v[2])+'﴾':'﴿'+tx(v[1])+'﴾';
+const scTx=y=>!y?'':y.q?[tx(y.q),tx(Array.isArray(y.o)&&y.a!=null?'— '+y.o[y.a]:''),tx(y.x),vtx(y.rv),tx(y.y)].join(' '):[y.h?tx(y.h)+':':'',tx(y.x),y.hd?'«'+tx(y.hd)+'»':'',vtx(y.v),tx(y.y),tx(y.z)].join(' ');
+const LQ=id=>{const L=LONG().find(x=>x[0]===id);if(!L)return[];const sr=id!=='yusuf',S=L[4].SC||[];const out=[];
+ S.forEach((x,i)=>{if(!(x&&x.q&&Array.isArray(x.o)&&x.a!=null&&x.x))return;let c=scTx(S[i-1]);if(c.length<140&&i>1)c=scTx(S[i-2])+' '+c;
+  out.push({t:'game',k:L[1],bg:'gold',q:ctxBox(tail([c],460))+esc(tx(x.q)),o:x.o,a:x.a,r:x.x,s:sr&&x.s!=null?'«الرحيق المختوم» · ص'+ar(Array.isArray(x.s)?x.s[0]:x.s):''})});return out};
+const cdTx=c=>{if(!c)return '';if(c.t==='game')return [tx(c.q),c.o&&c.a!=null?'— '+tx(c.o[c.a]):'',tx(c.r)].join(' ');
+ if(Array.isArray(c.l))return c.l.map(z=>typeof z==='string'?tx(z):z&&z.q?tx(z.q):'').join(' ');if(Array.isArray(c.m))return c.m.map(z=>tx(Array.isArray(z)?z[1]:z)).join(' ');return ''};
+const needCx=c=>c.t==='game'&&(c.k==='ماذا حدث؟'||/^(و|ف|ثمّ|ثم)/.test(tx(c.q))||tx(c.q).length<45);
+const RQ=keys=>{const a=[];keys.forEach(k=>{if(k.indexOf('long/')===0){a.push(...LQ(k.slice(5)));return}const t=tOf(k);if(!t)return;const cs=(t.cards||[]).concat(t.more||[]);
+ cs.forEach((c,i)=>{if(!rvOk(c)&&!(c&&c.t==='game'&&c.o&&c.a!=null))return;const d=Object.assign({},c,{from:esc(t.name)});
+  if(needCx(c)){let j=i-1,cx='';while(j>=0&&!(cx=cdTx(cs[j])))j--;d.q=ctxBox(tail([cx],420),'قبلها')+c.q}a.push(d)})});return a};
 function rvShelf(B){const all=new Map();B.forEach(x=>x.it.forEach(t=>{if(t.d)all.set(t.k,{t,x})}));
  const ks=RV().filter(k=>all.has(k)),q=RQ(ks).length,nq=q;
  const books=ks.map(k=>{const {t,x}=all.get(k),h=hsh(k);return `<button class="rwbk" style="--c:${shade(x.color,h)};--w:${t.long?32:22+h%9}px;--h:${t.long?104:86+h%18}px" ${SEL?`data-rwpk="${esc(k)}"`:`data-rwt="${esc(t.n)}"`} aria-label="${esc(t.n)}"><span>${esc(t.n)}</span></button>`}).join('');
@@ -4119,9 +4153,102 @@ function rvShelf(B){const all=new Map();B.forEach(x=>x.it.forEach(t=>{if(t.d)all
  return `<div class="rwrv${SEL?' sel':''}"><h4>رفّ المراجعة<span>${ks.length?pl(ks.length,'كتابٌ واحد','كتابان','كتب','كتابًا'):'فارغ'}</span></h4><div class="rwbooks rv">${books||'<span class="rwrvx">لا كتب هنا بعد</span>'}</div><p>${hint}</p><div class="rwact">${act}</div></div>`}
 function rvGo(){const ks=RV(),q=RQ(ks);if(!q.length)return;const pick=shuffle(ks.slice()).flatMap(k=>RQ([k]));const b0=BAGS.findIndex(b=>b.id===ks[0].split('/')[0]);
  run({id:'_rv',name:'امتحان رفّ المراجعة',cards:pick},{bi:Math.max(0,b0)});const x=document.querySelector('#app .top .x[data-bag]');if(x){x.removeAttribute('data-bag');x.setAttribute('data-rwpg','')}}
+/* ===== رفّ التحف: تحفةٌ جديدة كلّ ٥ كتب ===== */
+const OP=[{m:['#f6dc96','#c99a45','#7d5a24'],g:['#9fd8cf','#3f9a92','#1f5e5a'],fl:'rose',bd:'#d48a2c',wd:'#4a2f1f',pr:'#f1ebdf'},
+ {m:['#f4c7a2','#b8714a','#6b3a22'],g:['#9db4e4','#3c5aa0','#1f2f5e'],fl:'jas',bd:'#47a89e',wd:'#2b2321',pr:'#eadcbf'}];
+const ON=[['مزهريّةٌ ووردة','مزهريّةٌ وياسمين'],['فانوسٌ ذهبيّ','فانوسٌ نحاسيّ'],['إبريقٌ فيروزيّ','إبريقٌ لازورديّ'],['مبخرةٌ ذهبيّة','مبخرةٌ نحاسيّة'],
+ ['ساعةٌ رمليّة','ساعةٌ رمليّةٌ نحاسيّة'],['محبرةٌ وقلم','محبرةٌ لازورديّة'],['دلّةٌ ذهبيّة','دلّةٌ نحاسيّة'],['مسبحةُ كهرمان','مسبحةُ فيروز'],
+ ['أسطرلاب','أسطرلابٌ نحاسيّ'],['شمعدان','شمعدانٌ نحاسيّ'],['صحنٌ فيروزيّ','صحنٌ لازورديّ'],['صندوقُ صدف','صندوقُ عاج']];
+const ONUM=24,OTH=(j,T)=>j<ONUM-1?(j+1)*5:Math.max(T,(ONUM-1)*5+2);
+const oName=j=>ON[j%12][Math.floor(j/12)%2];
+let OID=0;
+function orn(j,cls){const P=OP[Math.floor(j/12)%2],s=j%12,id='rwo'+(OID++),M=`url(#${id}m)`,Z=`url(#${id}g)`,d=P.m[2];
+ const cyl=(n,c)=>`<linearGradient id="${id}${n}" x1="0" x2="1"><stop offset="0" stop-color="${c[2]}"/><stop offset=".34" stop-color="${c[0]}"/><stop offset=".7" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`;
+ let defs=cyl('m',P.m)+cyl('g',P.g),b='';
+ const sh=(rx)=>`<ellipse cx="32" cy="82.6" rx="${rx}" ry="1.5" fill="#000" opacity=".22"/>`;
+ const fl=(x,y,r)=>{let o='';for(let k=0;k<5;k++)o+=`<ellipse cx="${x}" cy="${y-r*.55}" rx="${r*.36}" ry="${r*.55}" fill="#fbf8f1" stroke="#ddd3bf" stroke-width=".3" transform="rotate(${k*72} ${x} ${y})"/>`;return o+`<circle cx="${x}" cy="${y}" r="${r*.2}" fill="#e8c35a"/>`};
+ if(s===0){b=sh(12)+`<path d="M32 37c0-9 1-16 2.5-24M31 37c-1-6-4-10-8.5-13.5M33 37c2-6 5-10 8-12.5" stroke="#4f6b3c" stroke-width="1.1" fill="none"/>
+  <path d="M33.4 27c4-4 9-4.4 11.2-2.2-3 3-7.4 4-11.2 2.2zM31 31.5c-4-2.2-8.2-1.4-10.2 1 3 2 7.2 1.8 10.2-1z" fill="#6f8f55"/>`+
+  (P.fl==='rose'?`<circle cx="34.5" cy="11" r="7" fill="#9b2c38"/><path d="M28 11.5c0-4.2 3-7.2 6.5-7.2s6.5 3 6.5 7.2c-2-2-4.2-3-6.5-3s-4.5 1-6.5 3z" fill="#c04c58"/><path d="M31.4 11.4c1-2 2-3 3.1-3s2.1 1 3.1 3c-1 1.1-2 1.8-3.1 1.8s-2.1-.7-3.1-1.8z" fill="#741c28"/><path d="M28.3 12.6c1 3 3.2 5 6.2 5s5.2-2 6.2-5" stroke="#741c28" stroke-width=".7" fill="none"/><path d="M22.6 23.6c-2.2-1.8-2.4-5-.4-6.4 2 1.2 2.4 4.4.4 6.4z" fill="#b8404c"/><path d="M41.6 24.6c1.4-2.4 4.2-3.4 6-2.2-.8 2.2-3.6 3.2-6 2.2z" fill="#b8404c"/>`
+   :fl(34.5,11,7)+fl(22.6,21.5,5)+fl(42,22.5,5))+
+  `<path d="M25 80.5h14c1-3 6-7 9-13 3-7 1-14-4-19-2-2-3-4-3-6v-4.5H23v4.5c0 2-1 4-3 6-5 5-7 12-4 19 3 6 8 10 9 13z" fill="${Z}" stroke="${P.g[2]}" stroke-width=".5"/>
+  <rect x="22.5" y="35" width="19" height="3.2" rx="1.2" fill="${M}"/><path d="M20.6 51.6c7.4 2.2 15.4 2.2 22.8 0M17.4 68.6c9.6 2.4 19.6 2.4 29.2 0" stroke="${M}" stroke-width="1.3" fill="none"/>
+  <path d="${kh(32,60.5,4.6)}" fill="none" stroke="${M}" stroke-width=".9"/><rect x="23.6" y="79" width="16.8" height="3" rx="1" fill="${M}"/>`}
+ else if(s===1){defs+=`<radialGradient id="${id}l" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#f6cf72"/><stop offset="1" stop-color="#a8691f"/></radialGradient>`;
+  b=sh(12)+`<circle cx="32" cy="6" r="3" fill="none" stroke="${M}" stroke-width="1.4"/><path d="M32 9.5l-10.5 11.5h21z" fill="${M}" stroke="${d}" stroke-width=".4"/>
+  <rect x="19" y="21" width="26" height="3.2" rx="1" fill="${M}"/><path d="M21 24.2h22l-2 37.8H23z" fill="url(#${id}l)"/>
+  <path d="M32 52c-2.4-3-1.6-6.4 0-9.4 1.6 3 2.4 6.4 0 9.4z" fill="#fffbe6"/>
+  <path d="M26.8 24.2l.9 37.8M37.2 24.2l-.9 37.8M21.8 41.6h20.4" stroke="${M}" stroke-width="1.1"/>
+  <path d="M22.4 30.4c1.2-3 2.2-4.4 2.2-4.4s1 1.4 2.2 4.4M37.4 30.4c1.2-3 2.2-4.4 2.2-4.4s1 1.4 2.2 4.4" stroke="${M}" stroke-width=".8" fill="none"/>
+  <path d="M21 24.2h22l-2 37.8H23z" fill="none" stroke="${M}" stroke-width="1.7"/><path d="M22.4 62h19.2l-3 5.6H25.4z" fill="${M}"/>
+  <rect x="20" y="67.4" width="24" height="3.2" rx="1" fill="${M}"/><path d="M23.4 70.6l-1.2 10.2h3.6l1.2-10.2zM40.6 70.6l1.2 10.2h-3.6l-1.2-10.2z" fill="${M}"/>`}
+ else if(s===2){b=sh(10)+`<path d="M38 36.5c9-2.4 14.6 6 10.6 16.2-1.2 3-3.2 6-6.2 8.2" stroke="${M}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M21.4 62.6C15 58.4 12 48 9 36l3-1c3 10.4 6.2 18.4 11.4 22.4z" fill="${Z}" stroke="${P.g[2]}" stroke-width=".5"/><path d="M8.6 37.4L6.2 33.6l5.2-1.4z" fill="${M}"/>
+  <path d="M26 82h12l-1-4c6-2 11-8 11-15 0-8-6-13-10-16V33H27v14c-4 3-10 8-10 16 0 7 5 13 11 15z" fill="${Z}" stroke="${P.g[2]}" stroke-width=".5"/>
+  <path d="M26.4 33c0-5 2.6-8 5.6-8s5.6 3 5.6 8z" fill="${M}"/><circle cx="32" cy="23" r="2" fill="${M}"/><rect x="25.4" y="32.4" width="13.2" height="2.6" rx="1" fill="${M}"/>
+  <path d="M25 47.4h14M19.4 70.4h25.2" stroke="${M}" stroke-width="1.3"/><path d="${kh(32,60.4,5.6)}" fill="none" stroke="${M}" stroke-width=".9"/><path d="${kh(32,60.4,2.4)}" fill="${M}"/>
+  <rect x="25" y="79.4" width="14" height="2.8" rx="1" fill="${M}"/>`}
+ else if(s===3){b=sh(13)+`<path d="M31 38c-4.4-5 4.2-8.4 0-13.4s3.8-8.6 1-13.6M35 37c-3-3.6 3-6 .4-9.6" stroke="#b9ad9a" stroke-width="1.1" fill="none" opacity=".75" stroke-linecap="round"/>
+  <path d="M24 45c2-4 5-6.4 8-6.4s6 2.4 8 6.4z" fill="#5a3d26"/><circle cx="31" cy="43.4" r="1.4" fill="#f2a641"/><circle cx="34.4" cy="44" r="1" fill="#f2a641"/>
+  <rect x="16.6" y="44.6" width="30.8" height="4.2" rx="1.6" fill="${M}"/><path d="M18.4 48.8h27.2l-4 18.6H22.4z" fill="${Z}" stroke="${M}" stroke-width="1.2"/>
+  <path d="M22 53.4h20M23.4 62.6h17.2" stroke="${M}" stroke-width=".9"/><path d="M25 58l2.4-3.4 2.4 3.4-2.4 3.4zM29.6 58l2.4-3.4 2.4 3.4-2.4 3.4zM34.2 58l2.4-3.4 2.4 3.4-2.4 3.4z" fill="${M}"/>
+  <path d="M27 67.4h10l-1.6 8.4h-6.8z" fill="${M}"/><path d="M20 82h24l-3.4-6.2H23.4z" fill="${M}" stroke="${d}" stroke-width=".4"/>`}
+ else if(s===4){b=sh(15)+`<path d="M22 13h20c0 12-8 18-8 30s8 18 8 31H22c0-13 8-19 8-31s-8-18-8-30z" fill="#eef4f2" fill-opacity=".5" stroke="#b9c6c4" stroke-width=".8"/>
+  <path d="M25 24.4h14c-1.2 5.6-5 9.6-7 12.6-2-3-5.8-7-7-12.6z" fill="#d9b26a"/><path d="M32 37v28" stroke="#d9b26a" stroke-width=".9"/><path d="M23.2 73.8c1-6 5-10 8.8-11.4 3.8 1.4 7.8 5.4 8.8 11.4z" fill="#d9b26a"/>
+  <path d="M24.6 16c1 6 4 10 5.2 13" stroke="#fff" stroke-width="1" opacity=".7" fill="none"/>
+  <path d="M19 13v61M45 13v61" stroke="${M}" stroke-width="2.2"/><rect x="15.4" y="7.6" width="33.2" height="5.4" rx="1.6" fill="${M}" stroke="${d}" stroke-width=".4"/><rect x="15.4" y="74" width="33.2" height="5.4" rx="1.6" fill="${M}" stroke="${d}" stroke-width=".4"/>
+  <circle cx="19" cy="81" r="1.6" fill="${M}"/><circle cx="45" cy="81" r="1.6" fill="${M}"/><circle cx="32" cy="5.6" r="1.8" fill="${M}"/>`}
+ else if(s===5){b=sh(16)+`<path d="M36.4 52L53 9.4" stroke="#a87b4a" stroke-width="3" stroke-linecap="round"/><path d="M52.4 11l2.6-6.6" stroke="#3a2a1a" stroke-width="2" stroke-linecap="round"/><path d="M38.6 46.4l2-5" stroke="#c9a06c" stroke-width="1" opacity=".8"/>
+  <path d="M16 80.4h32c2-4 3-9 1-14-3-6-9-8.4-17-8.4s-14 2.4-17 8.4c-2 5-1 10 1 14z" fill="${Z}" stroke="${P.g[2]}" stroke-width=".5"/>
+  <rect x="25" y="52" width="14" height="7" rx="1.4" fill="${M}"/><rect x="22.6" y="50" width="18.8" height="3.2" rx="1" fill="${M}"/>
+  <path d="M15.4 70.4h33.2" stroke="${M}" stroke-width="1.3"/><path d="M20 75.6c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0 4 1.6 6 0" stroke="${M}" stroke-width=".8" fill="none"/>
+  <path d="M30.4 64l1.6-2.4 1.6 2.4-1.6 2.4z" fill="${M}"/>`}
+ else if(s===6){b=sh(14)+`<path d="M38 40.4c7 1 10.4 8 8.4 16-1.2 5-3.2 9-6.2 12" stroke="${M}" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+  <path d="M26 53C18 49 13 41 9 29l3-.6c-.4 1 .6 2 2 3C17 39 21 45 27.4 48z" fill="${M}" stroke="${d}" stroke-width=".4"/>
+  <path d="M26 56c0-8 1-14 2-18h8c1 4 2 10 2 18z" fill="${M}" stroke="${d}" stroke-width=".4"/><path d="M27 38.4c0-4 2-7 5-8 3 1 5 4 5 8z" fill="${M}" stroke="${d}" stroke-width=".4"/>
+  <path d="M32 30.6c-1-4 0-8 0-12.4 1 4.4 1 8.4 0 12.4z" fill="${M}"/><circle cx="32" cy="17" r="1.9" fill="${M}"/>
+  <rect x="24.6" y="55.6" width="14.8" height="3.2" rx="1" fill="${M}"/><path d="M21 76.4c-1-8 2-14 6-17.6h10c4 3.6 7 9.6 6 17.6z" fill="${M}" stroke="${d}" stroke-width=".4"/>
+  <path d="M22.6 69.4h18.8M23.4 65h17.2" stroke="${d}" stroke-width=".6" opacity=".55"/><path d="M17 82.4h30l-4-6H21z" fill="${M}" stroke="${d}" stroke-width=".4"/>`}
+ else if(s===7){let bd='';const N=26;for(let k=0;k<N;k++){const t=k/N*Math.PI*2,x=32+12.4*Math.sin(t),y=15+44*(1-Math.cos(t))/2;bd+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.05" fill="${P.bd}" stroke="${d}" stroke-width=".3"/><circle cx="${(x-.6).toFixed(1)}" cy="${(y-.7).toFixed(1)}" r=".6" fill="#fff" opacity=".55"/>`}
+  b=sh(12)+`<path d="M50 80V8.6H32v4" stroke="${M}" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="50" cy="7.4" r="2.2" fill="${M}"/>
+  <path d="M42 82h16l-2.4-4H44.4z" fill="${M}"/>`+bd+`<circle cx="32" cy="62.4" r="2.8" fill="${P.bd}" stroke="${d}" stroke-width=".3"/><path d="M32 65l-3.4 13h6.8z" fill="${P.bd}" opacity=".9"/><path d="M30 68.4l-1 9M32 68l0 10M34 68.4l1 9" stroke="${d}" stroke-width=".35" opacity=".6"/>
+  <ellipse cx="22" cy="81" rx="10" ry="1.6" fill="${M}" opacity=".9"/>`}
+ else if(s===8){let tk='';for(let k=0;k<48;k++){const a=k*7.5*Math.PI/180,r1=21.4,r2=k%4?23:24;tk+=`M${(32+r1*Math.cos(a)).toFixed(1)} ${(42+r1*Math.sin(a)).toFixed(1)}L${(32+r2*Math.cos(a)).toFixed(1)} ${(42+r2*Math.sin(a)).toFixed(1)}`}
+  b=sh(12)+`<path d="M20 82.4h24l-4-5H24z" fill="${M}"/><path d="M29.4 77.4h5.2l1-11h-7.2z" fill="${M}"/>
+  <circle cx="32" cy="8.6" r="3" fill="none" stroke="${M}" stroke-width="1.4"/><path d="M25.4 19.4c0-4 3-7.4 6.6-7.4s6.6 3.4 6.6 7.4z" fill="${M}" stroke="${d}" stroke-width=".4"/>
+  <circle cx="32" cy="42" r="24.4" fill="${M}" stroke="${d}" stroke-width=".6"/><circle cx="32" cy="42" r="20.6" fill="${d}" opacity=".28"/><path d="${tk}" stroke="${d}" stroke-width=".5"/>
+  <circle cx="32" cy="42" r="14" fill="none" stroke="${P.m[0]}" stroke-width=".5" opacity=".8"/><circle cx="32" cy="42" r="8" fill="none" stroke="${P.m[0]}" stroke-width=".5" opacity=".8"/><path d="M11.4 42h41.2M32 21.4v41.2" stroke="${P.m[0]}" stroke-width=".45" opacity=".7"/>
+  <circle cx="32" cy="38" r="12" fill="none" stroke="${M}" stroke-width="1.6"/><path d="M32 22.4l2 7-2 2-2-2zM47 44l-6.4-1.6 1-2.6 6.2 1.6zM18.6 48.6l6-3 1.6 2.2-5.4 3.6z" fill="${M}"/>
+  <path d="M14.6 53.6L49.4 30.4" stroke="${P.m[0]}" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="42" r="2.2" fill="${P.m[0]}" stroke="${d}" stroke-width=".4"/>`}
+ else if(s===9){defs+=`<linearGradient id="${id}f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#f3a93a"/></linearGradient>`;
+  b=sh(14)+`<circle cx="32" cy="8.4" r="9" fill="#ffd970" opacity=".16"/><path d="M32 1.6c3 4 4 7.2 2.6 9.6-1 1.6-4.2 1.6-5.2 0C28 8.8 29 5.6 32 1.6z" fill="url(#${id}f)"/><path d="M32 11.4v2.6" stroke="#3a2a1a" stroke-width=".8"/>
+  <rect x="28.4" y="13.8" width="7.2" height="25" rx="1" fill="#f6efe0" stroke="#d8cbb0" stroke-width=".5"/><path d="M35.6 17.6v6.4c0 1-1.3 1-1.3 0v-4.6z" fill="#efe4cf"/>
+  <rect x="27.6" y="37.8" width="8.8" height="6" rx="1" fill="${M}"/><ellipse cx="32" cy="44.6" rx="11" ry="2.6" fill="${M}" stroke="${d}" stroke-width=".4"/>
+  <path d="M29.2 46.6l1 13.4-2 3 2 3-1 9.4h5.6l-1-9.4 2-3-2-3 1-13.4z" fill="${M}" stroke="${d}" stroke-width=".4"/>
+  <path d="M17.4 82.4h29.2c0-3.4-4.4-6.6-9.6-7.4H27c-5.2.8-9.6 4-9.6 7.4z" fill="${M}" stroke="${d}" stroke-width=".4"/>`}
+ else if(s===10){let pt='';for(let k=0;k<8;k++)pt+=`<ellipse cx="32" cy="25.6" rx="2.6" ry="4.4" fill="#fbf6ea" opacity=".9" transform="rotate(${k*45} 32 40)"/>`;
+  b=sh(15)+`<path d="M21 60l-5 22.4M43 60l5 22.4M32 60v22" stroke="#6b4a2f" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="32" cy="38" r="25" fill="${Z}" stroke="${P.g[2]}" stroke-width=".5"/><circle cx="32" cy="38" r="25" fill="none" stroke="${M}" stroke-width="2.6"/><circle cx="32" cy="38" r="19.4" fill="none" stroke="${M}" stroke-width=".9"/>`
+  .replace(/38/g,'40')+pt+`<path d="${kh(32,40,11)}" fill="#fbf6ea" stroke="${M}" stroke-width=".9"/><path d="${kh(32,40,6)}" fill="${M}"/><path d="${kh(32,40,2.6)}" fill="${Z}"/>
+  <rect x="14" y="63.4" width="36" height="3.2" rx="1" fill="#7a5634"/>`}
+ else {defs+=`<pattern id="${id}p" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M3.5 .4L6.6 3.5 3.5 6.6 .4 3.5z" fill="none" stroke="${P.pr}" stroke-width=".7"/><circle cx="3.5" cy="3.5" r=".8" fill="${P.pr}"/></pattern>`;
+  b=sh(19)+`<path d="M12 52v-6c0-8 9-13.4 20-13.4S52 38 52 46v6z" fill="${P.wd}"/><path d="M12 52v-6c0-8 9-13.4 20-13.4S52 38 52 46v6z" fill="url(#${id}p)" opacity=".85"/>
+  <rect x="12" y="52" width="40" height="28" rx="1.6" fill="${P.wd}"/><rect x="15.4" y="55.4" width="33.2" height="21.2" rx="1" fill="url(#${id}p)" opacity=".9"/><rect x="15.4" y="55.4" width="33.2" height="21.2" rx="1" fill="none" stroke="${M}" stroke-width=".9"/>
+  <path d="M12 52h40M12 46.6c0-8 9-13.4 20-13.4" stroke="${M}" stroke-width="1.5" fill="none"/><path d="M52 46.6c0-8-9-13.4-20-13.4" stroke="${M}" stroke-width="1.5" fill="none"/>
+  <rect x="28.6" y="48.6" width="6.8" height="9" rx="1.2" fill="${M}" stroke="${d}" stroke-width=".4"/><circle cx="32" cy="54.4" r="1.1" fill="${d}"/>
+  <path d="M12 56.4V52h4.4M52 56.4V52h-4.4M12 75.6V80h4.4M52 75.6V80h-4.4" stroke="${M}" stroke-width="1.6" fill="none"/>
+  <rect x="13" y="80" width="5" height="2.4" rx=".6" fill="${M}"/><rect x="46" y="80" width="5" height="2.4" rx=".6" fill="${M}"/>`}
+ return `<svg class="${cls||''}" viewBox="0 0 64 84" aria-hidden="true"><defs>${defs}</defs>${b}</svg>`}
+const kb=N=>ar(N)+' '+(N<=10?'كتب':'كتابًا');
+const ornN=(n,T)=>{let k=0;while(k<ONUM&&n>=OTH(k,T))k++;return k};
+function ornCab(n,T){const k=ornN(n,T);let h='';for(let j=0;j<k;j++)h+=`<button class="rwni" data-rworn="${j}" aria-label="${esc(oName(j))}">${orn(j)}</button>`;
+ if(k<ONUM)h+=`<span class="rwni nx" aria-label="التحفة التالية">${orn(k,'sil')}<em>بعد ${cnt(OTH(k,T)-n,'كتابٍ واحد','كتابين','كتب','كتابًا')}</em></span>`;
+ const left=ONUM-k-1;
+ return `<div class="rwor"><h4>رفّ التحف<span>${ar(k)} من ${ar(ONUM)}</span></h4><div class="rwnis">${h}</div><p class="rworcap">${k?'اضغط على أيّ تحفةٍ لتعرف اسمها.':'أتمم خمسة كتب لتصلك أولى تحفك.'}${left>0?` وتنتظرك ${cnt(left,'تحفةٌ أخرى','تحفتان أخريان','تحفٍ أخرى','تحفةً أخرى')} بعدها، واحدةٌ كلّ خمسة كتب.`:''}</p></div>`}
+
 function pgLib(nw){const B=bags(),n=learned(B),T=total(B);
- return `<div class="rwtop"><span class="n">${ar(n)}</span><span class="l">${n?`قصّةً وعنوانًا تعلّمتَها، من ${ar(T)}`:`من ${ar(T)}… كلّ عنوانٍ تتعلّمه كتابٌ على رفّك`}</span></div>${rkBox(n)}
- ${rvShelf(B)}${B.slice().sort((a,b)=>(b.d/b.n-a.d/a.n)).map(x=>shelf(x,nw)).join('')}`}
+ return `<div class="rwtop"><span class="n">${ar(n)}</span><span class="l">${n?`قصّةً وعنوانًا تعلّمتَها، من ${ar(T)}`:`من ${ar(T)}… كلّ عنوانٍ تتعلّمه كتابٌ على رفّك`}</span></div>${rkBox(n)}${ornCab(n,T)}
+ ${rvShelf(B)}${(k=>B.slice().sort((a,b)=>(b.d/b.n-a.d/a.n)).map((x,i)=>shelf(x,nw,i<k?k-1-i:-1)).join(''))(ornN(n,T))}`}
 /* ===== الخزانة (الخيار ٣) ===== */
 const SC2={hijra:'#c4486f',madina:'#2f7d6b',badr:'#3b5b92',uhud:'#8a5a2b'};
 const sgot=(key,O)=>DEMO()?Object.keys(O.G).filter(x=>hsh(x)%100<60):(lj(key).g||[]);
@@ -4151,15 +4278,16 @@ function nextGoal(B){const c=B.filter(x=>!x.full&&x.d).sort((a,b)=>(a.n-a.d)-(b.
 function strip(){const M=m();if(!M)return '';const B=bags(),n=learned(B),T=total(B),k=rank(n),g=nextGoal(B);
  const left=g?g.n-g.d:0;
  const goal=g?(M===1?`بقي ${ar(left)} لتكتمل كوكبة «${esc(g.name)}»`:M===2?`بقي ${ar(left)} ليكتمل رفّ «${esc(g.name)}»`:`بقي ${ar(left)} لتنال تذكار «${esc(g.name)}»`):'أتممتَ الحقائب كلّها';
- const ic=M===1?`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 70L38 40l22 14 22-30" fill="none" stroke="#f6d987" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 4"/><circle cx="18" cy="70" r="6" fill="#fff4cf"/><circle cx="38" cy="40" r="5" fill="#fff4cf"/><circle cx="60" cy="54" r="5" fill="#fff4cf"/><circle cx="82" cy="24" r="4" fill="#5b5f8c"/></svg>`
+ const ic=oj>=0?orn(oj):M===1?`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 70L38 40l22 14 22-30" fill="none" stroke="#f6d987" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 4"/><circle cx="18" cy="70" r="6" fill="#fff4cf"/><circle cx="38" cy="40" r="5" fill="#fff4cf"/><circle cx="60" cy="54" r="5" fill="#fff4cf"/><circle cx="82" cy="24" r="4" fill="#5b5f8c"/></svg>`
   :M===2?`<svg viewBox="0 0 100 100" aria-hidden="true" style="fill:none;stroke:#e3c27a;stroke-width:2.2;stroke-linejoin:round"><path d="M22 80V30h12v50M36 80V22h11v58M50 80V34h13v46"/><path d="M66 80V28h11v52" stroke-dasharray="3 3" stroke-opacity=".6"/><path d="M14 82h72" stroke-width="2.6"/><path d="M25 38h6M39 30h5M53 42h7" stroke-width="1.4"/></svg>`
   :`<svg viewBox="0 0 100 100" aria-hidden="true" style="fill:none;stroke:#e3c27a;stroke-width:2.2"><path d="${kh(50,50,36)}"/><circle cx="50" cy="50" r="20" stroke-width="1.4" stroke-opacity=".6"/><path d="${kh(50,50,11)}" fill="#e3c27a" stroke="none"/></svg>`;
  return `<button class="rwh ${['','sky','lib','cab'][M]}" data-rwpg><span class="rwi">${ic}</span><span class="t"><b>${M===1?(n?`${ar(n)} نجمة في سمائك`:`سماؤك تنتظر أوّل نجمة`):M===2?(n?`${ar(n)} كتابًا على رفّك`:`رفّك ينتظر أوّل كتاب`):`خزانتي`} <em>· ${RANKS[k][1]}</em></b><small>${goal}</small><span class="rwbar"><i style="width:${T?Math.round(n/T*100):0}%"></i></span></span></button>`}
 /* الاحتفال حين يتمّ عنوانٌ أو قصّة */
 function celebrate(newK){const M=m();if(!M||!newK.length)return;const B=bags();const x=B.find(z=>z.it.some(t=>t.k===newK[0]));if(!x)return;const t=x.it.find(z=>z.k===newK[0]);
  const n=learned(B),before=n-newK.length,rk=rank(n)>rank(before);
- const title=x.full?(M===1?`اكتملت كوكبة «${x.name}»!`:M===2?`اكتمل رفّ «${x.name}»!`:`نلتَ تذكار «${x.name}»!`):rk?`صرتَ «${RANKS[rank(n)][1]}»`:(M===1?'نجمةٌ جديدة في سمائك':M===2?'كتابٌ جديد على رفّك':'خطوةٌ نحو تذكار الحقيبة');
- const sub=x.full?(QS(x.b).length?'وتحدّيها جاهز: ٥ أسئلة من الحقيبة':'أتممتَ عناوينها كلّها'):`«${t.n}» · ${ar(x.d)} من ${ar(x.n)} في «${x.name}»`;
+ const T0=total(B),oj=M===2&&!x.full&&ornN(n,T0)>ornN(before,T0)?ornN(n,T0)-1:-1;
+ const title=x.full?(M===1?`اكتملت كوكبة «${x.name}»!`:M===2?`اكتمل رفّ «${x.name}»!`:`نلتَ تذكار «${x.name}»!`):oj>=0?'تحفةٌ جديدة على رفّ التحف':rk?`صرتَ «${RANKS[rank(n)][1]}»`:(M===1?'نجمةٌ جديدة في سمائك':M===2?'كتابٌ جديد على رفّك':'خطوةٌ نحو تذكار الحقيبة');
+ const sub=x.full?(QS(x.b).length?'وتحدّيها جاهز: ٥ أسئلة من الحقيبة':'أتممتَ عناوينها كلّها'):oj>=0?`${oName(oj)} · وصلتك بعد ${kb(OTH(oj,T0))}`:`«${t.n}» · ${ar(x.d)} من ${ar(x.n)} في «${x.name}»`;
  const ic=M===1?`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8C53 38 62 47 92 50 62 53 53 62 50 92 47 62 38 53 8 50 38 47 47 38 50 8Z" fill="#fff4cf" style="filter:drop-shadow(0 0 5px #ffd970)"/><circle cx="50" cy="50" r="30" fill="none" stroke="#f6d987" stroke-opacity=".35" stroke-width=".8"/></svg>`:M===2?`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="37" y="14" width="26" height="72" rx="2" fill="${x.color}" stroke="#c9a457" stroke-width="1.2"/><path d="M41 24h18M41 76h18" stroke="#e3c27a" stroke-width="1.2"/><path d="${kh(50,50,8)}" fill="none" stroke="#e3c27a" stroke-width="1"/></svg>`:seal(x.name,x.color,x.full,x.name,54,false);
  const el=document.createElement('div');el.className='rwcel '+['','sky','lib','cab'][M];
  el.innerHTML=`<div role="status"><span class="ci">${ic}</span><span class="t"><b>${esc(title)}</b><small>${esc(sub)}</small></span><button data-rwpg data-rwnew="${esc(newK.join('|'))}">${TT[M]}</button></div>`;
@@ -4194,6 +4322,8 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  const pk=t.closest('[data-rwpk]');if(pk){const k=pk.dataset.rwpk,a=RV(),i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.push(k);RVs(a);page(null,true);return}
  if(t.closest('[data-rwrvclr]')){RVs([]);SEL=false;page(null,true);return}
  if(t.closest('[data-rwrvgo]')){SEL=false;rvGo();return}
+ const on=t.closest('[data-rworn]');if(on){const j=+on.dataset.rworn,T=total(bags()),c=document.querySelector('.rworcap');document.querySelectorAll('.rwni.on').forEach(z=>z.classList.remove('on'));const ni=document.querySelector('.rwni[data-rworn="'+j+'"]');if(ni)ni.classList.add('on');
+  if(c&&on.classList.contains('rwni'))c.innerHTML='<b>'+esc(oName(j))+'</b> · وصلتك بعد '+ar(OTH(j,T))+' كتابًا';else if(typeof toast==='function')toast('«'+oName(j)+'»');return}
  const sm=t.closest('[data-rwsum]');if(sm){sheetSum(+sm.dataset.rwsum);return}
  const bk=t.closest('[data-rwt]');if(bk){if(typeof toast==='function')toast('«'+bk.dataset.rwt+'»');return}
  const sn=t.closest('[data-rwn]');if(sn){if(typeof toast==='function')toast('«'+sn.dataset.rwn+'»')}
@@ -4203,7 +4333,7 @@ function sw(){if(!window.RW_PREVIEW)return;let el=document.querySelector('.rwsw'
  if(!onHome){if(el)el.remove();return}
  if(!el){el=document.createElement('div');el.className='rwsw';document.body.appendChild(el)}document.body.style.paddingBottom='120px';
  const M=m(),D=DEMO();
- el.innerHTML=`<div><span>الشكل</span>${[[1,'سماء'],[2,'مكتبة'],[3,'خزانة'],[0,'القديم']].map(([v,l])=>`<button class="${M===v?'on':''}" data-rwm="${v}">${l}</button>`).join('')}</div><div><span>التقدّم</span><button class="${D?'':'on'}" data-rwdemo="0">من البداية</button><button class="${D?'on':''}" data-rwdemo="1">بعد تقدّم كبير</button></div>`}
+ el.innerHTML=`<div><span>الشكل</span>${[[2,'مكتبة'],[0,'القديم']].map(([v,l])=>`<button class="${M===v?'on':''}" data-rwm="${v}">${l}</button>`).join('')}</div><div><span>التقدّم</span><button class="${D?'':'on'}" data-rwdemo="0">من البداية</button><button class="${D?'on':''}" data-rwdemo="1">بعد تقدّم كبير</button></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rwm],[data-rwdemo]');if(!b)return;e.stopPropagation();
  if(b.dataset.rwm!=null){localStorage.setItem(MK,b.dataset.rwm);setCls()}else localStorage.setItem('hqRwDemo',b.dataset.rwdemo);
  if(document.querySelector('.rwpg')&&m())page();else home();
