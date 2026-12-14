@@ -3944,6 +3944,8 @@ const css=`
 .rwh.cab .rwi{background:radial-gradient(circle at 50% 35%,#4a3826,#231a12)}
 .rwpg{padding-bottom:140px}
 .rwpg h2.bn{margin-bottom:2px}
+.rwint{max-width:440px;margin:0 auto 16px;padding:14px 16px;border-radius:16px;background:#fbf7ee;border:1px solid #e2d8c4;font:500 14px/1.9 "Noto Naskh Arabic",serif;color:#4a3f30}
+.rwint p{margin:0 0 6px}.rwint ul{margin:0;padding:0 18px 0 0}.rwint li{margin:2px 0;color:#6b5e4a}
 .rwtop{text-align:center;margin:6px 0 16px}
 .rwtop .n{display:block;font:700 54px/1.1 "Amiri",serif;color:#2a241c}
 .rwtop .l{display:block;font:500 14px/1.8 "Noto Naskh Arabic",serif;color:#7a6e5c}
@@ -4209,6 +4211,7 @@ html.rw1 .hjstats>div:last-child,html.rw1 .mdstats>div:last-child,html.rw1 .bdst
 
 .rwpair{display:flex;gap:10px;margin:2px 0 14px}
 .rwpair>button{flex:1 1 0;min-width:0;margin:0!important;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start;gap:8px;padding:12px 12px 14px!important;border-radius:16px!important;text-align:start}
+.rwpair .rwi,.rwpair small,.rwpair .rwh b em{display:none!important}
 .rwpair .rwi{flex:none;width:40px!important;height:40px!important;border-radius:12px;display:grid;place-items:center}
 .rwpair .rwi svg{width:26px!important;height:26px!important}
 .rwpair .rdb .rwi{background:radial-gradient(circle at 50% 35%,#4a3826,#231a12)}.rwpair .rdb .rwi svg{width:30px!important;height:22px!important}
@@ -4547,7 +4550,7 @@ function legend(S){return `<div class="rwleg"><h5>كلّ لونٍ حقيبة</h5
  return `<div class="rwlg${x.full?' f':''}"><i style="--c:${x.color}"></i><span><b>${esc(x.name)}</b><em>${st}</em></span><small>${ar(x.d)} / ${ar(x.n)}</small>${act}</div>`}).join('')}</div>`}
 function pgLib(nw){const B=bags(),n=learned(B),T=total(B),k=ornN(n,T),S=B.slice().sort((a,b)=>(b.d/b.n-a.d/a.n)),P=oPlace(S.length,k);
  const cap=k?`${pl(k,'تحفةٌ واحدة','تحفتان','تحف','تحفةً')} من ${ar(ONUM)} بين كتبك، وتصلك واحدةٌ كلّ خمسة كتب`:'أتمم خمسة كتب لتصلك أولى التحف، تضعها بين كتبك';
- return `${roadLink()}<div class="rwtop"><span class="n">${ar(n)}</span><span class="l">${n?`قصّةً وعنوانًا تعلّمتَها، من ${ar(T)}`:`من ${ar(T)}… كلّ عنوانٍ تتعلّمه كتابٌ على رفّك`}</span></div>${rkBox(n)}
+ return `<div class="rwint"><p>هنا تجتمع كلّ قصّةٍ وعنوانٍ تتعلّمه في الحقائب. كلّ عنوانٍ تُتمّه يصير كتابًا على رفّك بلون حقيبته، فتكبر مكتبتك على قدر ما تعلّمت، ولا تشبه مكتبةَ أحدٍ غيرك.</p><ul><li>كلّ خمسة كتب تصلك تحفة تزيّن بها الرفوف.</li><li>كلّ حقيبةٍ تُتمّها تُعلَّق شهادتها بين كتبك.</li><li>ضع ما أتممتَه على رفّ المراجعة لتمتحن نفسك فيه.</li></ul></div>${roadLink()}<div class="rwtop"><span class="n">${ar(n)}</span><span class="l">${n?`قصّةً وعنوانًا تعلّمتَها، من ${ar(T)}`:`من ${ar(T)}… كلّ عنوانٍ تتعلّمه كتابٌ على رفّك`}</span></div>${rkBox(n)}
  <div class="rwcase"><div class="rwcrown"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${kh(20,20,15)}" fill="url(#rwcrg)" stroke="#7a5524" stroke-width=".8"/><path d="${kh(20,20,9.5)}" fill="none" stroke="#fff3cf" stroke-opacity=".55" stroke-width=".7"/><defs><radialGradient id="rwcrg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f3d995"/><stop offset="1" stop-color="#b9873a"/></radialGradient></defs></svg></div>
  <div class="rwcin"><p class="rwcap">${cap}</p>${rvShelf(B)}${mixShelf(B,nw,T,n,k)}</div><div class="rwplinth"></div></div>${legend(S)}`}
 /* ===== الخزانة (الخيار ٣) ===== */
@@ -4622,7 +4625,7 @@ if(typeof road==='function'){const _road=road;road=function(){const r=_road.appl
 /* ===== الربط بالتطبيق ===== */
 const _home=home;home=function(){const r=_home.apply(this,arguments);const s=strip();if(s){const at=document.querySelector('.home .dly');if(at)at.insertAdjacentHTML('beforebegin',s);pairRoad()}sw();return r};
 /* الطريق حدّ المكتبة في الصفحة الرئيسيّة */
-function pairRoad(){if(m()!==2)return;const h=document.querySelector('.home .rwh'),d=document.querySelector('.home .rdb');if(!h||!d||h.parentNode.classList.contains('rwpair'))return;const w=document.createElement('div');w.className='rwpair';h.before(w);w.append(h,d);
+function pairRoad(){if(m()!==2)return;const h=document.querySelector('.home .rwh'),d=document.querySelector('.home .rdb');if(!h||!d||h.parentNode.classList.contains('rwpair'))return;const w=document.createElement('div');w.className='rwpair';h.before(w);w.append(h,d);const hb=h.querySelector('b');if(hb)hb.textContent='مكتبتي';const db=d.querySelector('b');if(db)db.textContent='طريق المسافر';
  if(!d.querySelector('.rwi'))d.insertAdjacentHTML('afterbegin','<span class="rwi"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M6 34C18 34 16 20 30 20S42 6 54 6" fill="none" stroke="#c9a457" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="6" cy="34" r="3.6" fill="#e3c27a"/><circle cx="30" cy="20" r="3.6" fill="#e3c27a"/><circle cx="54" cy="6" r="3.6" fill="none" stroke="#e3c27a" stroke-width="1.8"/></svg></span>')}
 if(typeof bag==='function'){const _bag=bag;bag=function(){const r=_bag.apply(this,arguments);const M=m();if(M===1||M===2)document.querySelectorAll('.hjban small,.mdban small,.bdban small,.uhban small').forEach(e=>{e.textContent=e.textContent.replace(/\s*·\s*في حقيبتك.*$/,'')});return r}}
 if(document.querySelector('.home .dly')&&!document.querySelector('.rwh')){const s=strip();if(s){document.querySelector('.home .dly').insertAdjacentHTML('beforebegin',s);pairRoad()}setTimeout(sw,0)}
