@@ -4128,6 +4128,7 @@ html.rw1 .hjstats>div:last-child,html.rw1 .mdstats>div:last-child,html.rw1 .bdst
 
 .rwcase .rwrv+.rwmix{padding-top:4px;border-top:1px solid rgba(205,185,141,.12)}
 .rwmix{margin:0 0 6px}
+.rwcase .rwmix .rwbooks{padding-inline-start:1px}
 .rwcase .rwbk{border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.1) 11%,rgba(255,255,255,.17) 30%,rgba(255,255,255,.04) 52%,rgba(0,0,0,.08) 76%,rgba(0,0,0,.42) 100%),var(--c);box-shadow:inset 0 2px 0 rgba(255,240,210,.14),inset 0 -2px 0 rgba(0,0,0,.3),1px 0 0 rgba(0,0,0,.4),3px 1px 5px rgba(0,0,0,.35)}
 .rwcase .rwbk:before,.rwcase .rwbk:after{left:2px;right:2px;height:5px;background:none;border-top:1px solid rgba(236,205,130,.8);border-bottom:1px solid rgba(236,205,130,.8)}
 .rwcase .rwbk:before{top:8px}.rwcase .rwbk:after{bottom:8px}
@@ -4140,16 +4141,20 @@ html.rw1 .hjstats>div:last-child,html.rw1 .mdstats>div:last-child,html.rw1 .bdst
 .rwcase .rwbk.v2:before{top:17%}.rwcase .rwbk.v2:after{bottom:15%}
 .rwcase .rwbk.v2 span{background:none;border:0;color:#f0d692}
 .rwcase .rwbk.mv{background:none;box-shadow:inset 0 0 0 1.2px rgba(240,214,146,.28)}
-.rwln{flex:none;position:relative;width:calc(var(--w) + var(--bh)*.225 + 2px);height:var(--h)}
-.rwln .rwbk{position:absolute;left:0;bottom:0;transform-origin:0 100%;transform:rotate(13deg)}
-.rwst{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:var(--h);padding:0 3px}
+.rwln{flex:none;position:relative;height:var(--h);margin-inline-start:-3px}
+.rwln .rwbk{position:absolute;bottom:0;transform-origin:100% 100%;transform:rotate(12deg)}
+.rwlnsh{position:absolute;left:0;right:0;bottom:0;height:5px;background:radial-gradient(60% 100% at 70% 100%,rgba(0,0,0,.45),transparent 70%)}
+.rwst{flex:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:var(--h);padding:0 3px}
+.rwst:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:5px;background:radial-gradient(55% 100% at 50% 100%,rgba(0,0,0,.5),transparent 70%)}
 .rwcase .rwbk.ly{width:var(--w);height:var(--t);margin-inline-start:var(--x);border-radius:2px 3px 3px 2px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(0,0,0,.3)),var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.4)}
 .rwcase .rwbk.ly:before,.rwcase .rwbk.ly:after{top:2px;bottom:2px;left:auto;right:auto;width:3px;height:auto;border:0;border-left:1px solid rgba(236,205,130,.75);border-right:1px solid rgba(236,205,130,.75)}
 .rwcase .rwbk.ly:before{right:6px}.rwcase .rwbk.ly:after{left:6px}
 .rwcase .rwbk.ly span{writing-mode:horizontal-tb;transform:none;font-size:9px;max-width:calc(var(--w) - 26px);max-height:none;padding:0;border:0;background:none;text-overflow:ellipsis}
 .rwcase .rwbk.fc{width:64px;height:94px;padding:0;border-radius:2px 4px 4px 2px;margin-inline:3px 7px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.1) 8%,rgba(255,255,255,.02) 40%,rgba(0,0,0,.18)),var(--c);box-shadow:inset 3px 0 0 rgba(0,0,0,.25),5px 0 0 -1px #e9dcc0,5px 0 0 0 rgba(0,0,0,.25),3px 3px 7px rgba(0,0,0,.5)}
 .rwcase .rwbk.fc:before{top:4px;bottom:4px;left:8px;right:5px;height:auto;border:1px solid rgba(236,205,130,.7);outline:1px solid rgba(236,205,130,.3);outline-offset:2px}
-.rwcase .rwbk.fc:after{display:none}
+.rwcase .rwbk.fc{overflow:visible}
+.rwcase .rwbk.fc:after{display:block;top:auto;bottom:-2px;left:-4px;right:-9px;height:7px;border:0;border-radius:2px 2px 1px 1px;background:linear-gradient(180deg,#f3d995,#b9873a 55%,#7a5524);box-shadow:0 2px 2px rgba(0,0,0,.5)}
+.rwcase .rwbk.fc>b:after{content:"";position:absolute;top:10px;bottom:4px;left:-6px;width:4px;border-radius:2px;background:linear-gradient(90deg,#7a5524,#c9984a);transform:skewY(-8deg)}
 .rwcase .rwbk.fc b{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:12px 9px 12px 12px}
 .rwcase .rwbk.fc b:before{content:"";position:absolute;top:16px;left:50%;width:6px;height:6px;margin-left:-1px;transform:rotate(45deg);background:#ecd08a}
 .rwcase .rwbk.fc span{writing-mode:horizontal-tb;transform:none;white-space:normal;text-align:center;font:700 10px/1.45 "Noto Naskh Arabic",serif;max-height:44px;padding:0;border:0;background:none;color:#f3e2b4}
@@ -4452,16 +4457,18 @@ function ordBooks(B){const all=new Map();B.forEach(x=>x.it.forEach(t=>{if(t.d)al
 const bkAt=(t,lab)=>`${SEL?`data-rwpk="${esc(t.k)}"`:`data-rwt="${esc(t.n)}"`} aria-label="${esc(lab||t.n)}"`;
 function bkUp(t,x,cl,nw){const h=hsh(t.k),w=t.long?34:24+h%9,hh=t.long?108:86+h%20;
  return [w,hh,`<button class="rwbk v${h%3}${cl||''}${nw&&nw.has(t.k)?' new':''}${SEL?' pk':''}" style="--c:${x.color};--w:${w}px;--h:${hh}px" ${bkAt(t)}><span>${esc(t.n)}</span></button>`]}
-function mixShelf(B,nw,T,n,k){const L=ordBooks(B),rv=new Set(RV()),out=[];let i=0,c5=0,oj=0,prev='',lastC=PAL[0];
+function mixShelf(B,nw,T,n,k){const L=ordBooks(B),rv=new Set(RV()),out=[];let i=0,c5=0,oj=0,prev='',pH=0,lastC=PAL[0];
  const orn=()=>{while(c5>=5&&oj<k){c5-=5;out.push(oEl(oj,false,T,n,lastC));oj++;prev='o'}};
  while(i<L.length){const {t,x}=L[i],h=hsh(t.k+'f')%100;lastC=x.color;
   if(rv.has(t.k)){const w=t.long?34:24+hsh(t.k)%9;out.push(`<button class="rwbk mv" style="--w:${w}px;--h:${(t.long?108:86+hsh(t.k)%20)-6}px" ${bkAt(t,t.n+' على رفّ المراجعة')}></button>`);i++;c5++;prev='u';orn();continue}
   if(h<9&&prev!=='f'){out.push(`<button class="rwbk fc${nw&&nw.has(t.k)?' new':''}${SEL?' pk':''}" style="--c:${x.color};--h:94px" ${bkAt(t)}><b><span>${esc(t.n)}</span></b></button>`);i++;c5++;prev='f';orn();continue}
-  if(h<21&&prev!=='l'&&prev!=='s'){const [w,hh,el]=bkUp(t,x,' ln',nw);out.push(`<span class="rwln" style="--w:${w}px;--bh:${hh}px;--h:${Math.round(hh*.974+w*.225)}px">${el}</span>`);i++;c5++;prev='l';orn();continue}
+  if(h<21&&prev==='u'&&pH>=84){const S=.2079,C=.9781,w=24+hsh(t.k)%9,hh=Math.min(t.long?104:86+hsh(t.k)%20,Math.floor((pH-3)/C)),el=bkUp(t,x,' ln',nw)[2].replace(/--w:\d+px;--h:\d+px/,`--w:${w}px;--h:${hh}px`);
+   out.push(`<span class="rwln" style="--h:${Math.ceil(hh*C+w*S)}px;width:${Math.ceil(w*C+hh*S)}px"><i class="rwlnsh"></i>${el.replace('style="',`style="right:${(hh*S).toFixed(1)}px;`)}</span>`);
+   i++;c5++;prev='l';orn();continue}
   if(h<36&&prev!=='s'){const m=2+hsh(t.k+'m')%3,g=[];while(g.length<m&&i<L.length&&!rv.has(L[i].t.k)){g.push(L[i]);i++}
    let H=0;const els=g.map((z,j)=>{const hz=hsh(z.t.k),th=14+hz%5,ln=74+hz%18-j*3;H+=th;return `<button class="rwbk ly${nw&&nw.has(z.t.k)?' new':''}${SEL?' pk':''}" style="--c:${z.x.color};--w:${ln}px;--t:${th}px;--x:${(hz%9)-4}px" ${bkAt(z.t)}><span>${esc(z.t.n)}</span></button>`;});
    lastC=g[g.length-1].x.color;out.push(`<span class="rwst" style="--h:${H}px">${els.reverse().join('')}</span>`);c5+=g.length;prev='s';orn();continue}
-  out.push(bkUp(t,x,'',nw)[2]);i++;c5++;prev='u';orn()}
+  {const u=bkUp(t,x,'',nw);out.push(u[2]);pH=u[1]}i++;c5++;prev='u';orn()}
  if(k<ONUM)out.push(oEl(k,true,T,n,lastC));
  return `<div class="rwmix"><div class="rwbooks">${out.join('')}</div></div>`}
 function legend(S){return `<div class="rwleg"><h5>كلّ لونٍ حقيبة</h5>${S.map(x=>{const q=QS(x.b).length,pass=chPass(x.id);
