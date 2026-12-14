@@ -4598,6 +4598,8 @@ function roadHead(){const B=bags(),n=learned(B),T=total(B),k=ornN(n,T),O=ordBook
  const sp=last.map((z,j)=>{const h=22+hsh(z.t.k)%10,w=6+hsh(z.t.k+'w')%3;return `<rect x="${0}" y="${34-h}" width="${w}" height="${h}" rx="1" fill="${z.x.color}"/><rect x="0" y="${34-h+4}" width="${w}" height="1.2" fill="#e3c27a" opacity=".8"/>`});
  let x=4;const g=sp.map((r,j)=>{const z=last[j],w=6+hsh(z.t.k+'w')%3,o=`<g transform="translate(${x} 0)">${r}</g>`;x+=w+1.2;return o}).join('');
  return `<button class="rwrh" data-rwpg><span class="sh"><svg viewBox="0 0 ${Math.max(x+4,60)} 38" aria-hidden="true">${g}<rect x="0" y="34" width="${Math.max(x+4,60)}" height="4" rx="1" fill="#6b4626"/></svg></span><span class="t"><b>${n?`مكتبتك: ${pl(n,'كتابٌ واحد','كتابان','كتب','كتابًا')}`:'مكتبتك تنتظر أوّل كتاب'}</b><small>كلّ محطّةٍ تُتمّها تضع كتابها على رفّك${k<ONUM?`، والتحفة التالية بعد ${pl(left,'كتابٍ واحد','كتابين','كتب','كتابًا')}`:''}</small></span><i>←</i></button>`}
+/* في المعاينة بعد تقدّمٍ كبير: الطريق متقدّمٌ أيضًا */
+if(typeof roadAt==='function'){const _ra=roadAt;roadAt=function(){return DEMO()?Math.min(40,roadList().length):_ra()}}
 if(typeof road==='function'){const _road=road;road=function(){const r=_road.apply(this,arguments);if(m()!==2)return r;
  const B=bags(),col={},dn=new Set();B.forEach(x=>{col[x.id]=x.color;x.it.forEach(t=>{if(t.d)dn.add(t.k)})});
  const n=learned(B),T=total(B);let oj=ornN(n,T),c=n;const L=roadList(),at=roadAt();
