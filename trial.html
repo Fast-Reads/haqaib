@@ -4070,8 +4070,8 @@ html.rw1 .hjstats>div:last-child,html.rw1 .mdstats>div:last-child,html.rw1 .bdst
 .rwor h4{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 10px;font:700 19px "Amiri",serif;color:#f0d692}
 .rwor h4 span{font:500 12.5px "Noto Naskh Arabic",serif;color:#bfae8c}
 .rwnis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;padding:4px 2px 0}
-.rwni{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:112px;padding:10px 4px 0;border:0;border-radius:40px 40px 4px 4px;background:radial-gradient(70% 55% at 50% 38%,rgba(255,226,160,.22),transparent 70%),linear-gradient(180deg,#2a1e13,#1a120b);box-shadow:inset 0 0 0 1px rgba(201,164,87,.35),inset 0 -8px 0 #5a3d24,inset 0 -9px 0 rgba(255,220,150,.25);cursor:pointer;font:inherit;color:inherit}
-.rwni svg{width:auto;height:84px;max-width:100%;margin-bottom:8px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.rwni{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:104px;padding:10px 4px 0;border:0;border-radius:40px 40px 4px 4px;background:radial-gradient(70% 55% at 50% 38%,rgba(255,226,160,.22),transparent 70%),linear-gradient(180deg,#2a1e13,#1a120b);box-shadow:inset 0 0 0 1px rgba(201,164,87,.35),inset 0 -8px 0 #5a3d24,inset 0 -9px 0 rgba(255,220,150,.25);cursor:pointer;font:inherit;color:inherit}
+.rwni svg{width:auto;height:78px;max-width:100%;margin-bottom:8px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 .rwni.on{box-shadow:inset 0 0 0 1.5px #e3c27a,inset 0 -8px 0 #5a3d24,0 0 14px rgba(240,214,146,.3)}
 .rwni.nx{cursor:default;background:linear-gradient(180deg,#22180f,#170f09)}
 .rwni .sil{filter:brightness(0) opacity(.42);margin-bottom:8px}
@@ -4135,7 +4135,8 @@ const tx=v=>String(v==null?'':v).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim
 const tail=(a,n)=>{const t=a.filter(Boolean).join(' ');if(t.length<=n)return t;const c=t.slice(t.length-n),i=c.indexOf(' ');return '… '+c.slice(i+1)};
 const ctxBox=(t,l)=>t?`<span class="rvc"><b>${l||'قبلها في القصّة'}</b>${esc(t)}</span>`:'';
 const vtx=v=>!Array.isArray(v)?'':typeof v[0]==='string'?'﴿'+tx(v[2])+'﴾':'﴿'+tx(v[1])+'﴾';
-const scTx=y=>!y?'':y.q?[tx(y.q),tx(Array.isArray(y.o)&&y.a!=null?'— '+y.o[y.a]:''),tx(y.x),vtx(y.rv),tx(y.y)].join(' '):[y.h?tx(y.h)+':':'',tx(y.x),y.hd?'«'+tx(y.hd)+'»':'',vtx(y.v),tx(y.y),tx(y.z)].join(' ');
+const vAt=(y,a)=>{const v=vtx(y.v),yy=tx(y.y);return /[:：]$/.test(yy)?[...a,yy,v]:[...a,v,yy]};
+const scTx=y=>!y?'':y.q?[tx(y.q),tx(Array.isArray(y.o)&&y.a!=null?'— '+y.o[y.a]:''),tx(y.x),vtx(y.rv),...vAt(y,[]).filter(Boolean)].join(' '):[y.h?tx(y.h)+':':'',tx(y.x),y.hd?'«'+tx(y.hd)+'»':'',...vAt(y,[]),tx(y.z)].join(' ');
 const LQ=id=>{const L=LONG().find(x=>x[0]===id);if(!L)return[];const sr=id!=='yusuf',S=L[4].SC||[];const out=[];
  S.forEach((x,i)=>{if(!(x&&x.q&&Array.isArray(x.o)&&x.a!=null&&x.x))return;let c=scTx(S[i-1]);if(c.length<140&&i>1)c=scTx(S[i-2])+' '+c;
   out.push({t:'game',k:L[1],bg:'gold',q:ctxBox(tail([c],460))+esc(tx(x.q)),o:x.o,a:x.a,r:x.x,s:sr&&x.s!=null?'«الرحيق المختوم» · ص'+ar(Array.isArray(x.s)?x.s[0]:x.s):''})});return out};
@@ -4248,7 +4249,7 @@ function ornCab(n,T){const k=ornN(n,T);let h='';for(let j=0;j<k;j++)h+=`<button 
 
 function pgLib(nw){const B=bags(),n=learned(B),T=total(B);
  return `<div class="rwtop"><span class="n">${ar(n)}</span><span class="l">${n?`قصّةً وعنوانًا تعلّمتَها، من ${ar(T)}`:`من ${ar(T)}… كلّ عنوانٍ تتعلّمه كتابٌ على رفّك`}</span></div>${rkBox(n)}${ornCab(n,T)}
- ${rvShelf(B)}${(k=>B.slice().sort((a,b)=>(b.d/b.n-a.d/a.n)).map((x,i)=>shelf(x,nw,i<k?k-1-i:-1)).join(''))(ornN(n,T))}`}
+ ${rvShelf(B)}${(k=>{let c=0;return B.slice().sort((a,b)=>(b.d/b.n-a.d/a.n)).map(x=>shelf(x,nw,x.n<=11&&c<k?k-1-(c++):-1)).join('')})(ornN(n,T))}`}
 /* ===== الخزانة (الخيار ٣) ===== */
 const SC2={hijra:'#c4486f',madina:'#2f7d6b',badr:'#3b5b92',uhud:'#8a5a2b'};
 const sgot=(key,O)=>DEMO()?Object.keys(O.G).filter(x=>hsh(x)%100<60):(lj(key).g||[]);
