@@ -4323,7 +4323,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  if(t.closest('[data-rwrvclr]')){RVs([]);SEL=false;page(null,true);return}
  if(t.closest('[data-rwrvgo]')){SEL=false;rvGo();return}
  const on=t.closest('[data-rworn]');if(on){const j=+on.dataset.rworn,T=total(bags()),c=document.querySelector('.rworcap');document.querySelectorAll('.rwni.on').forEach(z=>z.classList.remove('on'));const ni=document.querySelector('.rwni[data-rworn="'+j+'"]');if(ni)ni.classList.add('on');
-  if(c&&on.classList.contains('rwni'))c.innerHTML='<b>'+esc(oName(j))+'</b> · وصلتك بعد '+ar(OTH(j,T))+' كتابًا';else if(typeof toast==='function')toast('«'+oName(j)+'»');return}
+  if(c&&on.classList.contains('rwni'))c.innerHTML='<b>'+esc(oName(j))+'</b> · وصلتك بعد '+kb(OTH(j,T));else if(typeof toast==='function')toast('«'+oName(j)+'»');return}
  const sm=t.closest('[data-rwsum]');if(sm){sheetSum(+sm.dataset.rwsum);return}
  const bk=t.closest('[data-rwt]');if(bk){if(typeof toast==='function')toast('«'+bk.dataset.rwt+'»');return}
  const sn=t.closest('[data-rwn]');if(sn){if(typeof toast==='function')toast('«'+sn.dataset.rwn+'»')}
