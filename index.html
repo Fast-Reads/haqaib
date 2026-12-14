@@ -4106,8 +4106,10 @@ let SEL=false;
 const RV=()=>{const o=R();return Array.isArray(o.rv)?o.rv:[]};
 const RVs=a=>{const o=R();o.rv=a;RS(o)};
 const tOf=k=>{const [bid,tid]=k.split('/');const b=BAGS.find(z=>z.id===bid);return b&&(b.titles||[]).find(t=>t.id===tid)};
-const RVT={order:1,match:1,sort:1,num:1,build:1,spot:1},rvOk=c=>c&&((c.t==='game'||c.t==='chal')&&c.o&&c.a!=null||RVT[c.t]&&(c.t!=='order'||c.o));
-const RQ=keys=>{const a=[];keys.forEach(k=>{const t=tOf(k);if(t)(t.cards||[]).forEach(c=>{if(rvOk(c))a.push(c)})});return a};
+const RVT={order:1,match:1,sort:1,num:1,build:1,spot:1},rvOk=c=>c&&(c.t==='game'?c.o&&c.a!=null&&!(c.k==='ماذا حدث؟'&&(c.q||'').length<45):RVT[c.t]&&(c.t!=='order'||c.o));
+/* أسئلة القصص الطويلة (الهجرة، المدينة، بدر، أُحد، يوسف) من وقفات «توقّع» فيها، بنصّها وجوابها كما هي */
+const LQ=id=>{const L=LONG().find(x=>x[0]===id);if(!L)return[];const sr=id!=='yusuf';return (L[4].SC||[]).filter(x=>x&&x.q&&Array.isArray(x.o)&&x.a!=null&&x.x).map(x=>({t:'game',k:L[1],bg:'gold',q:x.q,o:x.o,a:x.a,r:x.x,s:sr&&x.s!=null?'«الرحيق المختوم» · ص'+ar(x.s):''}))};
+const RQ=keys=>{const a=[];keys.forEach(k=>{if(k.indexOf('long/')===0){a.push(...LQ(k.slice(5)));return}const t=tOf(k);if(t)(t.cards||[]).concat(t.more||[]).forEach(c=>{if(rvOk(c))a.push(c)})});return a};
 function rvShelf(B){const all=new Map();B.forEach(x=>x.it.forEach(t=>{if(t.d)all.set(t.k,{t,x})}));
  const ks=RV().filter(k=>all.has(k)),q=RQ(ks).length,nq=q;
  const books=ks.map(k=>{const {t,x}=all.get(k),h=hsh(k);return `<button class="rwbk" style="--c:${shade(x.color,h)};--w:${t.long?32:22+h%9}px;--h:${t.long?104:86+h%18}px" ${SEL?`data-rwpk="${esc(k)}"`:`data-rwt="${esc(t.n)}"`} aria-label="${esc(t.n)}"><span>${esc(t.n)}</span></button>`}).join('');
@@ -4208,7 +4210,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* بطاقة «رحلتي» بدل كتلة التذكارات القديمة */
 function tripBlock(){const M=m();if(!M)return null;const B=bags(),n=learned(B);
  return `<div class="tpset"><h4>${TT[M]}</h4><p>${M===1?`أضأتَ ${ar(n)} نجمة من ${ar(total(B))}.`:M===2?`على رفّك ${ar(n)} كتابًا من ${ar(total(B))}.`:'تذكارات القصص والحقائب، في أماكنها.'}</p><button class="rvp tprv" data-rwpg>افتح ${TT[M]}</button></div>`}
-window.RW={m,gift,seen,page,tripBlock,bags,celebrate};
+window.RW={m,gift,seen,page,tripBlock,bags,celebrate,RQ};
 })();</script>
 <style>
 #inst{position:fixed;inset:auto 0 0 0;z-index:9999;padding:0 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
