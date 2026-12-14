@@ -3871,7 +3871,8 @@ const R=()=>{try{return JSON.parse(localStorage.getItem(RK))||{}}catch(e){return
 const RS=o=>{try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}};
 const lj=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const DEMO=()=>!!window.RW_PREVIEW&&localStorage.getItem('hqRwDemo')==='1';
+const DEMO=()=>!!window.RW_PREVIEW&&['1','2'].includes(localStorage.getItem('hqRwDemo'));
+const FULL=()=>!!window.RW_PREVIEW&&localStorage.getItem('hqRwDemo')==='2';
 const hsh=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)};
 /* القصص الطويلة: [المفتاح، الاسم، مفتاح الحفظ، الحقيبة، الكائن] */
 const LONG=()=>[['yusuf','قصّة يوسف','hqStoryYusuf','b12',window.STORY],['hijra','طريق الهجرة','hqHijra','b1',window.HIJRA],['madina','الحياة في المدينة','hqMadina','b1',window.MADINA],['badr','بدر الكبرى','hqBadr','b1',window.BADR],['uhud','أُحد','hqUhud','b1',window.UHUD]].filter(x=>x[4]);
@@ -3882,8 +3883,8 @@ const PAL=['#8b4a3c','#3f5a4a','#33486b','#9a7330','#5b4a6e','#7a3b4b','#2f5f63'
 /* حالة كلّ حقيبة */
 function bags(){const dm=DEMO(),L=LONG(),out=[];
  BAGS.forEach((b,i)=>{if(SKIP(b))return;
-  const it=b.titles.filter(t=>!t.list).map(t=>({k:b.id+'/'+t.id,n:t.name,d:dm?(hsh(b.id+t.id)%100<62||out.length<1):isDone(b,t)}));
-  L.filter(x=>x[3]===b.id).forEach(x=>it.push({k:'long/'+x[0],n:x[1],long:x[0],d:dm?hsh(x[0])%100<70:!!lj(x[2]).done}));
+  const it=b.titles.filter(t=>!t.list).map(t=>({k:b.id+'/'+t.id,n:t.name,d:dm?(FULL()||hsh(b.id+t.id)%100<62||out.length<1):isDone(b,t)}));
+  L.filter(x=>x[3]===b.id).forEach(x=>it.push({k:'long/'+x[0],n:x[1],long:x[0],d:dm?(FULL()||hsh(x[0])%100<70):!!lj(x[2]).done}));
   if(dm&&out.length<2)it.forEach(x=>x.d=true);const d=it.filter(x=>x.d).length;out.push({b,i,id:b.id,name:b.name,color:PAL[out.length%PAL.length],it,d,n:it.length,full:d===it.length})});
  return out}
 const learned=B=>B.reduce((a,x)=>a+x.d,0);
@@ -4598,7 +4599,7 @@ function roadHead(){const B=bags(),n=learned(B),T=total(B),k=ornN(n,T),O=ordBook
  let x=4;const g=sp.map((r,j)=>{const z=last[j],w=6+hsh(z.t.k+'w')%3,o=`<g transform="translate(${x} 0)">${r}</g>`;x+=w+1.2;return o}).join('');
  return `<button class="rwrh" data-rwpg><span class="sh"><svg viewBox="0 0 ${Math.max(x+4,60)} 38" aria-hidden="true">${g}<rect x="0" y="34" width="${Math.max(x+4,60)}" height="4" rx="1" fill="#6b4626"/></svg></span><span class="t"><b>${n?`مكتبتك: ${pl(n,'كتابٌ واحد','كتابان','كتب','كتابًا')}`:'مكتبتك تنتظر أوّل كتاب'}</b><small>كلّ محطّةٍ تُتمّها تضع كتابها على رفّك${k<ONUM?`، والتحفة التالية بعد ${pl(left,'كتابٍ واحد','كتابين','كتب','كتابًا')}`:''}</small></span><i>←</i></button>`}
 /* في المعاينة بعد تقدّمٍ كبير: الطريق متقدّمٌ أيضًا */
-if(typeof roadAt==='function'){const _ra=roadAt;roadAt=function(){return DEMO()?Math.min(40,roadList().length):_ra()}}
+if(typeof roadAt==='function'){const _ra=roadAt;roadAt=function(){return DEMO()?(FULL()?roadList().length:Math.min(40,roadList().length)):_ra()}}
 if(typeof road==='function'){const _road=road;road=function(){const r=_road.apply(this,arguments);if(m()!==2)return r;
  const B=bags(),col={},dn=new Set();B.forEach(x=>{col[x.id]=x.color;x.it.forEach(t=>{if(t.d)dn.add(t.k)})});
  const n=learned(B),T=total(B);let oj=ornN(n,T),c=n;const L=roadList(),at=roadAt();
@@ -4649,8 +4650,8 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
 function sw(){if(!window.RW_PREVIEW)return;let el=document.querySelector('.rwsw');const onHome=document.querySelector('.home,.rwpg,.trp');
  if(!onHome){if(el)el.remove();return}
  if(!el){el=document.createElement('div');el.className='rwsw';document.body.appendChild(el)}document.body.style.paddingBottom='120px';
- const M=m(),D=DEMO();
- el.innerHTML=`<div><span>الشكل</span>${[[2,'مكتبة'],[0,'القديم']].map(([v,l])=>`<button class="${M===v?'on':''}" data-rwm="${v}">${l}</button>`).join('')}</div><div><span>التقدّم</span><button class="${D?'':'on'}" data-rwdemo="0">من البداية</button><button class="${D?'on':''}" data-rwdemo="1">بعد تقدّم كبير</button></div>`}
+ const M=m(),D=DEMO(),F=FULL();
+ el.innerHTML=`<div><span>الشكل</span>${[[2,'مكتبة'],[0,'القديم']].map(([v,l])=>`<button class="${M===v?'on':''}" data-rwm="${v}">${l}</button>`).join('')}</div><div><span>التقدّم</span><button class="${D?'':'on'}" data-rwdemo="0">من البداية</button><button class="${D&&!F?'on':''}" data-rwdemo="1">بعد تقدّم كبير</button><button class="${F?'on':''}" data-rwdemo="2">كلّها</button></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rwm],[data-rwdemo]');if(!b)return;e.stopPropagation();
  if(b.dataset.rwm!=null){localStorage.setItem(MK,b.dataset.rwm);setCls()}else localStorage.setItem('hqRwDemo',b.dataset.rwdemo);
  if(document.querySelector('.rwpg')&&m())page();else home();
