@@ -4208,6 +4208,7 @@ html.rw1 .hjstats>div:last-child,html.rw1 .mdstats>div:last-child,html.rw1 .bdst
 .rwrdo{flex:none;display:flex;flex-direction:column;align-items:center;margin-inline-start:4px;opacity:.9}
 .rwrdo>span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fff8e6,#f1e2c2);box-shadow:inset 0 0 0 1px rgba(185,135,58,.45)}
 .rwrdo svg{width:26px;height:26px}.rwrdo small{font:600 10px "Noto Naskh Arabic",sans-serif;color:#8b5e3c}
+.rwln.solo{width:auto!important}.rwln.solo .rwbk{position:relative!important;transform:none!important;right:auto!important}.rwln.solo .rwlnsh{display:none}
 @media (prefers-reduced-motion:reduce){.rwcon .st.on,.rwa.nx>svg>path{animation:none}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -4500,7 +4501,7 @@ function bkUp(t,x,cl,nw){const h=hsh(t.k),w=t.long?34:24+h%9,hh=t.long?108:86+h%
 
 /* الشهادات والكؤوس: شهادةٌ تُعلَّق حين تكتمل حقيبة، وكأسٌ عند ١٠ و٢٥ و٥٠ و١٠٠ كتاب */
 const MS=[10,25,50,100];
-const cupW=n=>n===100?'كتاب':'كتابًا';
+const cupW=n=>n<=10?'كتب':n===100?'كتاب':'كتابًا';
 function certEl(x){return `<button class="rwcert" style="--c:${x.color};--h:78px" data-rwcert="${x.i}" aria-label="شهادة إتمام ${esc(x.name)}"><b><i>شهادة</i><u>${esc(x.name)}</u><s></s><s></s><s></s><em></em></b></button>`}
 function cupEl(n,all){return `<button class="rwcup" style="--h:84px" data-rwcup="${n}" aria-label="كأس ${ar(n)} ${cupW(n)}"><svg viewBox="0 0 56 84" aria-hidden="true"><defs><linearGradient id="rwcg${n}" x1="0" x2="1"><stop offset="0" stop-color="#8a5f22"/><stop offset=".35" stop-color="#f6dc96"/><stop offset=".6" stop-color="#d1a24c"/><stop offset="1" stop-color="#7a5320"/></linearGradient><linearGradient id="rwcw${n}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a3a1f"/><stop offset="1" stop-color="#2e1d0f"/></linearGradient></defs>
 <path d="M13 10C3 10 3 27 15 30M43 10C53 10 53 27 41 30" fill="none" stroke="url(#rwcg${n})" stroke-width="3"/>
@@ -4555,7 +4556,10 @@ const TT={1:'سمائي',2:'مكتبتي',3:'خزانتي'};
 let BY=0;
 function page(nw,keep){const M=m();if(!M)return;BY=window.scrollY;const Y=window.scrollY;if(typeof stop==='function')stop();if(typeof setAc==='function')setAc(null);
  const body=M===1?pgSky(nw):M===2?pgLib(nw):pgCab();
- app.innerHTML=`<section class="scr open pop rwpg" aria-label="${TT[M]}"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button></div><h2 class="bn">${TT[M]}</h2>${body}</section>`;window.scrollTo(0,keep?Y:0);sw()}
+ app.innerHTML=`<section class="scr open pop rwpg" aria-label="${TT[M]}"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button></div><h2 class="bn">${TT[M]}</h2>${body}</section>`;window.scrollTo(0,keep?Y:0);sw();requestAnimationFrame(fixLean)}
+/* الكتاب المائل يحتاج جارًا يسنده: إن انتقل إلى أوّل سطرٍ جديد وقف مستقيمًا */
+function fixLean(){document.querySelectorAll('.rwcase .rwln').forEach(el=>{const p=el.previousElementSibling,b=el.getBoundingClientRect().bottom;el.classList.toggle('solo',!p||Math.abs(p.getBoundingClientRect().bottom-b)>4||p.getBoundingClientRect().top>el.getBoundingClientRect().bottom)})}
+addEventListener('resize',()=>{if(document.querySelector('.rwcase'))fixLean()});
 function sheetSum(bi){const b=BAGS[bi],x=bags().find(z=>z.i===bi);const el=document.createElement('div');el.className='rwsh';
  el.innerHTML=`<div role="dialog" aria-label="خلاصة ${esc(b.name)}"><h3>خلاصة «${esc(b.name)}»</h3><p class="s">ما خرجتَ به من هذه الحقيبة</p>${typeof LEARN!=='undefined'&&LEARN[b.id]?`<div class="rwsum">تعلّمتَ ${LEARN[b.id]}</div>`:''}<div class="rwsum">${x.it.map((t,k)=>`${ar(k+1)}. ${esc(t.n)}`).join('<br>')}</div><button class="ghost" data-rwshx>إغلاق</button></div>`;
  document.body.appendChild(el)}
