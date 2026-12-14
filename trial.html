@@ -3936,7 +3936,7 @@ const css=`
 .rwtop .n{display:block;font:700 54px/1.1 "Amiri",serif;color:#2a241c}
 .rwtop .l{display:block;font:500 14px/1.8 "Noto Naskh Arabic",serif;color:#7a6e5c}
 .rwrk{display:flex;align-items:center;gap:10px;margin:0 auto 18px;max-width:420px;padding:10px 14px;border-radius:16px;background:#fbf7ee;border:1px solid #e2d8c4}
-.rwrk .bd{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#f6dc93,#c8913a);color:#3a2a10;font:700 17px "Amiri",serif;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 2px 6px rgba(120,80,20,.25)}
+.rwrk .rwbg{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#f6dc93,#c8913a);color:#3a2a10;font:700 17px "Amiri",serif;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 2px 6px rgba(120,80,20,.25)}
 .rwrk span{flex:1}.rwrk b{display:block;font:700 17px "Amiri",serif}.rwrk small{display:block;font:500 12.5px/1.6 "Noto Naskh Arabic",serif;color:#7a6e5c}
 .rwrk i{display:block;height:4px;border-radius:9px;background:rgba(42,36,28,.08);margin-top:5px;overflow:hidden}.rwrk i u{display:block;height:100%;width:var(--p);background:#c8913a}
 /* السماء */
@@ -4069,7 +4069,7 @@ function shelf(x,nw){const q=QS(x.b).length,pass=chPass(x.id);let nx=0;
   :`<div class="rwscr lk"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 46V34a20 20 0 0 1 40 0v12M24 46h52v40H24zM50 60v12"/></svg><span>بقي <b style="display:inline">${ar(left)}</b> ${left===1?'كتابٌ واحد':'كتب'} ليكتمل الرفّ وتنفتح خلاصة الحقيبة${q?' وتحدّيها':''}</span></div>`;
  return `<div class="rwshelf" style="--c:${x.color}"><h4>${esc(x.name)}<span>${ar(x.d)} / ${ar(x.n)}</span></h4><div class="rwbooks">${books}</div>${scr}</div>`}
 function rkBox(n){const k=rank(n),nx=RANKS[k+1];const p=nx?Math.round((n-RANKS[k][0])/(nx[0]-RANKS[k][0])*100):100;
- return `<div class="rwrk"><span class="bd">${ar(k+1)}</span><span><b>${RANKS[k][1]}</b><small>${nx?`بقي ${ar(nx[0]-n)} لتصير «${nx[1]}»`:'بلغتَ آخر الألقاب'}</small><i><u style="--p:${p}%"></u></i></span></div>`}
+ return `<div class="rwrk"><span class="rwbg">${ar(k+1)}</span><span><b>${RANKS[k][1]}</b><small>${nx?`بقي ${ar(nx[0]-n)} لتصير «${nx[1]}»`:'بلغتَ آخر الألقاب'}</small><i><u style="--p:${p}%"></u></i></span></div>`}
 function pgLib(nw){const B=bags(),n=learned(B),T=total(B);
  return `<div class="rwtop"><span class="n">${ar(n)}</span><span class="l">${n?`قصّةً وعنوانًا تعلّمتَها، من ${ar(T)}`:`من ${ar(T)}… كلّ عنوانٍ تتعلّمه كتابٌ على رفّك`}</span></div>${rkBox(n)}
  ${B.slice().sort((a,b)=>(b.d/b.n-a.d/a.n)).map(x=>shelf(x,nw)).join('')}`}
@@ -4105,7 +4105,7 @@ function strip(){const M=m();if(!M)return '';const B=bags(),n=learned(B),T=total
  const ic=M===1?`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 70L38 40l22 14 22-30" fill="none" stroke="#f6d987" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 4"/><circle cx="18" cy="70" r="6" fill="#fff4cf"/><circle cx="38" cy="40" r="5" fill="#fff4cf"/><circle cx="60" cy="54" r="5" fill="#fff4cf"/><circle cx="82" cy="24" r="4" fill="#5b5f8c"/></svg>`
   :M===2?`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="26" width="13" height="56" rx="2" fill="#c4486f"/><rect x="31" y="18" width="11" height="64" rx="2" fill="#3b5b92"/><rect x="44" y="30" width="14" height="52" rx="2" fill="#2f7d6b"/><rect x="60" y="22" width="11" height="60" rx="2" fill="none" stroke="#b6a787" stroke-width="2" stroke-dasharray="4 3"/><path d="M10 84h80" stroke="#a8784a" stroke-width="6"/></svg>`
   :arch(BI.b1,'#c4486f',true,'',0,false);
- return `<button class="rwh ${['','sky','lib','cab'][M]}" data-rwpg><span class="rwi">${ic}</span><span class="t"><b>${M===1?`${ar(n)} نجمة في سمائك`:M===2?`${ar(n)} كتابًا على رفّك`:`خزانتي`} <em>· ${RANKS[k][1]}</em></b><small>${goal}</small><span class="rwbar"><i style="width:${T?Math.round(n/T*100):0}%"></i></span></span></button>`}
+ return `<button class="rwh ${['','sky','lib','cab'][M]}" data-rwpg><span class="rwi">${ic}</span><span class="t"><b>${M===1?(n?`${ar(n)} نجمة في سمائك`:`سماؤك تنتظر أوّل نجمة`):M===2?(n?`${ar(n)} كتابًا على رفّك`:`رفّك ينتظر أوّل كتاب`):`خزانتي`} <em>· ${RANKS[k][1]}</em></b><small>${goal}</small><span class="rwbar"><i style="width:${T?Math.round(n/T*100):0}%"></i></span></span></button>`}
 /* الاحتفال حين يتمّ عنوانٌ أو قصّة */
 function celebrate(newK){const M=m();if(!M||!newK.length)return;const B=bags();const x=B.find(z=>z.it.some(t=>t.k===newK[0]));if(!x)return;const t=x.it.find(z=>z.k===newK[0]);
  const n=learned(B),before=n-newK.length,rk=rank(n)>rank(before);
