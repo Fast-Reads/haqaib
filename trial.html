@@ -4051,7 +4051,7 @@ function con(x,nw){const L=layout(x.id,x.n),P=L.pts;const pass=chPass(x.id),q=QS
  const lines=x.full?`<path class="ln" d="${path}"/>`:`<path class="ln0" d="${path}"/>`;
  const left=x.n-x.d;
  let act='';
- if(!x.full)act=`<p class="rwlock">${x.d?`بقي <b>${ar(left)}</b> ${left===1?'عنوانٌ واحد':'عناوين'} لتكتمل الكوكبة${q?' وينفتح تحدّيها':''}`:'أتمم أوّل عنوانٍ فيها لتُضيء أولى نجومها'}</p>`;
+ if(!x.full)act=`<p class="rwlock">${x.d?`بقي ${cnt(left,'عنوانٌ واحد','عنوانان','عناوين','عنوانًا')} لتكتمل الكوكبة${q?' وينفتح تحدّيها':''}`:'أتمم أوّل عنوانٍ فيها لتُضيء أولى نجومها'}</p>`;
  else if(q&&!pass)act=`<div class="rwact"><button class="rwbtn" data-rwch="${x.i}">✦ التحدّي انفتح: ٥ أسئلة</button></div>`;
  else act=`<p class="rwdone">✦ اكتملت${q?' وأتممتَ تحدّيها':''}</p>`;
  return `<div class="rwcon${x.full?' full':''}"><h4>${esc(x.name)}<span>${ar(x.d)} / ${ar(x.n)}</span></h4><svg class="sk" viewBox="0 0 ${L.W} ${L.H}" aria-hidden="true">${lines}${stars}</svg>${act}</div>`}
@@ -4066,8 +4066,9 @@ function shelf(x,nw){const q=QS(x.b).length,pass=chPass(x.id);let nx=0;
   const isN=!nx++;return `<span class="rwbk e${isN?' nx':''}" style="--c:${x.color};--w:${w}px;--h:${hh-6}px" aria-label="لم تتعلّمه بعد"><span>${isN?'↓':'؟'}</span></span>`}).join('');
  const left=x.n-x.d;
  const scr=x.full?`<div class="rwscr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 18h48a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V30"/><path d="M22 30a8 8 0 0 1 0-12M36 40h30M36 52h30M36 64h20"/></svg><span><b>خلاصة الحقيبة انفتحت</b>${pass||!q?'وأتممتَ تحدّيها':'ومعها تحدٍّ من ٥ أسئلة'}</span><button class="gh" data-rwsum="${x.i}">اقرأها</button>${q&&!pass?`<button data-rwch="${x.i}">التحدّي</button>`:''}</div>`
-  :`<div class="rwscr lk"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 46V34a20 20 0 0 1 40 0v12M24 46h52v40H24zM50 60v12"/></svg><span>بقي <b style="display:inline">${ar(left)}</b> ${left===1?'كتابٌ واحد':'كتب'} ليكتمل الرفّ وتنفتح خلاصة الحقيبة${q?' وتحدّيها':''}</span></div>`;
+  :`<div class="rwscr lk"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 46V34a20 20 0 0 1 40 0v12M24 46h52v40H24zM50 60v12"/></svg><span>بقي ${cnt(left,'كتابٌ واحد','كتابان','كتب','كتابًا')} ليكتمل الرفّ وتنفتح خلاصة الحقيبة${q?' وتحدّيها':''}</span></div>`;
  return `<div class="rwshelf" style="--c:${x.color}"><h4>${esc(x.name)}<span>${ar(x.d)} / ${ar(x.n)}</span></h4><div class="rwbooks">${books}</div>${scr}</div>`}
+function cnt(n,o,t,f,m){return n===1?o:n===2?t:`<b style="display:inline">${ar(n)}</b> ${n<=10?f:m}`}
 function rkBox(n){const k=rank(n),nx=RANKS[k+1];const p=nx?Math.round((n-RANKS[k][0])/(nx[0]-RANKS[k][0])*100):100;
  return `<div class="rwrk"><span class="rwbg">${ar(k+1)}</span><span><b>${RANKS[k][1]}</b><small>${nx?`بقي ${ar(nx[0]-n)} لتصير «${nx[1]}»`:'بلغتَ آخر الألقاب'}</small><i><u style="--p:${p}%"></u></i></span></div>`}
 function pgLib(nw){const B=bags(),n=learned(B),T=total(B);
@@ -4082,7 +4083,7 @@ function pgCab(){const B=bags(),S2=SEER();let got=0,all=0;
  const st=S2.map(([k,nm,key,,O])=>{const g=sgot(key,O),ks=Object.keys(O.G),n=ks.filter(x=>g.includes(x)).length;got+=n;all+=ks.length;
   return `<div class="rwcab"><h4>${nm}<span>${ar(n)} من ${ar(ks.length)}</span></h4><div class="rwcells">${storyCells(k)}</div></div>`}).join('');
  let bn=0;const bc=B.map(x=>{if(x.full)bn++;return arch(BI[x.id]||STAR,x.color,x.full,x.name,0,false)}).join('');got+=bn;all+=B.length;
- return `<div class="rwtop"><span class="n">${ar(got)}</span><span class="l">تذكارًا في خزانتك، من ${ar(all)}</span></div>${rkBox(learned(B))}
+ return `<div class="rwtop"><span class="n">${ar(got)}</span><span class="l">${got>2&&got<11?'تذكارات':'تذكارًا'} في خزانتك، من ${ar(all)}<br>وتعلّمتَ ${ar(learned(B))} قصّةً وعنوانًا من ${ar(B.reduce((a,x)=>a+x.n,0))}</span></div>${rkBox(learned(B))}
  <div class="rwcab"><h4>تذكارات الحقائب<span>${ar(bn)} من ${ar(B.length)}</span></h4><p class="rwlock" style="color:#7a6e5c;margin:-4px 4px 10px">أتمم عناوين الحقيبة كلّها، فيوضع تذكارها هنا.</p><div class="rwcells">${bc}</div></div>${st}`}
 /* ===== الصفحة ===== */
 const TT={1:'سمائي',2:'مكتبتي',3:'خزانتي'};
@@ -4119,6 +4120,7 @@ const doneKeys=()=>{const s=new Set();bags().forEach(x=>x.it.forEach(t=>{if(t.d)
 /* ===== الربط بالتطبيق ===== */
 const _home=home;home=function(){const r=_home.apply(this,arguments);const s=strip();if(s){const at=document.querySelector('.home .dly');if(at)at.insertAdjacentHTML('beforebegin',s)}sw();return r};
 if(typeof bag==='function'){const _bag=bag;bag=function(){const r=_bag.apply(this,arguments);const M=m();if(M===1||M===2)document.querySelectorAll('.hjban small,.mdban small,.bdban small,.uhban small').forEach(e=>{e.textContent=e.textContent.replace(/\s*·\s*في حقيبتك.*$/,'')});return r}}
+if(document.querySelector('.home .dly')&&!document.querySelector('.rwh')){const s=strip();if(s)document.querySelector('.home .dly').insertAdjacentHTML('beforebegin',s);setTimeout(sw,0)}
 const _trip=trip;trip=function(){const r=_trip.apply(this,arguments);sw();return r};
 if(typeof end==='function'){const _end=end;end=function(){const t=G&&G.t,ch=t&&t.id&&String(t.id).indexOf('_ch.')===0,b0=m()?doneKeys():null;const r=_end.apply(this,arguments);
  if(ch){const id=t.id.slice(4),n=t.cards.filter(c=>c.t==='game').length,ok=G.sc>=Math.min(n,4);const o=R();o.ch=o.ch||{};const p=o.ch[id]||{};o.ch[id]={b:Math.max(p.b||0,G.sc),n,p:!!(p.p||ok)};RS(o);
