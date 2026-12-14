@@ -4167,6 +4167,46 @@ html.rw1 .hjstats>div:last-child,html.rw1 .mdstats>div:last-child,html.rw1 .bdst
 .rwlg small{flex:none;font:600 12px "Noto Naskh Arabic",serif;color:#7a6e5c}
 .rwlg button{flex:none;min-height:32px;padding:0 11px;border-radius:99px;border:1px solid #8b5e3c;background:#8b5e3c;color:#fffaf2;font:600 12px "Noto Naskh Arabic",sans-serif}
 .rwlg button.gh{background:none;color:#8b5e3c}
+
+.rwob{position:relative}.rwob svg{position:relative;z-index:1}
+.rwcl{position:absolute;left:-7px;right:-7px;bottom:-13px;height:17px;z-index:0;border-radius:1px;background:linear-gradient(180deg,rgba(255,255,255,.25) 0 3px,transparent 3px),repeating-linear-gradient(90deg,transparent 0 5px,rgba(120,40,30,.35) 5px 6px,transparent 6px 11px),linear-gradient(180deg,#efe3c7 0 5px,#e4d4b0 5px 100%);box-shadow:0 3px 3px rgba(0,0,0,.45)}
+.rwcl:before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:repeating-linear-gradient(90deg,#8b2f2a 0 3px,#2f4a6b 3px 6px)}
+.rwcl:after{content:"";position:absolute;left:1px;right:1px;bottom:-4px;height:5px;background:repeating-linear-gradient(90deg,#d8c59c 0 1.5px,transparent 1.5px 3px)}
+.rwcl.r{background:linear-gradient(180deg,rgba(255,255,255,.15) 0 3px,transparent 3px),linear-gradient(180deg,#7a1f24,#5a1419)}
+.rwcl.r:before{background:repeating-linear-gradient(90deg,#e3c27a 0 2px,transparent 2px 5px)}
+.rwcl.r:after{background:repeating-linear-gradient(90deg,#e3c27a 0 1.5px,transparent 1.5px 3.5px)}
+.rwcert{flex:none;position:relative;width:58px;height:78px;margin:0 6px 0 3px;padding:4px;border:0;border-radius:2px;cursor:pointer;background:linear-gradient(135deg,#f3d995,#a37430 45%,#e9c97f 70%,#8a5f22);box-shadow:3px 3px 6px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.25)}
+.rwcert:before{content:"";position:absolute;top:12px;bottom:1px;left:-5px;width:3px;border-radius:2px;background:#5a3b21;transform:skewY(-10deg)}
+.rwcert b{display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;padding:5px 4px;background:radial-gradient(circle at 50% 40%,#fffaf0,#efe2c2);box-shadow:inset 0 0 0 1px rgba(160,120,60,.5),inset 0 0 0 3px #fbf4e2,inset 0 0 0 3.6px rgba(160,120,60,.45)}
+.rwcert i{font:700 8px/1 "Amiri",serif;font-style:normal;color:#7a5524;margin-top:2px}
+.rwcert u{text-decoration:none;font:700 6.5px/1.2 "Noto Naskh Arabic",serif;color:var(--c);max-width:44px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rwcert s{display:block;width:30px;height:1px;background:rgba(90,70,40,.35)}
+.rwcert s+s{width:24px}.rwcert s+s+s{width:28px}
+.rwcert em{width:12px;height:12px;margin-top:auto;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c9473d,#8b1f1a);box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.rwcup{flex:none;height:var(--h);padding:0 3px;border:0;background:none;cursor:pointer}
+.rwcup svg{height:84px;width:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.rwcrt{position:relative;margin:4px 0 14px;padding:26px 22px 22px;text-align:center;border-radius:4px;background:radial-gradient(circle at 50% 35%,#fffbf2,#f1e4c4);box-shadow:inset 0 0 0 2px #b9873a,inset 0 0 0 7px #fffaf0,inset 0 0 0 8px rgba(185,135,58,.6),0 6px 18px rgba(60,40,15,.25)}
+.rwcrt small{display:block;font:600 12px "Noto Naskh Arabic",serif;color:#8b5e3c}
+.rwcrt h3{margin:4px 0 10px;font:700 26px "Amiri",serif;color:#5a3b1a}
+.rwcrt p{margin:0;font:500 14px/1.9 "Noto Naskh Arabic",serif;color:#4a3f30}
+.rwcrt h4{margin:6px 0;font:700 22px "Amiri",serif;color:var(--c)}
+.rwcrt .sl{display:block;width:54px;height:54px;margin:14px auto 0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.rwshb{display:flex;gap:8px}.rwshb button{flex:1;min-height:44px;border-radius:99px;font:600 14px "Noto Naskh Arabic",sans-serif;border:1px solid #8b5e3c}
+.rwshb .pri{background:#8b5e3c;color:#fffaf2}.rwshb .ghost{background:none;color:#8b5e3c}
+
+.rwrl,.rwrh{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:10px 14px;border-radius:14px;border:1px solid rgba(139,94,60,.28);background:linear-gradient(180deg,#fffaf2,#f6ecdb);text-align:start;cursor:pointer;color:#3a2e22}
+.rwrl .t,.rwrh .t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.rwrl b,.rwrh b{font:700 15px "Amiri",serif;color:#5a3b1a}.rwrl small,.rwrh small{font:500 12px/1.6 "Noto Naskh Arabic",sans-serif;color:#7a6a55}
+.rwrl>i,.rwrh>i{font-style:normal;color:#8b5e3c;font-size:18px}
+.rwrls svg{width:50px;height:34px;display:block}
+.rwrh{margin:4px 0 12px}.rwrh .sh{flex:none;width:96px;overflow:hidden;direction:ltr}.rwrh .sh svg{height:40px;width:auto;max-width:none;display:block;float:right}
+.rwrl.end{max-width:320px;margin:-14px auto 34px}
+.rdp .rdn.dn.rwbkn{background:var(--c)!important;border-color:var(--c)!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.rdp .rdn.rwbkn svg{width:24px;height:24px}
+.rdp .rdn.lk[style*="--c"],.rdp .rdn.cu[style*="--c"]{}
+.rwrdo{flex:none;display:flex;flex-direction:column;align-items:center;margin-inline-start:4px;opacity:.9}
+.rwrdo>span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fff8e6,#f1e2c2);box-shadow:inset 0 0 0 1px rgba(185,135,58,.45)}
+.rwrdo svg{width:26px;height:26px}.rwrdo small{font:600 10px "Noto Naskh Arabic",sans-serif;color:#8b5e3c}
 @media (prefers-reduced-motion:reduce){.rwcon .st.on,.rwa.nx>svg>path{animation:none}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -4196,7 +4236,7 @@ function shade(c,k){const n=parseInt(c.slice(1),16);let r=n>>16&255,g=n>>8&255,b
 /* التحف بين الكتب: تتوزّع على الرفوف متعرّجةً يمينًا ويسارًا، وبعضها فوق كتبٍ مستلقية */
 const lying=(c,j)=>`<i class="rwly">${[0,1,2].slice(0,2+j%2).map(z=>`<b style="--c:${shade(c,hsh('ly'+j+z))};--w:${44-z*5}px"></b>`).join('')}</i>`;
 function oEl(j,nx,T,n,c){if(nx)return `<span class="rwob nx" style="--h:82px" aria-label="التحفة التالية"><em>بعد ${cnt(OTH(j,T)-n,'كتابٍ واحد','كتابين','كتب','كتابًا')}</em>${orn(j,'sil')}</span>`;
- const st=j%3===1;return `<button class="rwob${st?' st':''}" style="--h:82px" data-rworn="${j}" aria-label="${esc(oName(j))}">${orn(j)}${st?lying(c,j):''}</button>`}
+ const st=j%3===1,cl=!st&&j%4===2;return `<button class="rwob${st?' st':''}" style="--h:82px" data-rworn="${j}" aria-label="${esc(oName(j))}">${cl?`<i class="rwcl${j%8===2?' r':''}"></i>`:''}${orn(j)}${st?lying(c,j):''}</button>`}
 function oPlace(S,k){const m={};const add=(j,nx)=>{const s=j%S,r=Math.floor(j/S);(m[s]=m[s]||[]).push({j,nx,end:(s+r)%2===1})};
  for(let j=0;j<k;j++)add(j,false);if(k<ONUM)add(k,true);return m}
 function shelf(x,nw,os,T,n){const q=QS(x.b).length,pass=chPass(x.id),rv=new Set(RV());let nx=0;
@@ -4456,18 +4496,37 @@ function ordBooks(B){const all=new Map();B.forEach(x=>x.it.forEach(t=>{if(t.d)al
 const bkAt=(t,lab)=>`${SEL?`data-rwpk="${esc(t.k)}"`:`data-rwt="${esc(t.n)}"`} aria-label="${esc(lab||t.n)}"`;
 function bkUp(t,x,cl,nw){const h=hsh(t.k),w=t.long?34:24+h%9,hh=t.long?108:86+h%20;
  return [w,hh,`<button class="rwbk v${h%3}${cl||''}${nw&&nw.has(t.k)?' new':''}${SEL?' pk':''}" style="--c:${x.color};--w:${w}px;--h:${hh}px" ${bkAt(t)}><span>${esc(t.n)}</span></button>`]}
-function mixShelf(B,nw,T,n,k){const L=ordBooks(B),rv=new Set(RV()),out=[];let i=0,c5=0,oj=0,prev='',pH=0,lastC=PAL[0];
- const orn=()=>{while(c5>=5&&oj<k){c5-=5;out.push(oEl(oj,false,T,n,lastC));oj++;prev='o'}};
+
+/* الشهادات والكؤوس: شهادةٌ تُعلَّق حين تكتمل حقيبة، وكأسٌ عند ١٠ و٢٥ و٥٠ و١٠٠ كتاب */
+const MS=[10,25,50,100];
+const cupW=n=>n===100?'كتاب':'كتابًا';
+function certEl(x){return `<button class="rwcert" style="--c:${x.color};--h:78px" data-rwcert="${x.i}" aria-label="شهادة إتمام ${esc(x.name)}"><b><i>شهادة</i><u>${esc(x.name)}</u><s></s><s></s><s></s><em></em></b></button>`}
+function cupEl(n,all){return `<button class="rwcup" style="--h:84px" data-rwcup="${n}" aria-label="كأس ${ar(n)} ${cupW(n)}"><svg viewBox="0 0 56 84" aria-hidden="true"><defs><linearGradient id="rwcg${n}" x1="0" x2="1"><stop offset="0" stop-color="#8a5f22"/><stop offset=".35" stop-color="#f6dc96"/><stop offset=".6" stop-color="#d1a24c"/><stop offset="1" stop-color="#7a5320"/></linearGradient><linearGradient id="rwcw${n}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a3a1f"/><stop offset="1" stop-color="#2e1d0f"/></linearGradient></defs>
+<path d="M13 10C3 10 3 27 15 30M43 10C53 10 53 27 41 30" fill="none" stroke="url(#rwcg${n})" stroke-width="3"/>
+<path d="M12 6h32v8c0 13-7 21-16 21S12 27 12 14z" fill="url(#rwcg${n})"/><path d="M12 6h32" stroke="#fff2c8" stroke-opacity=".7" stroke-width="1.4"/>
+<path d="M17 11c1 9 4 15 9 18" fill="none" stroke="#fff6dc" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M25 35h6l1 9h-8zM20 44h16l2 5H18z" fill="url(#rwcg${n})"/>${all?`<path d="${kh(28,18,4.5)}" fill="#fff6dc" fill-opacity=".85"/>`:''}
+<rect x="11" y="49" width="34" height="22" rx="1.5" fill="url(#rwcw${n})"/><rect x="11" y="49" width="34" height="2" fill="#7a5530"/>
+<rect x="16" y="55" width="24" height="11" rx="1" fill="url(#rwcg${n})"/><text x="28" y="63.6" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4a3110" font-family="Noto Naskh Arabic,serif">${ar(n)}</text>
+<rect x="9" y="71" width="38" height="4" rx="1" fill="#24170b"/></svg></button>`}
+function sheetCert(bi){const x=bags().find(z=>z.i===bi);if(!x)return;const el=document.createElement('div');el.className='rwsh';
+ el.innerHTML=`<div role="dialog" aria-label="شهادة ${esc(x.name)}"><div class="rwcrt" style="--c:${x.color}">
+ <small>حقائب المسافر</small><h3>شهادةُ إتمام</h3><p>تشهد هذه الشهادة أنّ صاحب هذه المكتبة أتمّ حقيبة</p><h4>«${esc(x.name)}»</h4><p>بكتبها كلّها، ${cnt(x.n,'كتابٌ واحد','كتابان','كتب','كتابًا')}، فوُضعت شهادتها على رفّه.</p><svg class="sl" viewBox="0 0 60 60" aria-hidden="true"><path d="${kh(30,30,26)}" fill="#a3322b"/><path d="${kh(30,30,19)}" fill="none" stroke="#f3d1a0" stroke-opacity=".7"/><path d="${kh(30,30,9)}" fill="#f3d1a0" fill-opacity=".85"/></svg></div>
+ <div class="rwshb"><button class="pri" data-rwsum="${x.i}">اقرأ خلاصتها</button><button class="ghost" data-rwshx>إغلاق</button></div></div>`;
+ document.body.appendChild(el)}
+function mixShelf(B,nw,T,n,k){const L=ordBooks(B),rv=new Set(RV()),out=[];let i=0,c5=0,oj=0,prev='',pH=0,lastC=PAL[0],nb=0;const cc={},Q=[];
+ const mk=z=>{cc[z.x.id]=(cc[z.x.id]||0)+1;nb++;if(cc[z.x.id]===z.x.n&&z.x.full)Q.push(certEl(z.x));if(MS.includes(nb)||nb===T)Q.push(cupEl(nb,nb===T))};
+ const orn=()=>{while(c5>=5&&oj<k){c5-=5;out.push(oEl(oj,false,T,n,lastC));oj++;prev='o'}if(Q.length){out.push(...Q.splice(0));prev='o'}};
  while(i<L.length){const {t,x}=L[i],h=hsh(t.k+'f')%100;lastC=x.color;
-  if(rv.has(t.k)){const w=t.long?34:24+hsh(t.k)%9;out.push(`<button class="rwbk mv" style="--w:${w}px;--h:${(t.long?108:86+hsh(t.k)%20)-6}px" ${bkAt(t,t.n+' على رفّ المراجعة')}></button>`);i++;c5++;prev='u';orn();continue}
-  if(h<9&&prev!=='f'){out.push(`<button class="rwbk fc${nw&&nw.has(t.k)?' new':''}${SEL?' pk':''}" style="--c:${x.color};--h:94px" ${bkAt(t)}><b><span>${esc(t.n)}</span></b></button>`);i++;c5++;prev='f';orn();continue}
-  if(h<21&&prev==='u'&&pH>=84){const S=.2079,C=.9781,w=24+hsh(t.k)%9,hh=Math.min(t.long?104:86+hsh(t.k)%20,Math.floor((pH-3)/C)),el=bkUp(t,x,' ln',nw)[2].replace(/--w:\d+px;--h:\d+px/,`--w:${w}px;--h:${hh}px`);
+  if(rv.has(t.k)){const w=t.long?34:24+hsh(t.k)%9;mk(L[i]);out.push(`<button class="rwbk mv" style="--w:${w}px;--h:${(t.long?108:86+hsh(t.k)%20)-6}px" ${bkAt(t,t.n+' على رفّ المراجعة')}></button>`);i++;c5++;prev='u';orn();continue}
+  if(h<9&&prev!=='f'){mk(L[i]);out.push(`<button class="rwbk fc${nw&&nw.has(t.k)?' new':''}${SEL?' pk':''}" style="--c:${x.color};--h:94px" ${bkAt(t)}><b><span>${esc(t.n)}</span></b></button>`);i++;c5++;prev='f';orn();continue}
+  if(h<21&&prev==='u'&&pH>=84){mk(L[i]);const S=.2079,C=.9781,w=24+hsh(t.k)%9,hh=Math.min(t.long?104:86+hsh(t.k)%20,Math.floor((pH-3)/C)),el=bkUp(t,x,' ln',nw)[2].replace(/--w:\d+px;--h:\d+px/,`--w:${w}px;--h:${hh}px`);
    out.push(`<span class="rwln" style="--h:${Math.ceil(hh*C+w*S)}px;width:${Math.ceil(w*C+hh*S)}px"><i class="rwlnsh"></i>${el.replace('style="',`style="right:${(hh*S).toFixed(1)}px;`)}</span>`);
    i++;c5++;prev='l';orn();continue}
-  if(h<36&&prev!=='s'){const m=2+hsh(t.k+'m')%3,g=[];while(g.length<m&&i<L.length&&!rv.has(L[i].t.k)){g.push(L[i]);i++}
+  if(h<36&&prev!=='s'){const m=2+hsh(t.k+'m')%3,g=[];while(g.length<m&&i<L.length&&!rv.has(L[i].t.k)){g.push(L[i]);mk(L[i]);i++}
    let H=0;const els=g.map((z,j)=>{const hz=hsh(z.t.k),th=14+hz%5,ln=74+hz%18-j*3;H+=th;return `<button class="rwbk ly${nw&&nw.has(z.t.k)?' new':''}${SEL?' pk':''}" style="--c:${z.x.color};--w:${ln}px;--t:${th}px;--x:${(hz%9)-4}px" ${bkAt(z.t)}><span>${esc(z.t.n)}</span></button>`;});
    lastC=g[g.length-1].x.color;out.push(`<span class="rwst" style="--h:${H}px">${els.reverse().join('')}</span>`);c5+=g.length;prev='s';orn();continue}
-  {const u=bkUp(t,x,'',nw);out.push(u[2]);pH=u[1]}i++;c5++;prev='u';orn()}
+  mk(L[i]);{const u=bkUp(t,x,'',nw);out.push(u[2]);pH=u[1]}i++;c5++;prev='u';orn()}
  if(k<ONUM)out.push(oEl(k,true,T,n,lastC));
  return `<div class="rwmix"><div class="rwbooks">${out.join('')}</div></div>`}
 function legend(S){return `<div class="rwleg"><h5>كلّ لونٍ حقيبة</h5>${S.map(x=>{const q=QS(x.b).length,pass=chPass(x.id);
@@ -4476,7 +4535,7 @@ function legend(S){return `<div class="rwleg"><h5>كلّ لونٍ حقيبة</h5
  return `<div class="rwlg${x.full?' f':''}"><i style="--c:${x.color}"></i><span><b>${esc(x.name)}</b><em>${st}</em></span><small>${ar(x.d)} / ${ar(x.n)}</small>${act}</div>`}).join('')}</div>`}
 function pgLib(nw){const B=bags(),n=learned(B),T=total(B),k=ornN(n,T),S=B.slice().sort((a,b)=>(b.d/b.n-a.d/a.n)),P=oPlace(S.length,k);
  const cap=k?`${pl(k,'تحفةٌ واحدة','تحفتان','تحف','تحفةً')} من ${ar(ONUM)} بين كتبك، وتصلك واحدةٌ كلّ خمسة كتب`:'أتمم خمسة كتب لتصلك أولى التحف، تضعها بين كتبك';
- return `<div class="rwtop"><span class="n">${ar(n)}</span><span class="l">${n?`قصّةً وعنوانًا تعلّمتَها، من ${ar(T)}`:`من ${ar(T)}… كلّ عنوانٍ تتعلّمه كتابٌ على رفّك`}</span></div>${rkBox(n)}
+ return `${roadLink()}<div class="rwtop"><span class="n">${ar(n)}</span><span class="l">${n?`قصّةً وعنوانًا تعلّمتَها، من ${ar(T)}`:`من ${ar(T)}… كلّ عنوانٍ تتعلّمه كتابٌ على رفّك`}</span></div>${rkBox(n)}
  <div class="rwcase"><div class="rwcrown"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${kh(20,20,15)}" fill="url(#rwcrg)" stroke="#7a5524" stroke-width=".8"/><path d="${kh(20,20,9.5)}" fill="none" stroke="#fff3cf" stroke-opacity=".55" stroke-width=".7"/><defs><radialGradient id="rwcrg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f3d995"/><stop offset="1" stop-color="#b9873a"/></radialGradient></defs></svg></div>
  <div class="rwcin"><p class="rwcap">${cap}</p>${rvShelf(B)}${mixShelf(B,nw,T,n,k)}</div><div class="rwplinth"></div></div>${legend(S)}`}
 /* ===== الخزانة (الخيار ٣) ===== */
@@ -4523,6 +4582,26 @@ function celebrate(newK){const M=m();if(!M||!newK.length)return;const B=bags();c
  el.innerHTML=`<div role="status"><span class="ci">${ic}</span><span class="t"><b>${esc(title)}</b><small>${esc(sub)}</small></span><button data-rwpg data-rwnew="${esc(newK.join('|'))}">${TT[M]}</button></div>`;
  document.querySelectorAll('.rwcel').forEach(e=>e.remove());document.body.appendChild(el);setTimeout(()=>{el.style.transition='opacity .4s';el.style.opacity='0';setTimeout(()=>el.remove(),450)},6500)}
 const doneKeys=()=>{const s=new Set();bags().forEach(x=>x.it.forEach(t=>{if(t.d)s.add(t.k)}));return s};
+
+/* ===== الطريق والمكتبة: كلّ محطّةٍ تُتمّها كتابٌ على رفّك ===== */
+const BKI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h9.5a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a1.5 1.5 0 0 1-1.5-1.5v-14A1.5 1.5 0 0 1 7 3.5z" fill="#fffaf2"/><path d="M5.5 18.2A1.6 1.6 0 0 1 7 16.8h10.5" fill="none" stroke="var(--c)" stroke-width="1.1"/><path d="M9 7.5h5.5M9 9.6h4" stroke="var(--c)" stroke-width="1.1" stroke-linecap="round"/></svg>';
+function rdKey(s){const b=BAGS[s.bi],t=b&&b.titles[s.ti];return b&&t?b.id+'/'+t.id:''}
+function roadLink(){if(typeof roadList!=='function')return '';const L=roadList(),at=roadAt(),dn=at>=L.length;
+ return `<button class="rwrl" data-road><span class="rwrls"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M4 34C16 34 14 20 28 20S40 6 56 6" fill="none" stroke="#c9a457" stroke-width="2.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="4" cy="34" r="3.4" fill="#8b5e3c"/><circle cx="28" cy="20" r="3.4" fill="#8b5e3c"/><circle cx="56" cy="6" r="3.4" fill="none" stroke="#8b5e3c" stroke-width="1.6"/></svg></span><span class="t"><b>طريق المسافر</b><small>${dn?'أتممتَ الطريق كلّه':`المحطّة ${ar(at+1)} من ${ar(L.length)}، وكتابها يُوضع هنا حين تُتمّها`}</small></span><i>←</i></button>`}
+function roadHead(){const B=bags(),n=learned(B),T=total(B),k=ornN(n,T),O=ordBooks(B),last=O.slice(-14);
+ const left=k<ONUM?OTH(k,T)-n:0;
+ const sp=last.map((z,j)=>{const h=22+hsh(z.t.k)%10,w=6+hsh(z.t.k+'w')%3;return `<rect x="${0}" y="${34-h}" width="${w}" height="${h}" rx="1" fill="${z.x.color}"/><rect x="0" y="${34-h+4}" width="${w}" height="1.2" fill="#e3c27a" opacity=".8"/>`});
+ let x=4;const g=sp.map((r,j)=>{const z=last[j],w=6+hsh(z.t.k+'w')%3,o=`<g transform="translate(${x} 0)">${r}</g>`;x+=w+1.2;return o}).join('');
+ return `<button class="rwrh" data-rwpg><span class="sh"><svg viewBox="0 0 ${Math.max(x+4,60)} 38" aria-hidden="true">${g}<rect x="0" y="34" width="${Math.max(x+4,60)}" height="4" rx="1" fill="#6b4626"/></svg></span><span class="t"><b>${n?`مكتبتك: ${pl(n,'كتابٌ واحد','كتابان','كتب','كتابًا')}`:'مكتبتك تنتظر أوّل كتاب'}</b><small>كلّ محطّةٍ تُتمّها تضع كتابها على رفّك${k<ONUM?`، والتحفة التالية بعد ${pl(left,'كتابٍ واحد','كتابين','كتب','كتابًا')}`:''}</small></span><i>←</i></button>`}
+if(typeof road==='function'){const _road=road;road=function(){const r=_road.apply(this,arguments);if(m()!==2)return r;
+ const B=bags(),col={},dn=new Set();B.forEach(x=>{col[x.id]=x.color;x.it.forEach(t=>{if(t.d)dn.add(t.k)})});
+ const n=learned(B),T=total(B);let oj=ornN(n,T),c=n;const L=roadList(),at=roadAt();
+ document.querySelectorAll('.rdp .rdr').forEach((row,k)=>{const s=L[k];if(!s)return;const b=s.k==='t'?BAGS[s.bi]:null,btn=row.querySelector('.rdn');
+  if(b&&col[b.id]){btn.style.setProperty('--c',col[b.id]);if(k<at&&dn.has(rdKey(s))){btn.classList.add('rwbkn');btn.innerHTML=BKI;btn.setAttribute('aria-label','محطّة '+ar(k+1)+'، كتابها على رفّك')}}
+  if(k>=at&&s.k==='t'&&!dn.has(rdKey(s))&&oj<ONUM){c++;if(c>=OTH(oj,T)){row.insertAdjacentHTML('beforeend',`<span class="rwrdo" title="${esc(oName(oj))}"><span>${orn(oj)}</span><small>تحفة</small></span>`);oj++}}});
+ const ex=document.querySelector('.rdp .rdex');if(ex)ex.insertAdjacentHTML('afterend',roadHead());
+ const en=document.querySelector('.rdp .rdexe');if(en)en.insertAdjacentHTML('afterend','<button class="rwrl end" data-rwpg><span class="t"><b>ومكتبتك</b><small>حيث تجتمع كتب الطريق كلّها، وتحفه، وشهادات حقائبه</small></span><i>←</i></button>');
+ requestAnimationFrame(()=>{if(typeof roadLines==='function')roadLines()});return r}}
 /* ===== الربط بالتطبيق ===== */
 const _home=home;home=function(){const r=_home.apply(this,arguments);const s=strip();if(s){const at=document.querySelector('.home .dly');if(at)at.insertAdjacentHTML('beforebegin',s)}sw();return r};
 if(typeof bag==='function'){const _bag=bag;bag=function(){const r=_bag.apply(this,arguments);const M=m();if(M===1||M===2)document.querySelectorAll('.hjban small,.mdban small,.bdban small,.uhban small').forEach(e=>{e.textContent=e.textContent.replace(/\s*·\s*في حقيبتك.*$/,'')});return r}}
@@ -4554,6 +4633,8 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  if(t.closest('[data-rwrvgo]')){SEL=false;rvGo();return}
  const on=t.closest('[data-rworn]');if(on){const j=+on.dataset.rworn,T=total(bags()),c=document.querySelector('.rworcap');document.querySelectorAll('.rwni.on').forEach(z=>z.classList.remove('on'));const ni=document.querySelector('.rwni[data-rworn="'+j+'"]');if(ni)ni.classList.add('on');
   if(typeof toast==='function')toast(oName(j)+' · وصلتك بعد '+kb(OTH(j,T)));return}
+ const ce=t.closest('[data-rwcert]');if(ce){sheetCert(+ce.dataset.rwcert);return}
+ const cu=t.closest('[data-rwcup]');if(cu){const v=+cu.dataset.rwcup;if(typeof toast==='function')toast('كأسُ '+ar(v)+' '+cupW(v)+' · وصلتك حين بلغت مكتبتك '+ar(v)+' '+cupW(v));return}
  const sm=t.closest('[data-rwsum]');if(sm){sheetSum(+sm.dataset.rwsum);return}
  const bk=t.closest('[data-rwt]');if(bk){if(typeof toast==='function')toast('«'+bk.dataset.rwt+'»');return}
  const sn=t.closest('[data-rwn]');if(sn){if(typeof toast==='function')toast('«'+sn.dataset.rwn+'»')}
