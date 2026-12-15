@@ -2423,6 +2423,10 @@ let HP=null;
 app.addEventListener('touchstart',e=>{if(!HS||!e.target.closest||!e.target.closest('.hfs')||e.target.closest('.hftf,button'))return HP=null;const t=e.touches[0];HP={x:t.clientX,y:t.clientY}},{passive:true});
 app.addEventListener('touchend',e=>{if(!HP)return;const t=e.changedTouches[0],dx=t.clientX-HP.x,dy=t.clientY-HP.y;HP=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4)hfJump(dx>0?1:-1)},{passive:true});
+let HM=null;
+app.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||!HS||!e.target.closest('.hfs')||e.target.closest('.hftf,button'))return HM=null;HM={x:e.clientX,y:e.clientY}});
+app.addEventListener('pointerup',e=>{if(!HM)return;const dx=e.clientX-HM.x,dy=e.clientY-HM.y;HM=null;
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){const sl=getSelection&&getSelection();if(sl&&String(sl).length)sl.removeAllRanges();hfJump(dx>0?1:-1)}});
 window.HF={hfData,hfHome,sum};
 })();
 
