@@ -754,7 +754,13 @@ body{font-family:"Noto Naskh Arabic",serif}
 .chip.on{background:var(--ac);border-color:var(--ac);color:#fffaf2}
 .chip.on i{color:rgba(255,250,242,.75)}
 .prres{margin-top:16px}
-.pzin{margin:10px 0 6px;text-align:center}
+.pzin{margin:4px 0 0;text-align:center}
+.pztb{display:flex;gap:10px;margin:26px 0 12px}
+.pzt{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;border-radius:14px;border:1px solid rgba(var(--acr),.35);background:#fffaf2;color:#3a3228;font:700 16px "Noto Naskh Arabic",serif;cursor:pointer}
+.pzt::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);opacity:.6;transition:transform .2s}
+.pzt.on{background:var(--ac);border-color:var(--ac);color:#fffaf2}
+.pzt.on::after{transform:translateY(2px) rotate(-135deg)}
+.pzop{margin:4px 0 0}
 .pzin p{margin:0 0 4px;font:500 15.5px/1.9 "Noto Naskh Arabic",serif;color:#3a3228}
 .pzin blockquote{margin:10px 0 4px;font:700 22px/1.7 "Amiri",serif;color:var(--ac)}
 .pzin blockquote small{display:block;font:500 11.5px "Noto Naskh Arabic",serif;color:#9a8b70}
@@ -2105,7 +2111,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.slt){b.closest('.slr').classList.toggle('ev');return}
  if(b.dataset.slg!==undefined)return slGroup(+b.dataset.slg);
  if(b.dataset.cn!==undefined)return chatNext(+b.dataset.cn);
- if(b.hasAttribute('data-about'))return about();if(b.hasAttribute('data-trip'))return trip();if(b.hasAttribute('data-tripsh'))return tripShare();if(b.hasAttribute('data-learn'))return learn();if(b.dataset.pzf){const bi=BAGS.findIndex(x=>x.id==='b2');return pzPick(b.dataset.pzf,bi)}if(b.hasAttribute('data-rsq')){const c=document.querySelector('.tprc');c.hidden=false;b.hidden=true;c.scrollIntoView({behavior:'smooth',block:'center'});return}if(b.hasAttribute('data-rsno')){document.querySelector('.tprc').hidden=true;document.querySelector('[data-rsq]').hidden=false;return}if(b.hasAttribute('data-rsgo')){const k={showRv:S.showRv,showHf:S.showHf};S={};Object.keys(k).forEach(x=>{if(k[x]!=null)S[x]=k[x]});save();try{location.reload()}catch(e){}return}
+ if(b.hasAttribute('data-about'))return about();if(b.hasAttribute('data-trip'))return trip();if(b.hasAttribute('data-tripsh'))return tripShare();if(b.hasAttribute('data-learn'))return learn();if(b.dataset.pzf){const bi=BAGS.findIndex(x=>x.id==='b2');return pzPick(b.dataset.pzf,bi)}if(b.dataset.pzm){const bi=BAGS.findIndex(x=>x.id==='b2');return pzMode(b.dataset.pzm,bi)}if(b.hasAttribute('data-rsq')){const c=document.querySelector('.tprc');c.hidden=false;b.hidden=true;c.scrollIntoView({behavior:'smooth',block:'center'});return}if(b.hasAttribute('data-rsno')){document.querySelector('.tprc').hidden=true;document.querySelector('[data-rsq]').hidden=false;return}if(b.hasAttribute('data-rsgo')){const k={showRv:S.showRv,showHf:S.showHf};S={};Object.keys(k).forEach(x=>{if(k[x]!=null)S[x]=k[x]});save();try{location.reload()}catch(e){}return}
  if(b.hasAttribute('data-absh'))return aboutShare();
  if(b.hasAttribute('data-review'))return startReview();
  if(b.dataset.flip)return flipShow(+b.dataset.flip);
@@ -2196,15 +2202,17 @@ function pzReveal(i,k,ok){const x=BAGS[i].items[k],el=document.getElementById('p
  if(x.m)tbDraw(i,k)}
 /*HEAVY2*/const PZTAG={"١٠٠٠ حسنة كلّ يوم": ["t:يوم", "r:أجر"], "١٠٠ حسنة، ومحو ١٠٠ سيّئة، وأجر عتق ١٠ رقاب": ["t:يوم", "r:مغفرة", "r:أجر"], "تُحطّ خطاياك… ولو كانت مثل زَبَد البحر": ["t:يوم", "r:مغفرة"], "أجر عتق ٤ أنفُس من ولد إسماعيل": ["t:يوم", "r:أجر"], "٤ كلمات تَزِنُ ذِكرَ ساعات": ["t:يوم", "r:أجر"], "لا يأتي أحدٌ يوم القيامة بأفضل منك": ["t:يوم", "r:أجر"], "غفران خطاياك بعد كلّ صلاة": ["t:صلاة", "r:مغفرة"], "مغفرة ما تقدّم من ذنبك": ["t:صلاة", "r:مغفرة"], "أبواب الجنّة الثمانية تُفتح لك": ["t:صلاة", "r:جنة"], "محو الخطايا ٥ مرّات كلّ يوم": ["t:صلاة", "r:مغفرة"], "خطوةٌ تمحو خطيئة… وخطوةٌ ترفع درجة": ["t:صلاة", "r:مغفرة", "r:جنة"], "٢٧ درجة": ["t:صلاة", "r:جنة", "r:أجر"], "أجر قيام الليل كلّه": ["t:صلاة", "r:أجر"], "خيرٌ من الدنيا وما فيها": ["t:صلاة", "r:أجر"], "بيتٌ في الجنّة": ["t:صلاة", "r:جنة"], "تحريمك على النار": ["t:صلاة", "r:نار"], "دعوة النبي ﷺ لك بالرحمة": ["t:صلاة", "r:قرب"], "صدقةٌ عن كلّ مفصلٍ في جسدك": ["t:صلاة", "r:أجر"], "مغفرة ١٠ أيّام": ["t:جمعة", "r:مغفرة"], "أجر سنة صيامًا وقيامًا… عن كلّ خطوة": ["t:جمعة", "r:أجر"], "كأنّك قدّمت بَدَنةً لله": ["t:جمعة", "r:أجر"], "تكفير سنتين": ["t:موسم", "r:مغفرة"], "تكفير سنة": ["t:موسم", "r:مغفرة"], "كأنّك صُمتَ الدهر": ["t:موسم", "r:أجر"], "صيام الدهر كلّه": ["t:موسم", "r:أجر"], "أجر حجّة": ["t:موسم", "r:أجر"], "أحبُّ العمل إلى الله": ["t:موسم", "r:قرب"], "١٠ صلوات من الله عليك": ["t:أتيح", "r:قرب"], "١٠ درجات، ومحو ١٠ خطيئات": ["t:أتيح", "r:مغفرة", "r:جنة"], "الجنّة تدعو لك… والنار تستجير لك": ["t:أتيح", "r:جنة", "r:نار"], "١٠ حسنات لكلّ حرف": ["t:أتيح", "r:أجر"], "أجر ثُلث القرآن": ["t:أتيح", "r:أجر"], "١٠٠٠ صلاة": ["t:أتيح", "r:أجر"], "١٠٠ ألف صلاة": ["t:أتيح", "r:أجر"], "٧٠ سنة بعيدًا عن النار": ["t:أتيح", "r:نار"], "٧٠٠ ضعف": ["t:أتيح", "r:أجر"], "درهمٌ يسبق ١٠٠ ألف": ["t:أتيح", "r:أجر"], "٧٠ ألف ملَك يصلّون عليك": ["t:أتيح", "r:قرب"], "قيراطان… مثل جبلين عظيمين": ["t:أتيح", "r:أجر"], "مرافقة النبي ﷺ يوم القيامة": ["t:أتيح", "r:جنة", "r:قرب"], "١٠ حسنات… إلى ٧٠٠ ضعف": ["t:أتيح", "r:أجر"], "حسنةٌ كاملة… بلا عمل": ["t:أتيح", "r:أجر"], "خيرٌ من صيام شهرٍ وقيامه": ["t:أتيح", "r:أجر"], "١٠٠ حسنة": ["t:أتيح", "r:أجر"]},PZCH=[["r", "ماذا تريد؟", [["مغفرة", "مغفرة الذنوب"], ["جنة", "الجنّة ودرجاتها"], ["نار", "النجاة من النار"], ["أجر", "أجورٌ مضاعفة"], ["قرب", "رحمةٌ وقُرب"]]], ["t", "متى؟", [["يوم", "كلّ يوم"], ["صلاة", "مع الصلاة"], ["جمعة", "الجمعة"], ["موسم", "المواسم"], ["أتيح", "متى أتيح لك"], ["كل", "الكلّ"]]]];let PZF=null;
 function pzSel(b){const f=S.pzf;if(!f)return null;return b.items.map((x,k)=>k).filter(k=>f==='t:كل'||(PZTAG[b.items[k].p]||[]).includes(f))}
-function prizes(i){const b=BAGS[i],td=todayPrizes(b).slice(0,3),hn=hijriName(),f=S.pzf||'',sel=pzSel(b);PZF=sel;
+function prizes(i){const b=BAGS[i],td=todayPrizes(b).slice(0,3),hn=hijriName(),f=S.pzf||'',m=S.pzm||(f?f[0]:''),G=PZCH.find(g=>g[0]===m),sel=pzSel(b);PZF=sel;
  const row=(x,k,why)=>`<button class="prr" data-pz="${i}.${k}">${why?`<em>${why}</em>`:''}<b>${hiN(x.p)}</b><span>${x.d}</span></button>`;
- const cnt=key=>key==='t:كل'?b.items.length:b.items.filter(x=>(PZTAG[x.p]||[]).includes(key)).length;
  app.innerHTML=`<section class="scr open pop prp"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="hic" style="--c:${b.color}"><svg viewBox="0 0 64 64"><use href="#bagL"/></svg></span></div>
  <h2 class="bn">${b.name}</h2><p class="sub">أعمالٌ خفيفة… ثقيلةٌ في الميزان.</p>
- <div class="pzin"><p>كلّنا نحتاج ما يشدّنا إلى الخير… والله يعلم ذلك منّا.</p><p>فوعد على أعمالٍ يسيرة جوائزَ عظيمة؛ لنُقبل عليها ونحن نرجوها.</p><blockquote>﴿وَفِي ذَٰلِكَ فَلۡيَتَنَافَسِ ٱلۡمُتَنَٰفِسُونَ﴾<small>المطفّفين: ٢٦</small></blockquote></div>
- ${PZCH.map(g=>`<div class="pzc"><h4>${g[1]}</h4><div class="pzcr">${g[2].map(c=>{const key=g[0]+':'+c[0];return `<button class="chip${f===key?' on':''}" data-pzf="${key}">${c[1]}<i>${ar(cnt(key))}</i></button>`}).join('')}</div></div>`).join('')}
- ${sel?`<div class="prl prres">${sel.map(k=>row(b.items[k],k)).join('')}</div>`:`${td.length?`<h3 class="prh">جوائز اليوم${hn?`<small>${hn}</small>`:''}</h3><div class="prl">${td.map(o=>row(b.items[o.k],o.k,o.why)).join('')}</div>`:''}<p class="pzhint">اختر ما تريد… أو متى تعمل، فتظهر لك الأعمال.</p>`}
+ <div class="pzin"><blockquote>﴿وَفِي ذَٰلِكَ فَلۡيَتَنَافَسِ ٱلۡمُتَنَٰفِسُونَ﴾<small>المطفّفين: ٢٦</small></blockquote></div>
+ ${td.length?`<h3 class="prh">جوائز اليوم${hn?`<small>${hn}</small>`:''}</h3><div class="prl">${td.map(o=>row(b.items[o.k],o.k,o.why)).join('')}</div>`:''}
+ <div class="pztb">${PZCH.map(g=>`<button class="pzt${m===g[0]?' on':''}" data-pzm="${g[0]}" aria-expanded="${m===g[0]}">${g[0]==='r'?'حسب الجائزة':'حسب الوقت'}</button>`).join('')}</div>
+ ${G?`<div class="pzcr pzop">${G[2].map(c=>{const key=G[0]+':'+c[0];return `<button class="chip${f===key?' on':''}" data-pzf="${key}">${c[1]}</button>`}).join('')}</div>`:''}
+ ${sel?`<div class="prl prres">${sel.map(k=>row(b.items[k],k)).join('')}</div>`:''}
  </section>`}
+function pzMode(m,i){const cur=S.pzm||(S.pzf?S.pzf[0]:'');S.pzm=cur===m?'':m;S.pzf=null;save();const y=window.scrollY;prizes(i);window.scrollTo(0,y)}
 function pzPick(key,i){S.pzf=S.pzf===key?null:key;save();const y=window.scrollY;prizes(i);const r=document.querySelector('.prres');if(r&&S.pzf)setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'start'}),40);else window.scrollTo(0,y)}
 srsReg();if(S.daily!==today())startDaily();else home();
 </script>
