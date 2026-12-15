@@ -4548,7 +4548,7 @@ function ordBooks(B){const all=new Map();B.forEach(x=>x.it.forEach(t=>{if(t.d)al
 const bkAt=(t,lab)=>`${SEL?`data-rwpk="${esc(t.k)}"`:`data-rwt="${esc(t.n)}"`} aria-label="${esc(lab||t.n)}"`;
 /* اسم الكتاب كاملًا على الكعب: نصغّر الخطّ، ثمّ نختصر، ثمّ نكسر لسطرين */
 const CW=.52;
-function shortN(n){let x=n.replace(/[﴿﴾]/g,'').trim();if(x.includes(':'))x=x.split(':')[0].trim();return x}
+function shortN(n){let x=n.replace(/[﴿﴾]/g,'').trim();if(x.includes(':'))x=x.split(':').slice(1).join(':').trim();return x}
 function fit(n,av,mx,mn,w2){n=String(n);const f=t=>Math.min(mx,av/(t.length*CW));
  let fs=f(n);if(fs>=mn)return {t:n,fs,l:1};
  if(w2){const f2=Math.min(mx,av*2/(n.length*CW),w2);if(f2>=mn)return {t:n,fs:f2,l:2}}
@@ -4556,7 +4556,7 @@ function fit(n,av,mx,mn,w2){n=String(n);const f=t=>Math.min(mx,av/(t.length*CW))
  if(w2){const f2=Math.min(mx,av*2/(s2.length*CW),w2);if(f2>=mn-.5)return {t:s2,fs:Math.max(f2,mn-.5),l:2}}
  const s3=s2.split(' ').slice(0,2).join(' ');return {t:s3,fs:Math.max(mn,f(s3)),l:1}}
 const spn=(o)=>`<span class="${o.l===2?'l2':''}" style="--fs:${o.fs.toFixed(1)}px">${esc(o.t)}</span>`;
-function bkUp(t,x,cl,nw){const h=hsh(t.k),w=t.long?34:24+h%9,hh=t.long?108:86+h%20;
+function bkUp(t,x,cl,nw){const h=hsh(t.k),nl=String(t.n).length;let w=t.long?34:24+h%9,hh=t.long?108:86+h%20;const nd=nl*CW*8.5+46;if(nd>hh)hh=Math.min(112,Math.round(nd));if(nl*CW*8+46>hh)w=Math.max(w,30);
  return [w,hh,`<button class="rwbk v${h%3}${cl||''}${nw&&nw.has(t.k)?' new':''}${SEL?' pk':''}" style="--c:${x.color};--w:${w}px;--h:${hh}px" ${bkAt(t)}><i class="pg"></i>${spn(fit(t.n,hh-46,11,7.5,w>=27?(w-9)/2.3:0))}</button>`]}
 
 /* الشهادات والكؤوس: شهادةٌ تُعلَّق حين تكتمل حقيبة، وكأسٌ عند ١٠ و٢٥ و٥٠ و١٠٠ كتاب */
@@ -4586,7 +4586,7 @@ function mixShelf(B,nw,T,n,k){const L=ordBooks(B),rv=new Set(RV()),out=[];let i=
    out.push(`<span class="rwln" style="--h:${Math.ceil(hh*C+w*S)}px;width:${Math.ceil(w*C+hh*S)}px"><i class="rwlnsh"></i>${el.replace('style="',`style="right:${(hh*S).toFixed(1)}px;`)}</span>`);
    i++;c5++;prev='l';orn();continue}
   if(h<36&&prev!=='s'){const m=2+hsh(t.k+'m')%3,g=[];while(g.length<m&&i<L.length&&!rv.has(L[i].t.k)){g.push(L[i]);mk(L[i]);i++}
-   let H=0;const els=g.map((z,j)=>{const hz=hsh(z.t.k),th=14+hz%5,ln=74+hz%18-j*3;H+=th;return `<button class="rwbk ly${nw&&nw.has(z.t.k)?' new':''}${SEL?' pk':''}" style="--c:${z.x.color};--w:${ln}px;--t:${th}px;--x:${(hz%9)-4}px" ${bkAt(z.t)}>${spn(fit(z.t.n,ln-26,Math.min(9.5,th-5),7,0))}</button>`;});
+   let H=0;const els=g.map((z,j)=>{const hz=hsh(z.t.k),th=14+hz%5,ln=Math.min(150,Math.max(74+hz%18-j*3,Math.round(String(z.t.n).length*CW*8.5+30)));H+=th;return `<button class="rwbk ly${nw&&nw.has(z.t.k)?' new':''}${SEL?' pk':''}" style="--c:${z.x.color};--w:${ln}px;--t:${th}px;--x:${(hz%9)-4}px" ${bkAt(z.t)}>${spn(fit(z.t.n,ln-26,Math.min(9.5,th-5),7,0))}</button>`;});
    lastC=g[g.length-1].x.color;out.push(`<span class="rwst" style="--h:${H}px">${els.reverse().join('')}</span>`);c5+=g.length;prev='s';orn();continue}
   mk(L[i]);{const u=bkUp(t,x,'',nw);out.push(u[2]);pH=u[1]}i++;c5++;prev='u';orn()}
  if(k<ONUM)out.push(oEl(k,true,T,n,lastC));
