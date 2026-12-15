@@ -4252,6 +4252,14 @@ html.rw1 .hjstats>div:last-child,html.rw1 .mdstats>div:last-child,html.rw1 .bdst
 .rwpair .rdb>span:not(.rwi){flex:1;width:100%}
 .rwpair .rdb i{position:static!important;display:block;width:100%!important;height:4px;border-radius:9px;margin-top:auto;background:linear-gradient(270deg,#d0a24a var(--p),rgba(42,36,28,.08) var(--p))!important}
 .rwpair .rwh span.t small{margin-bottom:6px}.rwpair .rdb small{display:block;margin-bottom:6px}
+
+/* الاسم كاملًا، وطرف الورق فوق الكتاب */
+.rwbk span{font-size:var(--fs,11px)!important;max-height:none!important;text-overflow:clip!important}
+.rwbk span.l2{white-space:normal!important;line-height:1.15!important;max-height:calc(var(--h) - 34px)!important;text-align:center}
+.rwbk.ly span{max-width:none!important}
+.rwbk.fc span{max-height:56px!important;line-height:1.4!important}
+.rwbk{overflow:visible!important}
+.rwbk>.pg{position:absolute;top:-3px;left:2px;right:2px;height:4px;border-radius:1px 1px 0 0;background:repeating-linear-gradient(90deg,#f6ecd4 0 1px,#e2d3b0 1px 2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.18);pointer-events:none;z-index:0}
 @media (prefers-reduced-motion:reduce){.rwcon .st.on,.rwa.nx>svg>path{animation:none}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -4539,8 +4547,18 @@ function ordBooks(B){const all=new Map();B.forEach(x=>x.it.forEach(t=>{if(t.d)al
   if(!had)add.sort((a,b)=>hsh(a+'o')-hsh(b+'o'));if(add.length||!had||o.length!==r.ord.length){o=o.concat(add);r.ord=o;RS(r)}}
  return o.map(k=>all.get(k))}
 const bkAt=(t,lab)=>`${SEL?`data-rwpk="${esc(t.k)}"`:`data-rwt="${esc(t.n)}"`} aria-label="${esc(lab||t.n)}"`;
+/* اسم الكتاب كاملًا على الكعب: نصغّر الخطّ، ثمّ نختصر، ثمّ نكسر لسطرين */
+const CW=.52;
+function shortN(n){let x=n.replace(/[﴿﴾]/g,'').trim();if(x.includes(':'))x=x.split(':')[0].trim();return x}
+function fit(n,av,mx,mn,w2){n=String(n);const f=t=>Math.min(mx,av/(t.length*CW));
+ let fs=f(n);if(fs>=mn)return {t:n,fs,l:1};
+ if(w2){const f2=Math.min(mx,av*2/(n.length*CW),w2);if(f2>=mn)return {t:n,fs:f2,l:2}}
+ const s2=shortN(n);fs=f(s2);if(fs>=mn)return {t:s2,fs,l:1};
+ if(w2){const f2=Math.min(mx,av*2/(s2.length*CW),w2);if(f2>=mn-.5)return {t:s2,fs:Math.max(f2,mn-.5),l:2}}
+ const s3=s2.split(' ').slice(0,2).join(' ');return {t:s3,fs:Math.max(mn,f(s3)),l:1}}
+const spn=(o)=>`<span class="${o.l===2?'l2':''}" style="--fs:${o.fs.toFixed(1)}px">${esc(o.t)}</span>`;
 function bkUp(t,x,cl,nw){const h=hsh(t.k),w=t.long?34:24+h%9,hh=t.long?108:86+h%20;
- return [w,hh,`<button class="rwbk v${h%3}${cl||''}${nw&&nw.has(t.k)?' new':''}${SEL?' pk':''}" style="--c:${x.color};--w:${w}px;--h:${hh}px" ${bkAt(t)}><span>${esc(t.n)}</span></button>`]}
+ return [w,hh,`<button class="rwbk v${h%3}${cl||''}${nw&&nw.has(t.k)?' new':''}${SEL?' pk':''}" style="--c:${x.color};--w:${w}px;--h:${hh}px" ${bkAt(t)}><i class="pg"></i>${spn(fit(t.n,hh-46,11,7.5,w>=27?(w-9)/2.3:0))}</button>`]}
 
 /* الشهادات والكؤوس: شهادةٌ تُعلَّق حين تكتمل حقيبة، وكأسٌ عند ١٠ و٢٥ و٥٠ و١٠٠ كتاب */
 const MS=[10,25,50,100];
@@ -4564,12 +4582,12 @@ function mixShelf(B,nw,T,n,k){const L=ordBooks(B),rv=new Set(RV()),out=[];let i=
  const orn=()=>{while(c5>=5&&oj<k){c5-=5;out.push(oEl(oj,false,T,n,lastC));oj++;prev='o'}if(Q.length){out.push(...Q.splice(0));prev='o'}};
  while(i<L.length){const {t,x}=L[i],h=hsh(t.k+'f')%100;lastC=x.color;
   if(rv.has(t.k)){const w=t.long?34:24+hsh(t.k)%9;mk(L[i]);out.push(`<button class="rwbk mv" style="--w:${w}px;--h:${(t.long?108:86+hsh(t.k)%20)-6}px" ${bkAt(t,t.n+' على رفّ المراجعة')}></button>`);i++;c5++;prev='u';orn();continue}
-  if(h<9&&prev!=='f'){mk(L[i]);out.push(`<button class="rwbk fc${nw&&nw.has(t.k)?' new':''}${SEL?' pk':''}" style="--c:${x.color};--h:94px" ${bkAt(t)}><b><span>${esc(t.n)}</span></b></button>`);i++;c5++;prev='f';orn();continue}
+  if(h<9&&prev!=='f'){mk(L[i]);out.push(`<button class="rwbk fc${nw&&nw.has(t.k)?' new':''}${SEL?' pk':''}" style="--c:${x.color};--h:94px" ${bkAt(t)}><b>${(()=>{const n=String(t.n),fs=Math.max(8,Math.min(10.5,Math.sqrt(43*52/(n.length*CW*1.45))));return `<span style="--fs:${fs.toFixed(1)}px">${esc(n)}</span>`})()}</b></button>`);i++;c5++;prev='f';orn();continue}
   if(h<21&&prev==='u'&&pH>=84){mk(L[i]);const S=.2079,C=.9781,w=24+hsh(t.k)%9,hh=Math.min(t.long?104:86+hsh(t.k)%20,Math.floor((pH-3)/C)),el=bkUp(t,x,' ln',nw)[2].replace(/--w:\d+px;--h:\d+px/,`--w:${w}px;--h:${hh}px`);
    out.push(`<span class="rwln" style="--h:${Math.ceil(hh*C+w*S)}px;width:${Math.ceil(w*C+hh*S)}px"><i class="rwlnsh"></i>${el.replace('style="',`style="right:${(hh*S).toFixed(1)}px;`)}</span>`);
    i++;c5++;prev='l';orn();continue}
   if(h<36&&prev!=='s'){const m=2+hsh(t.k+'m')%3,g=[];while(g.length<m&&i<L.length&&!rv.has(L[i].t.k)){g.push(L[i]);mk(L[i]);i++}
-   let H=0;const els=g.map((z,j)=>{const hz=hsh(z.t.k),th=14+hz%5,ln=74+hz%18-j*3;H+=th;return `<button class="rwbk ly${nw&&nw.has(z.t.k)?' new':''}${SEL?' pk':''}" style="--c:${z.x.color};--w:${ln}px;--t:${th}px;--x:${(hz%9)-4}px" ${bkAt(z.t)}><span>${esc(z.t.n)}</span></button>`;});
+   let H=0;const els=g.map((z,j)=>{const hz=hsh(z.t.k),th=14+hz%5,ln=74+hz%18-j*3;H+=th;return `<button class="rwbk ly${nw&&nw.has(z.t.k)?' new':''}${SEL?' pk':''}" style="--c:${z.x.color};--w:${ln}px;--t:${th}px;--x:${(hz%9)-4}px" ${bkAt(z.t)}>${spn(fit(z.t.n,ln-26,Math.min(9.5,th-5),7,0))}</button>`;});
    lastC=g[g.length-1].x.color;out.push(`<span class="rwst" style="--h:${H}px">${els.reverse().join('')}</span>`);c5+=g.length;prev='s';orn();continue}
   mk(L[i]);{const u=bkUp(t,x,'',nw);out.push(u[2]);pH=u[1]}i++;c5++;prev='u';orn()}
  if(k<ONUM)out.push(oEl(k,true,T,n,lastC));
