@@ -1219,7 +1219,7 @@ function home(){stop();ROAD=null;setAc(null);
  const meta=b=>b.kind==='prizes'?`${ar(b.items.length)} جائزة`:(b.titles.length===0?'قريبًا':b.titles.length===1?'عنوان واحد':`${ar(b.titles.length)} عناوين`);
  app.innerHTML=`<section class="scr home pop"><div class="hd"><span class="orn2"></span><h1>حقائب المسافر</h1><p class="tag">قصصٌ قصيرة… وزادٌ يبقى</p><div class="hlinks"><button class="hlk" data-about>قبل أن تسافر</button><button class="hlk" data-learn>ماذا في الحقائب؟</button>${progLine()}</div></div>
  <button class="dly" data-daily><span class="dl">زادُ اليوم</span><span class="dp"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></button>
- <button class="rdb" data-road><span><b>طريق المسافر</b><small>${roadAt()>=roadList().length?'أتممتَ الطريق':'المحطّة '+ar(roadAt()+1)+' من '+ar(roadList().length)}، وفي آخره امتحان</small></span><i style="--p:${roadAt()/roadList().length*100}%"></i></button>
+ <button class="rdb" data-road><span><b>طريق المسافر</b><small>${roadAt()>=roadList().length?'أتممتَ الطريق':'المحطّة '+ar(roadAt()+1)+' من '+ar(roadList().length)}، وفي آخره امتحان</small></span><i style="--p:${roadN()/roadList().length*100}%"></i></button>
  ${S.showRv===false/*RVON*/?'':(n=>n?`<button class="rvp" data-review>مراجعة ما قد تنساه <em>${ar(n)}</em></button>`:`<p class="rv0">المراجعة: لا شيء ينتظرك اليوم</p>`)(reviewCount())}
  <div class="bags">${BAGS.map((b,i)=>`<button class="bagc" data-bag="${i}" style="--c:${b.color}"><span class="ic"><svg viewBox="0 0 64 64"><use href="#bagL"/></svg></span><span class="bn">${b.name}</span>${BSUB[b.id]?`<small class="bsub">${BSUB[b.id]}</small>`:''}</button>`).join('')}</div>
  <div class="abls"></div><p class="ver">${APPVER}</p></section>`}
@@ -1893,24 +1893,28 @@ function sortTap(i,k){const c=G.t.cards[i],st=G.so[i],sl=document.querySelector(
  else{st.e++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}}
 
 /* ===== طريق المسافر ===== */
-let ROAD=null,RDS=null;
-function roadList(){if(RDS)return RDS;const lanes=['b1','b13','b12','b3','b8','b5','b6','b9','b4','b11'].map(id=>{const bi=BAGS.findIndex(b=>b.id===id),b=BAGS[bi];return b.titles.map((t,ti)=>({k:'t',bi,ti,n:(b.kind==='mix'?'سورة ':'')+t.name,bag:b.name,c:b.color,skip:t.list}))}).map(l=>l.filter(x=>!x.skip));
+let ROAD=null,RDS=null,RDK='';
+function roadList(){const kk=BAGS.map(b=>b.id).join();if(RDS&&RDK===kk)return RDS;RDK=kk;const lanes=['b1','b13','b12','b3','b8','b5','b6','b9','b4','b11'].map(id=>{const bi=BAGS.findIndex(b=>b.id===id),b=BAGS[bi];return b.titles.map((t,ti)=>({k:'t',bi,ti,n:(b.kind==='mix'?'سورة ':'')+t.name,bag:b.name,c:b.color,skip:t.list}))}).map(l=>l.filter(x=>!x.skip));
  const pzi=BAGS.findIndex(b=>b.kind==='puzzle'),po=['wd','cn','tl','gs','mm','ph','sl'].map(id=>PZL.findIndex(z=>z.id===id));RDS=[];let c=0,pn=0,more=true;
  for(let r=0;more;r++){more=false;lanes.forEach(l=>{if(l[r]){more=true;RDS.push(l[r]);if(++c%4===0){const pk=po[pn++%po.length];RDS.push({k:'p',bi:pzi,pk,n:PZL[pk].n,bag:'استراحة',e:PZL[pk].e,c:'#9b8ad6'})}}})}
  return RDS}
-function roadAt(){return Math.min(S.rd||0,roadList().length)}
+/*RDSYNC*/function rdOk(k){const L=roadList(),s=L[k];if(!s)return false;if(k<(S.rd||0)||(S.rdx&&S.rdx[k]))return true;
+ if(s.k==='t'){const b=BAGS[s.bi],t=b&&b.titles[s.ti];return !!(b&&t&&isDone(b,t))}
+ const z=PZL[s.pk],n=(z&&S.pzl&&S.pzl[z.id]&&S.pzl[z.id].n)||0;let j=0;for(let i=0;i<=k;i++)if(L[i].k==='p'&&L[i].pk===s.pk)j++;return n>=j}
+function roadAt(){const L=roadList();for(let k=0;k<L.length;k++)if(!rdOk(k))return k;return L.length}
+function roadN(){const L=roadList();let n=0;for(let k=0;k<L.length;k++)if(rdOk(k))n++;return n}
 function road(){stop();ROAD=null;const L=roadList(),at=roadAt(),off=[6,23,40,23];
- app.innerHTML=`<section class="scr open pop rdp"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="pzt">طريق المسافر</span><span class="pzm">${ar(at)} من ${ar(L.length)}</span></div>
+ app.innerHTML=`<section class="scr open pop rdp"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="pzt">طريق المسافر</span><span class="pzm">${ar(roadN())} من ${ar(L.length)}</span></div>
  <p class="pzh">محطّاتٌ قصيرة من كلّ الحقائب، واحدةً بعد واحدة. ${at>=L.length?'<b>أتممتَ الطريق كلّه… ما شاء الله.</b>':'محطّتك الآن مضيئة.'}</p><p class="rdex">وفي آخر الطريق امتحانٌ ختامي في ١ آذار ٢٠٢٧ إن شاء الله.</p>
- <div class="rd" id="rd"><svg id="rdl"></svg>${L.map((s,k)=>{const st=k<at?'dn':k===at?'cu':'lk';return `<div class="rdr" style="margin-inline-start:${off[k%4]}%"><button class="rdn ${st}${s.k==='p'?' pz':''}" data-rdgo="${k}" style="--c:${s.c}">${st==='dn'?'✓':s.k==='p'?s.e:ar(k+1)}</button><span class="rdt"><b>${s.n}</b><small>${s.bag}</small></span></div>`}).join('')}</div><p class="rdexe">وفي آخر الطريق: الامتحان الختامي<br><small>١ آذار ٢٠٢٧ إن شاء الله</small></p></section>`;
+ <div class="rd" id="rd"><svg id="rdl"></svg>${L.map((s,k)=>{const st=rdOk(k)?'dn':k===at?'cu':'lk';return `<div class="rdr" style="margin-inline-start:${off[k%4]}%"><button class="rdn ${st}${s.k==='p'?' pz':''}" data-rdgo="${k}" style="--c:${s.c}">${st==='dn'?'✓':s.k==='p'?s.e:ar(k+1)}</button><span class="rdt"><b>${s.n}</b><small>${s.bag}</small></span></div>`}).join('')}</div><p class="rdexe">وفي آخر الطريق: الامتحان الختامي<br><small>١ آذار ٢٠٢٧ إن شاء الله</small></p></section>`;
  requestAnimationFrame(()=>{roadLines();const cu=document.querySelector('.rdn.cu');if(cu)cu.scrollIntoView({block:'center'})})}
 function roadLines(){const g=document.getElementById('rd'),sv=document.getElementById('rdl');if(!g)return;const R=g.getBoundingClientRect(),ns=[...g.querySelectorAll('.rdn')].map(n=>{const b=n.getBoundingClientRect();return[b.left+b.width/2-R.left,b.top+b.height/2-R.top]});
  const at=roadAt(),seg=(a,b)=>{let d=`M${ns[a][0]} ${ns[a][1]}`;for(let k=a+1;k<=b;k++){const p=ns[k-1],q=ns[k],my=(p[1]+q[1])/2;d+=` C${p[0]} ${my} ${q[0]} ${my} ${q[0]} ${q[1]}`}return d};
  sv.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);sv.style.height=R.height+'px';
  sv.innerHTML=`<path class="all" d="${seg(0,ns.length-1)}"/>${at>0?`<path class="dn" d="${seg(0,Math.min(at,ns.length-1))}"/>`:''}`}
-function roadGo(k){const L=roadList(),at=roadAt();if(k>at){toast('أكمل المحطّة المضيئة أوّلًا');return}const s=L[k];ROAD=k;if(s.k==='p'){pzlOpen(s.bi,s.pk);ROAD=k}else play(s.bi,s.ti)}
-function roadDone(){if(ROAD===roadAt()){S.rd=ROAD+1;save();return true}return false}
-function roadBtns(){const L=roadList(),nx=ROAD+1<L.length&&ROAD+1<=roadAt()?L[ROAD+1]:null;
+function roadGo(k){const L=roadList(),at=roadAt();if(k>at&&!rdOk(k)){toast('أكمل المحطّة المضيئة أوّلًا');return}const s=L[k];ROAD=k;if(s.k==='p'){pzlOpen(s.bi,s.pk);ROAD=k}else play(s.bi,s.ti)}
+function roadDone(){if(ROAD==null)return false;S.rdx=S.rdx||{};S.rdx[ROAD]=1;if(ROAD===(S.rd||0))S.rd=ROAD+1;save();return true}
+function roadBtns(){const L=roadList(),nx=ROAD+1<L.length&&(ROAD+1<=roadAt()||rdOk(ROAD+1))?L[ROAD+1]:null;
  return `<div class="rdend"><em>محطّة ${ar(ROAD+1)} من ${ar(L.length)}</em>${nx?`<button class="cta" data-rdgo="${ROAD+1}">المحطّة التالية: ${nx.n} ←</button>`:''}<button class="ghost" data-road>خريطة الطريق</button></div>`}
 addEventListener('resize',roadLines);
 
@@ -4738,7 +4742,7 @@ if(typeof road==='function'){const _road=road;road=function(){const r=_road.appl
  const B=bags(),col={},dn=new Set();B.forEach(x=>{col[x.id]=x.color;x.it.forEach(t=>{if(t.d)dn.add(t.k)})});
  const L=roadList(),at=roadAt();
  document.querySelectorAll('.rdp .rdr').forEach((row,k)=>{const s=L[k];if(!s)return;const b=s.k==='t'?BAGS[s.bi]:null,btn=row.querySelector('.rdn');
-  if(b&&col[b.id]){btn.style.setProperty('--c',col[b.id]);if(k<at&&dn.has(rdKey(s))){btn.classList.add('rwbkn');btn.innerHTML=BKI;btn.setAttribute('aria-label','محطّة '+ar(k+1)+'، كتابها على رفّك')}}
+  if(b&&col[b.id]){btn.style.setProperty('--c',col[b.id]);if(rdOk(k)&&dn.has(rdKey(s))){btn.classList.add('rwbkn');btn.innerHTML=BKI;btn.setAttribute('aria-label','محطّة '+ar(k+1)+'، كتابها على رفّك')}}
   });
  const ex=document.querySelector('.rdp .rdex');if(ex)ex.insertAdjacentHTML('afterend',roadHead());
  const en=document.querySelector('.rdp .rdexe');if(en)en.insertAdjacentHTML('afterend','<button class="rwrl end" data-rwpg><span class="t"><b>ومكتبتك</b><small>حيث تجتمع كتب الطريق كلّها، وشهادات حقائبه</small></span><i>←</i></button>');
