@@ -1369,7 +1369,7 @@ async function pzSave(btn){const[i,k]=btn.dataset.pzsave.split('.').map(Number),
  const fallback=()=>{btn.hidden=true;document.getElementById('pzh').hidden=false;const im=document.getElementById('pzimg');im.innerHTML='';const img=new Image();img.src=URL.createObjectURL(b);img.alt=x.p;im.appendChild(img)};
  if(!dl)return fallback();
  try{await dl.save({filename:'جائزة.png',data:b});toast('تمّ')}catch(e){const c=e&&e.code;if(c==='declined'||c==='rate_limited')return;fallback()}}
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};/*LOCALDAY*/
 function tbState(k){S.tb=S.tb||{};let t=S.tb[k];if(!t||t.d!==today())t=S.tb[k]={d:today(),st:0,c:0};return t}
 function tbDraw(i,k){const x=BAGS[i].items[k],t=tbState(x.p),el=document.getElementById('tb');if(!el)return;
  const done=t.st>=x.m.length,cur=x.m[Math.min(t.st,x.m.length-1)],c=done?cur.n:t.c,pct=c/cur.n,R=88,L=2*Math.PI*R;
@@ -2223,6 +2223,7 @@ function prizes(i){const b=BAGS[i],td=todayPrizes(b).slice(0,3),hn=hijriName(),f
 function pzGrp(g,i){const cur=S.pzf?S.pzf.split(':')[0]:(S.pzg||'');S.pzg=cur===g?null:g;S.pzf=null;save();const y=window.scrollY;prizes(i);window.scrollTo(0,y)}
 function pzPick(key,i){S.pzf=S.pzf===key?null:key;save();const y=window.scrollY;prizes(i);const r=document.querySelector('.prres');if(r&&S.pzf)setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'start'}),40);else window.scrollTo(0,y)}
 srsReg();if(S.daily!==today())startDaily();else home();
+/*NEWDAY*/(()=>{const chk=()=>{if(document.visibilityState==='hidden')return;if(S.daily!==today()&&document.querySelector('#app .scr.home'))startDaily()};document.addEventListener('visibilitychange',chk);addEventListener('focus',chk);addEventListener('pageshow',chk)})();
 </script>
 <script>/*HIFZ*/
 /* ============ وضع الحفظ ============
