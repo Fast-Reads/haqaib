@@ -50,7 +50,7 @@ function vars(o){const{p,i,a}=fix(o),W=[255,255,255],out={};
  const tri=h=>rgb(h).join(',');
  let css=':root{'+Object.keys(out).map(k=>`--k-${k}:${out[k]}`).join(';')+`;--k-acr:${tri(out['8b5e3c'])};--k-inkr:${tri(out['2a241c'])};--k-paperr:${tri(out['f5efe3'])};--k-d9825br:${tri(out['d9825b'])}`;
  const dark=lum(p)<.18;css+='}';if(dark)css+=':root:root{color-scheme:only dark}';
- return{css,dark,paper:out['f5efe3']}}
+ return{css,dark,paper:out['f5efe3'],out}}
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&(o.id==='own'?ok(o.p)&&ok(o.i)&&ok(o.a):LIST.some(x=>x.id===o.id)))return o}catch(e){}return{id:'asl'}}
 function base(o){return o.id==='own'?o:LIST.find(x=>x.id===o.id)||LIST[0]}
 function apply(o){let el=document.getElementById('hqth');
@@ -59,11 +59,26 @@ function apply(o){let el=document.getElementById('hqth');
  if(o.id==='asl'){el.textContent='';if(m)m.content='#f5efe3';return 0}
  const v=vars(base(o));el.textContent=v.css;if(m)m.content=v.paper;return fix(base(o)).f}
 let cur=load();apply(cur);
+/* الخلفيات: تُرسم خلف الشاشات بلونَي اللوحة نفسها، فتناسب كلّ الألوان */
+const BK='hqBg',BGS=[{id:'none',n:'سادة'},{id:'geo',n:'زخرفة'},{id:'paper',n:'ورق'},{id:'grad',n:'نور'},{id:'dots',n:'نقاط'}];
+let bgc='none';try{const v=localStorage.getItem(BK);if(BGS.some(x=>x.id===v))bgc=v}catch(e){}
+function applyBg(){const d=document.documentElement;if(bgc==='none')delete d.dataset.hqbg;else d.dataset.hqbg=bgc}
+applyBg();
 window.HQT={LIST,get:()=>cur,base,fixed:o=>fix(base(o||cur)).f,
  set(o){cur=o;try{if(o.id==='asl')localStorage.removeItem(KEY);else localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}return apply(o)},
- cr:(x,y)=>cr(rgb(x),rgb(y)),vars:o=>vars(base(o))};
+ cr:(x,y)=>cr(rgb(x),rgb(y)),vars:o=>vars(base(o)),
+ BGS,bg:()=>bgc,setBg(id){bgc=BGS.some(x=>x.id===id)?id:'none';try{if(bgc==='none')localStorage.removeItem(BK);else localStorage.setItem(BK,bgc)}catch(e){}applyBg()}};
 })();
 </script>
+<style id="hqbgcss">/*HQBG*/
+html[data-hqbg] body{background:transparent!important}
+html[data-hqbg] body::before{content:'';display:block!important;position:fixed;inset:0;z-index:-1;pointer-events:none}
+.hqbgl{position:absolute;inset:0;pointer-events:none}
+html[data-hqbg=geo] body::before,.hqbgl.geo{background:var(--k-8b5e3c);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 0l9 9M56 0l-9 9M0 56l9-9M56 56l-9-9M28 0v4M28 52v4M0 28h4M52 28h4'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px 56px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 0l9 9M56 0l-9 9M0 56l9-9M56 56l-9-9M28 0v4M28 52v4M0 28h4M52 28h4'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px 56px repeat;opacity:.13}
+html[data-hqbg=paper] body::before,.hqbgl.paper{background:var(--k-6b5f4d);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px repeat;opacity:.3}
+html[data-hqbg=grad] body::before,.hqbgl.grad{background:radial-gradient(120% 60% at 50% -8%,rgba(var(--k-acr),.20),transparent 70%),radial-gradient(90% 45% at 100% 108%,rgba(var(--k-acr),.13),transparent 70%)}
+html[data-hqbg=dots] body::before,.hqbgl.dots{background:var(--k-8b5e3c);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1.5'/%3E%3C/svg%3E") 0 0/22px 22px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1.5'/%3E%3C/svg%3E") 0 0/22px 22px repeat;opacity:.26}
+</style>
 <style>
 :root{--bg:#0e5a60;--deep:#0a4449;--card:#fffaf1;--ink:#16262a;--mute:#6a7773;--gold:#f2b544;--ok:#2f9a5a;--bad:#d9533c;--rose:#c4486f}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -4946,65 +4961,100 @@ function setup(ov){if(ov._sw)return;ov._sw=1;
 new MutationObserver(ms=>{for(const m of ms)for(const a of m.addedNodes)if(a.nodeType===1&&a.tagName==='SECTION'&&P.includes(a.className.split(' ')[0]))setTimeout(()=>setup(a),60)}).observe(document.body,{childList:true});
 })();</script>
 <script>/*THEME-UI*/(function(){
-/* صفحة «ألوان التطبيق»: زرّ صغير في الرئيسية يفتحها. لوحات جاهزة، أو ألوانك أنت. */
+/* صفحة «ألوان التطبيق»: زرّ صغير في الرئيسية يفتحها. لوحات جاهزة، وخلفيات، أو ألوانك أنت. */
 if(typeof home!=='function'||!window.HQT)return;
-const T=HQT,$=document.getElementById.bind(document);
+const T=HQT;
 const css=`.home{position:relative}
-.hqcb{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-end:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--k-e2d8c4);color:var(--ac);background:var(--k-fbf7ee)}
+.hqcb{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-end:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--k-e2d8c4);color:var(--ac);background:var(--k-fbf7ee);z-index:2}
 .hqcb svg{width:22px;height:22px}
-.hqc{gap:0}.hqc .bn{margin:6px 0 4px}
-.hqs{color:var(--k-7a6e5c);font-size:15px;margin:0 0 14px}
-.hqpv{background:var(--k-fffaf2);border:1px solid var(--k-e2d8c4);border-radius:18px;padding:16px;text-align:center;margin-bottom:18px}
-.hqpv .q{font:400 24px/2 "Amiri Quran","Amiri",serif;color:var(--k-2a241c);margin:0}
-.hqpv .s{color:var(--k-7a6e5c);font-size:14px;margin:2px 0 10px}
-.hqpv .b{display:inline-block;background:var(--ac);color:var(--k-fffaf2);border-radius:999px;padding:6px 22px;font-size:15px}
+.hqc{gap:0}.hqc .bn{margin:6px 0 2px}
+.hqs{color:var(--k-7a6e5c);font-size:15px;margin:0 0 16px}
+.hqlv{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--k-e2d8c4);background:var(--k-f5efe3);padding:18px 16px 16px;margin-bottom:6px;box-shadow:0 10px 26px rgba(var(--k-inkr),.10)}
+.hqlv>*{position:relative}
+.hqlv .t{font:700 26px/1.2 "Amiri",serif;color:var(--k-2a241c);text-align:center;margin:2px 0 2px}
+.hqlv .st{font-size:13px;color:var(--k-7a6e5c);text-align:center;margin:0 0 12px}
+.hqlv .rw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.hqlv .cd{background:var(--k-fffaf2);border:1px solid var(--k-e2d8c4);border-radius:14px;padding:10px 12px;font:700 15px "Amiri",serif;color:var(--k-2a241c)}
+.hqlv .cd i{display:block;height:4px;border-radius:4px;background:var(--k-e2d8c4);margin-top:8px;overflow:hidden}
+.hqlv .cd i:after{content:'';display:block;height:100%;width:40%;background:var(--ac)}
+.hqlv .zd{display:flex;justify-content:space-between;align-items:center;background:var(--k-2a241c);color:var(--k-f5efe3);border-radius:14px;padding:12px 14px;font:700 17px "Amiri",serif}
+.hqlv .zd b{width:28px;height:28px;border-radius:50%;background:var(--k-f5efe3)}
+.hqlv .bt{display:inline-block;background:var(--ac);color:var(--k-fffaf2);border-radius:999px;padding:5px 18px;font-size:14px;margin:12px auto 0}
+.hqlv .ce{text-align:center}
+.hqh{display:flex;align-items:baseline;justify-content:space-between;font:700 20px/1.3 "Amiri",serif;margin:24px 0 10px;color:var(--k-2a241c)}
+.hqh small{font:500 13px "Noto Naskh Arabic",serif;color:var(--k-7a6e5c)}
 .hqg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.hqo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:16px;border:1.5px solid var(--k-e2d8c4);background:var(--k-fbf7ee);font-size:15px;color:var(--k-2a241c)}
-.hqo.on{border-color:var(--ac);box-shadow:0 0 0 2px rgba(var(--acr),.25)}
-.hqo .sw{width:46px;height:46px;border-radius:50%;border:1px solid rgba(var(--k-inkr),.18);display:flex;align-items:center;justify-content:center;gap:4px}
-.hqo .sw i{width:13px;height:13px;border-radius:50%;display:block}
-.hqh{font:700 20px/1.3 "Amiri",serif;margin:24px 0 10px;color:var(--k-2a241c)}
+.hqo{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px 6px 8px;border-radius:16px;border:1.5px solid var(--k-e2d8c4);background:var(--k-fbf7ee);font-size:14px;color:var(--k-2a241c);text-align:center}
+.hqo.on{border-color:var(--ac);box-shadow:0 0 0 3px rgba(var(--acr),.22)}
+.hqo.on:after{content:'✓';position:absolute;top:-8px;inset-inline-start:-6px;width:22px;height:22px;border-radius:50%;background:var(--ac);color:var(--k-fffaf2);font:700 13px/22px sans-serif;text-align:center}
+.hqm{display:flex;flex-direction:column;gap:4px;aspect-ratio:3/4;border-radius:11px;padding:7px 6px;background:var(--mp);border:1px solid rgba(var(--k-inkr),.12);overflow:hidden}
+.hqm i{display:block;border-radius:3px}
+.hqm .a{height:6px;width:70%;margin:2px auto 0;background:var(--mi)}
+.hqm .b{height:3px;width:45%;margin:0 auto 3px;background:var(--mu)}
+.hqm .c{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.hqm .c i{height:14px;border-radius:4px;background:var(--mc);border:1px solid var(--mr)}
+.hqm .d{height:12px;border-radius:4px;background:var(--mi)}
+.hqm .e{height:5px;width:40%;border-radius:9px;background:var(--ma);margin:auto auto 0}
+.hqbt{position:relative;aspect-ratio:1;border-radius:11px;background:var(--k-f5efe3);border:1px solid var(--k-e2d8c4);overflow:hidden}
+.hqbt .hqbgl{position:absolute;inset:0}
+.hqbt b{position:absolute;inset:auto 18% 22%;height:8px;border-radius:4px;background:var(--k-2a241c);opacity:.75}
+.hqbt b:before{content:'';position:absolute;bottom:14px;inset-inline:15%;height:5px;border-radius:3px;background:var(--k-7a6e5c);opacity:.7}
+.hqown{margin-top:24px;border-top:1px solid var(--k-e2d8c4)}
+.hqown summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 2px;font:700 18px "Amiri",serif;color:var(--k-2a241c)}
+.hqown summary::-webkit-details-marker{display:none}
+.hqown summary:after{content:'‹';color:var(--ac);font-size:22px;transition:transform .2s}
+.hqown[open] summary:after{transform:rotate(-90deg)}
 .hqr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px;border-bottom:1px solid var(--k-e2d8c4);font-size:16px;color:var(--k-2a241c)}
 .hqr input{width:56px;height:40px;border:1px solid var(--k-e2d8c4);border-radius:12px;background:none;padding:2px;cursor:pointer}
 .hqn{color:var(--k-7a6e5c);font-size:14px;margin:10px 0 0}
-.hqrst{margin:20px auto 0;color:var(--ac);font-size:15px;border-bottom:1px solid rgba(var(--acr),.3);padding:4px 2px}`;
+.hqrst{margin:22px auto 0;color:var(--ac);font-size:15px;border-bottom:1px solid rgba(var(--acr),.3);padding:4px 2px}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.7 0-1 .8-1.6 1.9-1.6h2.1a3.7 3.7 0 0 0 3.7-3.8C20.5 6.8 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="11.5" r="1.1"/><circle cx="10" cy="7.6" r="1.1"/><circle cx="14.6" cy="7.6" r="1.1"/></svg>';
 const H0=home;
 home=function(){const r=H0.apply(this,arguments);const h=document.querySelector('#app .home');
  if(h&&!h.querySelector('.hqcb'))h.insertAdjacentHTML('afterbegin',`<button class="hqcb" data-colors aria-label="ألوان التطبيق">${ICON}</button>`);return r};
 window.home=home;
-const sw=x=>`<span class="sw" style="background:${x.p}"><i style="background:${x.i}"></i><i style="background:${x.a}"></i></span>`;
+/* بطاقة اللوحة: صورة مصغّرة للرئيسيّة بألوانها */
+function mini(x){const o=T.vars(x).out;
+ return `<span class="hqm" aria-hidden="true" style="--mp:${o['f5efe3']};--mi:${o['2a241c']};--ma:${o['8b5e3c']};--mc:${o['fffaf2']};--mr:${o['e2d8c4']};--mu:${o['7a6e5c']}"><i class="a"></i><i class="b"></i><span class="c"><i></i><i></i></span><i class="d"></i><span class="c"><i></i><i></i></span><i class="e"></i></span>`}
 function own(){const c=T.get();return c.id==='own'?c:T.base(c)}
-function page(){try{stop()}catch(e){}try{setAc(null)}catch(e){}
- const c=T.get(),o=own(),fx=T.fixed();
- $('app').innerHTML=`<section class="scr open pop hqc"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button></div>
- <h2 class="bn">ألوان التطبيق</h2><p class="hqs">اختر ما يريح عينك. تُحفظ ألوانك على هذا الجهاز.</p>
- <div class="hqpv"><p class="q">وَقُل رَّبِّ زِدۡنِي عِلۡمࣰا</p><p class="s">طه ١١٤</p><span class="b">التالي</span></div>
- <div class="hqg" role="radiogroup" aria-label="ألوان جاهزة">${T.LIST.map(x=>`<button class="hqo${c.id===x.id?' on':''}" data-thm="${x.id}" role="radio" aria-checked="${c.id===x.id}">${sw(x)}<span>${x.n}</span></button>`).join('')}${c.id==='own'?`<button class="hqo on" data-thm="own" role="radio" aria-checked="true">${sw(c)}<span>ألواني</span></button>`:''}</div>
- <h3 class="hqh">ألوانك أنت</h3>
+const ownCard=c=>`<button class="hqo on" data-thm="own" role="radio" aria-checked="true">${mini(c)}<span>ألواني</span></button>`;
+function page(keep){try{stop()}catch(e){}try{setAc(null)}catch(e){}
+ const c=T.get(),o=own(),fx=T.fixed(),bg=T.bg(),y=scrollY,op=keep&&document.querySelector('.hqown')?.open;
+ document.getElementById('app').innerHTML=`<section class="scr open pop hqc"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button></div>
+ <h2 class="bn">ألوان التطبيق</h2><p class="hqs">اختر ما يريح عينك من الألوان والخلفيات. يُحفظ اختيارك على هذا الجهاز.</p>
+ <div class="hqlv" aria-hidden="true"><span class="hqbgl ${bg}"></span><p class="t">حقائب المسافر</p><p class="st">قصصٌ قصيرة… وزادٌ يبقى</p>
+  <div class="rw"><span class="cd">مكتبتي<i></i></span><span class="cd">طريق المسافر<i></i></span></div>
+  <div class="zd">زادُ اليوم<b></b></div><div class="ce"><span class="bt">التالي</span></div></div>
+ <h3 class="hqh">الألوان<small>${c.id==='own'?'ألواني':(T.LIST.find(x=>x.id===c.id)||{}).n||''}</small></h3>
+ <div class="hqg" role="radiogroup" aria-label="ألوان جاهزة">${T.LIST.map(x=>`<button class="hqo${c.id===x.id?' on':''}" data-thm="${x.id}" role="radio" aria-checked="${c.id===x.id}">${mini(x)}<span>${x.n}</span></button>`).join('')}${c.id==='own'?ownCard(c):''}</div>
+ <h3 class="hqh">الخلفية<small>${(T.BGS.find(x=>x.id===bg)||{}).n||''}</small></h3>
+ <div class="hqg" role="radiogroup" aria-label="الخلفية">${T.BGS.map(x=>`<button class="hqo${bg===x.id?' on':''}" data-hqbgsel="${x.id}" role="radio" aria-checked="${bg===x.id}"><span class="hqbt" aria-hidden="true"><span class="hqbgl ${x.id}"></span><b></b></span><span>${x.n}</span></button>`).join('')}</div>
+ <details class="hqown"${op||c.id==='own'?' open':''}><summary>ألوانك أنت</summary>
  ${[['p','لون الخلفية'],['i','لون الكتابة'],['a','اللون المميّز']].map(([k,l])=>`<label class="hqr"><span>${l}</span><input type="color" data-hqk="${k}" value="${o[k]}" aria-label="${l}"></label>`).join('')}
  <p class="hqn" ${fx&1?'':'hidden'}>غيّرنا لون الكتابة قليلًا ليبقى النصّ واضحًا.</p>
- <p class="hqn" ${fx&2?'':'hidden'}>غيّرنا اللون المميّز قليلًا ليبقى واضحًا على الخلفية.</p>
- ${c.id!=='asl'?'<button class="hqrst" data-thm="asl">رجوع إلى الألوان الأصلية</button>':''}</section>`;
- scrollTo(0,0)}
+ <p class="hqn" ${fx&2?'':'hidden'}>غيّرنا اللون المميّز قليلًا ليبقى واضحًا على الخلفية.</p></details>
+ ${c.id!=='asl'||bg!=='none'?'<button class="hqrst" data-hqreset>رجوع إلى المظهر الأصلي</button>':''}</section>`;
+ scrollTo(0,keep?y:0)}
 window.COLORS={page};
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-colors]')){page();return}
+ if(e.target.closest('[data-hqreset]')){T.set({id:'asl'});T.setBg('none');page(1);return}
+ const g=e.target.closest('[data-hqbgsel]');if(g){T.setBg(g.dataset.hqbgsel);page(1);return}
  const b=e.target.closest('[data-thm]');if(!b)return;
  const id=b.dataset.thm;if(id==='own')return;
- const y=scrollY;T.set({id});page();scrollTo(0,y)});
+ T.set({id});page(1)});
 document.addEventListener('input',e=>{const k=e.target.closest&&e.target.closest('[data-hqk]');if(!k)return;
  const v={};document.querySelectorAll('[data-hqk]').forEach(x=>v[x.dataset.hqk]=x.value);
  const o={id:'own',p:v.p,i:v.i,a:v.a};T.set(o);
  /* تحديثٌ في مكانه، كي لا تُغلق نافذة اختيار اللون */
- const g=document.querySelector('.hqg');if(!g)return;
+ const g=document.querySelector('.hqc .hqg');if(!g)return;
  g.querySelectorAll('.hqo').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-checked','false')});
  let m=g.querySelector('[data-thm="own"]');
- if(!m){g.insertAdjacentHTML('beforeend','<button class="hqo on" data-thm="own" role="radio" aria-checked="true">'+sw(o)+'<span>ألواني</span></button>');m=g.lastElementChild}
- else{m.classList.add('on');m.setAttribute('aria-checked','true');m.querySelector('.sw').outerHTML=sw(o)}
+ if(!m){g.insertAdjacentHTML('beforeend',ownCard(o));}else{m.outerHTML=ownCard(o)}
  const f=T.fixed(),n=document.querySelectorAll('.hqc .hqn');if(n[0])n[0].hidden=!(f&1);if(n[1])n[1].hidden=!(f&2);
- const sec=document.querySelector('.hqc');if(sec&&!sec.querySelector('.hqrst'))sec.insertAdjacentHTML('beforeend','<button class="hqrst" data-thm="asl">رجوع إلى الألوان الأصلية</button>')});
+ const h=document.querySelector('.hqc .hqh small');if(h)h.textContent='ألواني';
+ const sec=document.querySelector('.hqc');if(sec&&!sec.querySelector('.hqrst'))sec.insertAdjacentHTML('beforeend','<button class="hqrst" data-hqreset>رجوع إلى المظهر الأصلي</button>')});
 if(document.querySelector('#app .home'))home();
 })();
 </script>
