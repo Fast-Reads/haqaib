@@ -4859,5 +4859,36 @@ const _bag=bag;bag=function(i){const r=_bag.apply(this,arguments);const b=BAGS[i
  w.insertAdjacentHTML('beforeend','<div class="sbst sbsoon"><span class="sbn">'+ar(bs.length+2)+'</span><div><b>الأحزاب وما بعدها</b><small>قريبًا</small></div></div>');
  w.insertAdjacentHTML('afterend','<p class="sbsrc">من «الرحيق المختوم» للمباركفوري</p>');return r};
 if(document.querySelector('.home'))home();})();</script>
+<style>/*SWIPE-CUE*/
+.swcue{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(42,36,28,.86);color:#fff8ea;font:600 14px "Noto Naskh Arabic",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);pointer-events:none;animation:swin .4s both;white-space:nowrap}
+.swcue b{display:inline-block;font:700 20px/1 sans-serif;animation:swgo 1.3s ease-in-out infinite}
+.swcue i{font-style:normal;font-size:20px;display:inline-block;animation:swhand 1.3s ease-in-out infinite}
+.swcue.out{animation:swout .3s both}
+@keyframes swin{from{opacity:0;transform:translate(-50%,12px)}}
+@keyframes swout{to{opacity:0;transform:translate(-50%,12px)}}
+@keyframes swgo{0%,100%{transform:translateX(-4px);opacity:.5}50%{transform:translateX(6px);opacity:1}}
+@keyframes swhand{0%{transform:translateX(-14px)}60%{transform:translateX(14px)}100%{transform:translateX(-14px)}}
+</style>
+<script>/*SWIPE-CUE*/(function(){
+const K='hqSwipeN',P=['hj','md','bd','uh','mk','ah','sty'];
+const n=()=>+(localStorage.getItem(K)||0);
+function done(ov){const c=ov.querySelector('.swcue');if(c){c.classList.add('out');setTimeout(()=>c.remove(),300)}}
+function bump(ov){localStorage.setItem(K,n()+1);done(ov)}
+function setup(ov){if(ov._sw)return;ov._sw=1;
+ if(n()>=3)return;
+ const c=document.createElement('div');c.className='swcue';c.setAttribute('aria-hidden','true');
+ c.innerHTML='<b>‹</b><span>اسحب يمينًا للتالي، ويسارًا للرجوع</span><i>👆</i><b>›</b>';
+ ov.appendChild(c);
+ const p=ov.className.split(' ')[0];
+ setTimeout(()=>{const el=ov.querySelector('.'+p+'in');if(el&&el.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{transform:'none'},{transform:'translateX(28px)'},{transform:'none'}],{duration:900,easing:'ease-in-out',iterations:2})},700);
+ let x0=null;
+ ov.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+ ov.addEventListener('touchend',e=>{if(x0==null)return;if(Math.abs(e.changedTouches[0].clientX-x0)>50)bump(ov);x0=null},{passive:true});
+ ov.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')x0=e.clientX});
+ ov.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&x0!=null){if(Math.abs(e.clientX-x0)>50)bump(ov);x0=null}});
+ document.addEventListener('keydown',e=>{if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&ov.isConnected)bump(ov)});
+ setTimeout(()=>{if(ov.isConnected)done(ov)},12000)}
+new MutationObserver(ms=>{for(const m of ms)for(const a of m.addedNodes)if(a.nodeType===1&&a.tagName==='SECTION'&&P.includes(a.className.split(' ')[0]))setTimeout(()=>setup(a),60)}).observe(document.body,{childList:true});
+})();</script>
 </body>
 </html>
