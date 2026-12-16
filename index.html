@@ -1948,7 +1948,7 @@ const ABOUT=[['q','«كُن في الدنيا كأنّك غريبٌ أو عاب�
  ['q','«أحبُّ الأعمال إلى الله أدومُها وإن قلّ»','متّفق عليه'],
  ['b','خُذ حقيبةً واحدة اليوم. والطريق يُكمل الباقي.'],
  ['e','وإن كان عندك اقتراح، أو تصحيح، أو فكرة لحقيبةٍ جديدة… فالحقائب تتّسع.']];
-const APPVER='الإصدار الأول';
+const APPVER='إصدار تجريبي';
 function about(){stop();ROAD=null;
  app.innerHTML=`<section class="scr open pop abp"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button></div><h2 class="bn">قبل أن تسافر</h2>
  ${ABOUT.map(l=>typeof l==='string'?`<p>${l}</p>`:l[0]==='q'?`<blockquote>${l[1]}<small>${l[2]}</small></blockquote>`:l[0]==='s'?`<p class="abs">${l[1]}<small>${l[2]}</small></p>`:l[0]==='b'?`<p class="abb">${l[1]}</p>`:`<p class="abe">${l[1]}</p>`).join('')}
