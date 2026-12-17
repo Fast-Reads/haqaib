@@ -6241,24 +6241,26 @@ html[data-hqfl] .nbd{--c:var(--zq,#74cfdd)!important}
 html[data-hqfl] .nbd::before{background:color-mix(in srgb,var(--zq,#74cfdd) 16%,transparent)!important}
 html[data-hqfl] .nbd::after{border-color:color-mix(in srgb,var(--zq,#74cfdd) 45%,transparent)!important}
 html[data-hqfl] .nbd small{color:#e8572e!important}
-html[data-hqfl] .scr.open.nbs{background:linear-gradient(#2fb3c9 0 250px,#e4f5f9 250px)!important}
+html[data-hqfl] .scr.open.nbs{position:relative;background:var(--fsl)!important}
+html[data-hqfl] .scr.open.nbs::before{content:'';position:absolute;top:0;inset-inline:0;height:250px;background:var(--fs);border-radius:0 0 34px 34px;z-index:0;pointer-events:none}
+html[data-hqfl] .scr.open.nbs>*{position:relative;z-index:1}
 html[data-hqfl] .nbs .bn,html[data-hqfl] .nbs .sub{color:#fff!important}
 html[data-hqfl] .nbs .bn{font-size:38px!important}
-html[data-hqfl] .nbs .nbc{gap:16px!important;margin-top:26px!important}
-html[data-hqfl] .nbs .nbd{--zd:#f0643a;background:var(--zd)!important;border-radius:26px!important;padding:24px 20px!important;box-shadow:0 7px 0 rgba(54,66,78,.2)!important;overflow:hidden;transform:rotate(-1deg);animation:zup .6s cubic-bezier(.2,.8,.3,1.2) both}
-html[data-hqfl] .nbs .nbd:nth-child(2){--zd:#36424e;transform:rotate(1deg);animation-delay:.08s}
-html[data-hqfl] .nbs .nbd:nth-child(3){--zd:#f6c454;transform:rotate(-.6deg);animation-delay:.16s}
-html[data-hqfl] .nbs .nbd:nth-child(4){--zd:#3fae74;animation-delay:.24s}
-html[data-hqfl] .nbs .nbd b,html[data-hqfl] .nbs .nbd span,html[data-hqfl] .nbs .nbd small,html[data-hqfl] .nbs .nbd i{color:#fff!important}
-html[data-hqfl] .nbs .nbd span{opacity:.92}
-html[data-hqfl] .nbs .nbd:nth-child(3) b,html[data-hqfl] .nbs .nbd:nth-child(3) span,html[data-hqfl] .nbs .nbd:nth-child(3) small,html[data-hqfl] .nbs .nbd:nth-child(3) i{color:#36424e!important}
-html[data-hqfl] .nbs .nbd .ni{background:rgba(255,255,255,.24)!important;transform:rotate(-6deg)}
-html[data-hqfl] .nbs .nbd:nth-child(3) .ni{background:#36424e!important}
-html[data-hqfl] .nbs .nbd:nth-child(2) .ni{background:#f6c454!important}
-html[data-hqfl] .nbs .nbd:nth-child(2) .ni svg{stroke:#36424e!important}
-html[data-hqfl] .nbs .nbd::before{background:rgba(255,255,255,.14)!important;width:150px!important;height:150px!important}
-html[data-hqfl] .nbs .nbd::after{border:2px dashed rgba(255,255,255,.5)!important}
-html[data-hqfl] .nbs .nbd:nth-child(3)::after{border-color:rgba(54,66,78,.35)!important}
+html[data-hqfl] .nbs .nbc{gap:16px!important;margin-top:28px!important}
+html[data-hqfl] .nbs .nbd{--zq:var(--fs);background:#fff!important;border-radius:20px!important;box-shadow:0 4px 0 rgba(54,66,78,.07)!important;overflow:visible!important;animation:zup .6s cubic-bezier(.2,.8,.3,1.2) both}
+html[data-hqfl] .nbs .nbd:nth-child(2){--zq:var(--fo);animation-delay:.07s}
+html[data-hqfl] .nbs .nbd:nth-child(3){--zq:var(--fn);animation-delay:.14s}
+html[data-hqfl] .nbs .nbd:nth-child(4){--zq:var(--fy);animation-delay:.21s}
+html[data-hqfl] .nbs .nbd::before{content:''!important;position:absolute!important;inset:4px -3px -3px 4px!important;width:auto!important;height:auto!important;background:none!important;border:1.6px solid var(--fn)!important;border-radius:24px 17px 26px 15px!important;opacity:.3;transform:rotate(-1.3deg);pointer-events:none}
+html[data-hqfl] .nbs .nbd:nth-child(even)::before{transform:rotate(1.1deg);border-radius:16px 26px 15px 25px!important;inset:-3px 4px 4px -3px!important}
+html[data-hqfl] .nbs .nbd::after{border:2px dashed var(--zq)!important;opacity:.45;bottom:-14px!important;width:44px!important;height:44px!important}
+html[data-hqfl] .nbs .nbd .ni{background:var(--zq)!important;border-radius:14px 18px 15px 19px!important;transform:rotate(-4deg)}
+html[data-hqfl] .nbs .nbd:nth-child(even) .ni{transform:rotate(3deg)}
+html[data-hqfl] .nbs .nbd .ni svg{stroke:#fff!important}
+html[data-hqfl] .nbs .nbd:nth-child(4) .ni svg{stroke:var(--fn)!important}
+html[data-hqfl] .nbs .nbd b{color:var(--fn)!important}
+html[data-hqfl] .nbs .nbd small{color:var(--fo)!important}
+html[data-hqfl] .nbs .nbd i{color:var(--zq)!important}
 html[data-hqfl] .nbs .nbd:active{transform:scale(.98)}
 html[data-hqfl] .scr.open .ti.lk .n{background:#e4eef1!important;color:#36424e!important}
 html[data-hqfl] .scr.open .ti.lvt.lk{opacity:.6}
