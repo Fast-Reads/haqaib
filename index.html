@@ -6515,10 +6515,10 @@ new MutationObserver(ms=>{for(const m of ms)for(const x of m.addedNodes)if(x.nod
 })();
 </script>
 <script>/*NABI-MERGE*/(function(){
-/* حقيبة واحدة «مع النبي ﷺ» في الرئيسيّة، وفيها بابان: «على خُطاه» و«كأنّك معه».
+/* حقيبة واحدة «مع النبي ﷺ» في الرئيسيّة، وفيها ثلاثة أبواب: «على خُطاه» و«كأنّك معه» و«سنّةٌ تعود» (حقيبة b6).
    الحقيبتان تبقيان كما هما في البيانات (الأسماء والمعرّفات والتقدّم المحفوظ والطريق والجوائز)، ويتغيّر العرض فقط. */
 if(typeof BAGS==='undefined'||typeof bag!=='function')return;
-const iA=()=>BAGS.findIndex(b=>b.id==='b1'),iS=()=>BAGS.findIndex(b=>b.id==='bs');
+const iA=()=>BAGS.findIndex(b=>b.id==='b1'),iS=()=>BAGS.findIndex(b=>b.id==='bs'),iU=()=>BAGS.findIndex(b=>b.id==='b6');
 if(iA()<0||iS()<0)return;
 const T='مع النبي ﷺ';
 const css=`.nbc{display:flex;flex-direction:column;gap:14px;margin-top:6px}
@@ -6539,24 +6539,25 @@ const cnt=(n,one,two,pl,sg)=>n===1?one:n===2?two:(n%100>=3&&n%100<=10)?ar(n)+' '
 const STO=['MAKKA','HIJRA','MADINA','BADR','UHUD','AHZAB','HUDAYBIYA'];
 function aDone(){const b=BAGS[iA()];let d=0;try{if(typeof isDone==='function')b.titles.forEach(t=>{if(isDone(b,t))d++})}catch(e){}return [d,b.titles.length]}
 function nabi(){try{if(typeof stop==='function')stop()}catch(e){}try{ROAD=null}catch(e){}try{if(typeof setAc==='function')setAc(null)}catch(e){}
- const A=BAGS[iA()],S=BAGS[iS()],[d,n]=aDone(),ns=STO.filter(k=>window[k]&&window[k].open).length;
+ const A=BAGS[iA()],S=BAGS[iS()],U=iU()>=0?BAGS[iU()]:null,[d,n]=aDone(),ns=STO.filter(k=>window[k]&&window[k].open).length;
  const app=document.getElementById('app');
  app.innerHTML=`<section class="scr open pop nbs"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="hic" style="--c:${A.color}"><svg viewBox="0 0 64 64"><use href="#bagL"/></svg></span></div>
  <h2 class="bn">${T}</h2><p class="sub">سيرتُه وهديُه… في حقيبةٍ واحدة</p>
  <div class="nbc">
  <button class="nbd" data-bag="${iA()}" style="--c:${A.color}"><span class="ni"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="22" r="8"/><circle cx="42" cy="24" r="7"/><path d="M10 52c2-12 8-18 14-18s12 6 14 18M32 52c2-10 6-15 10-15s9 5 11 15"/></svg></span><span class="nt"><b>كأنّك معه ﷺ</b><span>هديُه في يومك: كيف كان يعامل الناس</span><small>${d?`أتممتَ ${ar(d)} من ${cnt(n,'عنوان واحد','عنوانين','عناوين','عنوانًا')}`:cnt(n,'عنوان واحد','عنوانان','عناوين','عنوانًا')}</small></span><i aria-hidden="true">‹</i></button>
  <button class="nbd" data-bag="${iS()}" style="--c:${S.color}"><span class="ni"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 52c10-4 14-16 24-20s16-14 20-24"/><circle cx="10" cy="52" r="3.5"/><circle cx="54" cy="8" r="3.5"/><path d="M30 34l-3-5"/></svg></span><span class="nt"><b>على خُطاه ﷺ</b><span>قصّة حياته بالترتيب، محطّةً بعد محطّة</span><small>${cnt(ns,'محطّة واحدة','محطّتان','محطّات','محطّة')} من السيرة</small></span><i aria-hidden="true">‹</i></button>
- </div><p class="nbn">ابدأ بأيّهما شئت، ويُحفظ ما تتمّه في كلٍّ منهما.</p></section>`;
+ ${U?`<button class="nbd" data-bag="${iU()}" style="--c:${U.color}"><span class="ni"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="9"/><path d="M32 9v7M32 48v7M9 32h7M48 32h7M16 16l5 5M43 43l5 5M16 48l5-5M43 21l5-5"/></svg></span><span class="nt"><b>${U.name}</b><span>سننه في يومك، من الاستيقاظ إلى النوم</span><small>${cnt(U.titles.length,'عنوان واحد','عنوانان','عناوين','عنوانًا')}</small></span><i aria-hidden="true">‹</i></button>`:''}
+ </div><p class="nbn">ابدأ بأيّها شئت، ويُحفظ ما تتمّه في كلٍّ منها.</p></section>`;
  window.scrollTo(0,0)}
 window.NABI={open:nabi};
 function patchHome(sec){const g=sec.querySelector('.bags');if(!g||g.dataset.nb)return;g.dataset.nb=1;
- const bs=g.querySelector(`[data-bag="${iS()}"]`);if(bs)bs.remove();
+ const bs=g.querySelector(`[data-bag="${iS()}"]`);if(bs)bs.remove();if(iU()>=0){const u=g.querySelector(`[data-bag="${iU()}"]`);if(u)u.remove()}
  const a=g.querySelector(`[data-bag="${iA()}"]`);if(!a)return;
  a.removeAttribute('data-bag');a.setAttribute('data-nabi','');a.setAttribute('aria-label',T);
  const bn=a.querySelector('.bn');if(bn)bn.textContent=T;
  let sb=a.querySelector('.bsub');if(!sb){sb=document.createElement('small');sb.className='bsub';a.appendChild(sb)}sb.textContent='سيرتُه وهديُه'}
 function patchBag(sec){const h=sec.querySelector('h2.bn'),x=sec.querySelector('.bar .x[data-home]');if(!h||!x)return;
- const nm=h.textContent.trim();if(nm!==BAGS[iA()].name&&nm!==BAGS[iS()].name)return;
+ const nm=h.textContent.trim();if(nm!==BAGS[iA()].name&&nm!==BAGS[iS()].name&&!(iU()>=0&&nm===BAGS[iU()].name))return;
  x.removeAttribute('data-home');x.setAttribute('data-nabi','');x.setAttribute('aria-label','رجوع إلى «'+T+'»')}
 function scan(){const sec=document.querySelector('#app>section');if(!sec)return;if(sec.classList.contains('home'))patchHome(sec);else if(!sec.classList.contains('nbs'))patchBag(sec)}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-nabi]');if(!t)return;e.stopPropagation();e.preventDefault();nabi()},true);
@@ -6564,11 +6565,11 @@ new MutationObserver(scan).observe(document.getElementById('app'),{childList:tru
 })();
 </script>
 <script>/*SURA-MERGE*/(function(){
-/* حقيبة واحدة «١١٤» في الرئيسيّة، وفيها بابان: «تعرّف على السور» (حقيبة b4) و«آياتٌ في الصدور» (حقيبة b15: القراءة والحفظ).
-   الحقيبتان تبقيان كما هما في البيانات (المعرّفات والتقدّم المحفوظ والحفظ والمراجعة)، ويتغيّر العرض فقط.
+/* حقيبة واحدة «١١٤» في الرئيسيّة، وفيها ثلاثة أبواب: «تعرّف على السور» (حقيبة b4) و«آياتٌ في الصدور» (حقيبة b15: القراءة والحفظ) و«ورتِّل» (حقيبة b11: التجويد).
+   الحقائب تبقى كما هي في البيانات (المعرّفات والتقدّم المحفوظ والحفظ والمراجعة)، ويتغيّر العرض فقط.
    «آياتٌ في الصدور» من قوله تعالى: ﴿بَلْ هُوَ آيَاتٌ بَيِّنَاتٌ فِي صُدُورِ الَّذِينَ أُوتُوا الْعِلْمَ﴾ (العنكبوت: ٤٩). */
 if(typeof BAGS==='undefined'||typeof bag!=='function')return;
-const iK=()=>BAGS.findIndex(b=>b.id==='b4'),iQ=()=>BAGS.findIndex(b=>b.id==='b15');
+const iK=()=>BAGS.findIndex(b=>b.id==='b4'),iQ=()=>BAGS.findIndex(b=>b.id==='b15'),iR=()=>BAGS.findIndex(b=>b.id==='b11');
 if(iK()<0||iQ()<0)return;
 const T='١١٤',NK='تعرّف على السور',NQ='آياتٌ في الصدور';
 BAGS[iQ()].name=NQ;
@@ -6577,23 +6578,26 @@ const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const cnt=(n,one,two,pl,sg)=>n===1?one:n===2?two:(n%100>=3&&n%100<=10)?ar(n)+' '+pl:ar(n)+' '+sg;
 function qLine(){const b=BAGS[iQ()];let a=0,n=0;try{if(typeof hfProg==='function')b.titles.forEach(t=>{const x=hfProg(t);if(x){a+=x.ay;n+=x.n}})}catch(e){}
  return a?`حفظتَ ${ar(a)} من ${ar(n)} آية`:b.titles.map(t=>t.name).join(' · ')}
+function rLine(){const b=BAGS[iR()],n=b.titles.length;let d=0;try{if(typeof isDone==='function')b.titles.forEach(t=>{if(isDone(b,t))d++})}catch(e){}
+ return d?`أتممتَ ${ar(d)} من ${cnt(n,'درس واحد','درسين','دروس','درسًا')}`:cnt(n,'درس واحد','درسان','دروس','درسًا')}
 function hub(){try{if(typeof stop==='function')stop()}catch(e){}try{ROAD=null}catch(e){}try{if(typeof setAc==='function')setAc(null)}catch(e){}
- const K=BAGS[iK()],Q=BAGS[iQ()],app=document.getElementById('app');
+ const K=BAGS[iK()],Q=BAGS[iQ()],R=iR()>=0?BAGS[iR()]:null,app=document.getElementById('app');
  app.innerHTML=`<section class="scr open pop nbs sbs"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="hic" style="--c:${K.color}"><svg viewBox="0 0 64 64"><use href="#bagL"/></svg></span></div>
- <h2 class="bn">${T}</h2><p class="sub">سور القرآن… تعرّفها، وتقرؤها، وتحفظها</p>
+ <h2 class="bn">${T}</h2><p class="sub">سور القرآن… تعرّفها، وتقرؤها، وترتّلها، وتحفظها</p>
  <div class="nbc">
  <button class="nbd" data-bag="${iK()}" style="--c:${K.color}"><span class="ni"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="14"/><path d="M38 38l14 14"/><path d="M22 28h12M28 22v12"/></svg></span><span class="nt"><b>${NK}</b><span>مقصد كلّ سورة، وموضعها في المصحف، وما تتميّز به</span><small>${cnt(K.titles.length,'سورة واحدة','سورتان','سور','سورة')}</small></span><i aria-hidden="true">‹</i></button>
  <button class="nbd" data-bag="${iQ()}" style="--c:${Q.color}"><span class="ni"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 18c-6-5-14-6-22-5v34c8-1 16 0 22 5 6-5 14-6 22-5V13c-8-1-16 0-22 5z"/><path d="M32 18v34"/></svg></span><span class="nt"><b>${NQ}</b><span>سورٌ كاملة تقرؤها صفحةً صفحة، وتحفظها خطوةً خطوة</span><small>${qLine()}</small></span><i aria-hidden="true">‹</i></button>
- </div><p class="nbn">ابدأ بأيّهما شئت، ويُحفظ ما تتمّه في كلٍّ منهما.</p></section>`;
+ ${R?`<button class="nbd" data-bag="${iR()}" style="--c:${R.color}"><span class="ni"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34c6 0 6-10 12-10s6 20 12 20 6-20 12-20 6 10 12 10"/><path d="M8 50h48"/></svg></span><span class="nt"><b>${R.name}</b><span>أحكام التجويد، وكيف تقرأ علامات الضبط في المصحف</span><small>${rLine()}</small></span><i aria-hidden="true">‹</i></button>`:''}
+ </div><p class="nbn">ابدأ بأيّها شئت، ويُحفظ ما تتمّه في كلٍّ منها.</p></section>`;
  window.scrollTo(0,0)}
 window.SURA={open:hub};
 function patchHome(sec){const g=sec.querySelector('.bags');if(!g||g.dataset.sb)return;g.dataset.sb=1;
- const q=g.querySelector(`[data-bag="${iQ()}"]`);if(q)q.remove();
+ const q=g.querySelector(`[data-bag="${iQ()}"]`);if(q)q.remove();if(iR()>=0){const r=g.querySelector(`[data-bag="${iR()}"]`);if(r)r.remove()}
  const a=g.querySelector(`[data-bag="${iK()}"]`);if(!a)return;
  a.removeAttribute('data-bag');a.setAttribute('data-sura','');a.setAttribute('aria-label',T);
- let sb=a.querySelector('.bsub');if(!sb){sb=document.createElement('small');sb.className='bsub';a.appendChild(sb)}sb.textContent='تعرّفها، واقرأها، واحفظها'}
+ let sb=a.querySelector('.bsub');if(!sb){sb=document.createElement('small');sb.className='bsub';a.appendChild(sb)}sb.textContent='تعرّفها، ورتّلها، واحفظها'}
 function patchBag(sec){const h=sec.querySelector('h2.bn'),x=sec.querySelector('.bar .x[data-home]');if(!h||!x)return;
- const nm=h.textContent.trim();if(nm!==BAGS[iK()].name&&nm!==BAGS[iQ()].name)return;
+ const nm=h.textContent.trim();if(nm!==BAGS[iK()].name&&nm!==BAGS[iQ()].name&&!(iR()>=0&&nm===BAGS[iR()].name))return;
  if(nm===BAGS[iK()].name)h.textContent=NK;
  x.removeAttribute('data-home');x.setAttribute('data-sura','');x.setAttribute('aria-label','رجوع إلى «'+T+'»')}
 function scan(){const sec=document.querySelector('#app>section');if(!sec)return;if(sec.classList.contains('home'))patchHome(sec);else if(!sec.classList.contains('sbs'))patchBag(sec)}
