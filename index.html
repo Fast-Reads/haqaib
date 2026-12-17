@@ -52,7 +52,7 @@ function vars(o){const{p,i,a}=fix(o),W=[255,255,255],out={};
  let css=':root{'+Object.keys(out).map(k=>`--k-${k}:${out[k]}`).join(';')+`;--k-acr:${tri(out['8b5e3c'])};--k-inkr:${tri(out['2a241c'])};--k-paperr:${tri(out['f5efe3'])};--k-d9825br:${tri(out['d9825b'])}`;
  const dark=lum(p)<.18;css+='}';if(dark)css+=':root:root{color-scheme:only dark}';
  return{css,dark,paper:out['f5efe3'],out}}
-function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&LIST.some(x=>x.id===o.id))return o}catch(e){}return{id:'asl'}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&LIST.some(x=>x.id===o.id))return o}catch(e){}return{id:'zahi'}}
 function base(o){return o.id==='own'?o:LIST.find(x=>x.id===o.id)||LIST[0]}
 function flat(on,mf,st){const d=document.documentElement;if(st)d.dataset.hqst='';else delete d.dataset.hqst;if(mf)d.dataset.hqmf='';else delete d.dataset.hqmf;if(on){d.dataset.hqfl='';}else delete d.dataset.hqfl}
 function apply(o){let el=document.getElementById('hqth');
