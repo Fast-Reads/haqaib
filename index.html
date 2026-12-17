@@ -359,7 +359,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:url("data:im
 .zsep{font:500 12.5px "Noto Naskh Arabic",sans-serif;color:#9a6b1c;margin:8px 0 4px 46px;padding-inline-start:46px}
 .zmh{font:500 12.5px "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),0.59);text-align:center;margin:8px 0 0}
 .sl[data-t="zmap"] .swipe{display:flex}
-.stx{flex:1 1 0;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
+.stx{flex:1 1 0;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:12px;text-align:center}
+.stx~.stc{flex:0 0 auto;overflow:visible;min-height:auto}
 .stx p{margin:0;font:700 var(--fs,24px)/1.75 "Amiri",serif;text-wrap:balance}
 .stx.fin{flex:0 1 auto;margin-top:18px}.stx.fin p{color:rgba(var(--k-inkr),0.91)}
 .stc{display:flex;flex-direction:column;gap:10px;margin:12px 0 6px}
@@ -6648,6 +6649,19 @@ const css=`.plh{display:none!important}
 .plx b{color:var(--ac)}
 @media (prefers-reduced-motion:reduce){.plin,.plnx svg{animation:none}}`;
 document.head.insertAdjacentHTML('beforeend','<style id="plcss">'+css+'</style>');
+})();</script>
+<script>/*FIT-TEXT*/(function(){
+/* نصّ «اختر نهايتك» لا يُقصّ في الشاشات القصيرة: إن لم يتّسع الصندوق نصغّر الخطّ قليلًا حتى يظهر كلّه */
+let q=0;
+function fx(el){if(!el.isConnected||!el.clientHeight)return;
+ if(el.dataset.fs0===undefined)el.dataset.fs0=el.style.getPropertyValue('--fs')||'';
+ if(el.dataset.fs0)el.style.setProperty('--fs',el.dataset.fs0);
+ let fs=parseFloat(getComputedStyle(el).getPropertyValue('--fs'))||24;
+ while(el.scrollHeight>el.clientHeight+1&&fs>15){fs-=1;el.style.setProperty('--fs',fs+'px')}}
+function fit(){q=0;document.querySelectorAll('.stx').forEach(fx)}
+function soon(){if(!q)q=requestAnimationFrame(fit)}
+new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});
+addEventListener('resize',soon);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);
 })();</script>
 </body>
 </html>
