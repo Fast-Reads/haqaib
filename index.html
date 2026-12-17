@@ -6195,7 +6195,24 @@ html[data-hqfl] .sl .bgx::after,html[data-hqfl] body>section[role=dialog]::after
  mask:var(--dsp) top 92px left 16px/26px 26px no-repeat,var(--dspi) bottom 92px right 18px/28px 28px no-repeat,var(--dsq) bottom 70px left 22px/52px 10px no-repeat,var(--ddt) top 98px right 20px/28px 28px no-repeat}
 html[data-hqfl] .sl:nth-child(3n+2) .bgx::after{--dq:#f0643a;-webkit-mask:var(--ddt) top 96px left 18px/28px 28px no-repeat,var(--dsq) top 104px right 22px/48px 10px no-repeat,var(--dsp) bottom 84px left 20px/26px 26px no-repeat,var(--dspi) bottom 90px right 22px/26px 26px no-repeat;mask:var(--ddt) top 96px left 18px/28px 28px no-repeat,var(--dsq) top 104px right 22px/48px 10px no-repeat,var(--dsp) bottom 84px left 20px/26px 26px no-repeat,var(--dspi) bottom 90px right 22px/26px 26px no-repeat}
 html[data-hqfl] .sl:nth-child(3n) .bgx::after{--dq:#f6c454}
-html[data-hqfl] .sl .bgx::after{display:block!important}html[data-hqfl] body>section[role=dialog]{isolation:isolate}
+html[data-hqfl] .sl .bgx::after{display:block!important}
+/* «زاهي»: كلّ بطاقة بلونٍ هادئ مختلف، وفي خلفيّتها بقعةٌ ملوّنة تتحرّك ببطء */
+html[data-hqfl] .sl{--zb:#dff2f7;--zk:#74cfdd;background:var(--zb)!important}
+html[data-hqfl] .sl:nth-child(5n+2){--zb:#fde8de;--zk:#f0643a}
+html[data-hqfl] .sl:nth-child(5n+3){--zb:#fdf3d4;--zk:#f6c454}
+html[data-hqfl] .sl:nth-child(5n+4){--zb:#e7ebf2;--zk:#5b6b7c}
+html[data-hqfl] .sl:nth-child(5n){--zb:#e3f4ec;--zk:#5fbf8f}
+html[data-hqfl] .sl .bgx::before{display:block!important;content:'';position:absolute;pointer-events:none;z-index:0;width:340px;height:300px;top:-110px;inset-inline-end:-120px;background:var(--zk);opacity:.3;border-radius:58% 42% 63% 37%/47% 58% 42% 53%;animation:zblob 14s ease-in-out infinite alternate}
+html[data-hqfl] .sl:nth-child(even) .bgx::before{top:auto;bottom:-130px;inset-inline-end:auto;inset-inline-start:-130px;width:320px;height:320px;border-radius:41% 59% 38% 62%/60% 37% 63% 40%;animation-duration:17s}
+html[data-hqfl] .sl:nth-child(3n) .bgx::before{width:240px;height:220px;opacity:.34;animation-duration:11s}
+@keyframes zblob{0%{transform:translate(0,0) rotate(0deg) scale(1)}50%{transform:translate(-18px,14px) rotate(14deg) scale(1.06)}100%{transform:translate(10px,-8px) rotate(-10deg) scale(.96)}}
+html[data-hqfl] .sl.zin .in>*{animation:zup .6s cubic-bezier(.2,.8,.2,1) both}
+html[data-hqfl] .sl.zin .in>*:nth-child(2){animation-delay:.08s}
+html[data-hqfl] .sl.zin .in>*:nth-child(3){animation-delay:.16s}
+html[data-hqfl] .sl.zin .in>*:nth-child(4){animation-delay:.24s}
+html[data-hqfl] .sl.zin .in>*:nth-child(n+5){animation-delay:.32s}
+@keyframes zup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html[data-hqfl] .sl .bgx::before,html[data-hqfl] .sl.zin .in>*{animation:none!important}}html[data-hqfl] body>section[role=dialog]{isolation:isolate}
 html[data-hqfl] body>section[role=dialog]::after{position:fixed;z-index:-1}
 html[data-hqfl] .bagc .ic{transform:rotate(-4deg);border-radius:14px 18px 15px 19px!important}
 html[data-hqfl] .bags>.bagc:nth-child(even) .ic{transform:rotate(3deg)}
@@ -6662,6 +6679,13 @@ function fit(){q=0;document.querySelectorAll('.stx').forEach(fx)}
 function soon(){if(!q)q=requestAnimationFrame(fit)}
 new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});
 addEventListener('resize',soon);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);
+})();</script>
+<script>/*ZAHI-MOTION*/(function(){
+/* «زاهي»: حين تظهر البطاقة يدخل محتواها بلطف، مرّةً واحدة */
+if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&document.documentElement.dataset.hqfl!==undefined){e.target.classList.add('zin');io.unobserve(e.target)}})},{threshold:.55});
+function scan(){document.querySelectorAll('.sl:not([data-zo])').forEach(sl=>{sl.dataset.zo='';io.observe(sl)})}
+let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;scan()})}).observe(document.body,{childList:true,subtree:true});scan();
 })();</script>
 </body>
 </html>
