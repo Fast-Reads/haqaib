@@ -6212,7 +6212,25 @@ html[data-hqfl] .sl.zin .in>*:nth-child(3){animation-delay:.16s}
 html[data-hqfl] .sl.zin .in>*:nth-child(4){animation-delay:.24s}
 html[data-hqfl] .sl.zin .in>*:nth-child(n+5){animation-delay:.32s}
 @keyframes zup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){html[data-hqfl] .sl .bgx::before,html[data-hqfl] .sl.zin .in>*{animation:none!important}}html[data-hqfl] body>section[role=dialog]{isolation:isolate}
+
+/* «زاهي» في بقيّة التطبيق: صفحات الحقائب وقوائمها وقصص السيرة */
+html[data-hqfl] .scr.open,html[data-hqfl] body>section[role=dialog]{background-image:radial-gradient(240px 210px at 104% -4%,rgba(240,100,58,.16),transparent 70%),radial-gradient(300px 260px at -6% 104%,rgba(116,207,221,.30),transparent 70%),radial-gradient(160px 150px at 0% 38%,rgba(246,196,84,.18),transparent 70%)!important;background-attachment:fixed}
+html[data-hqfl] .scr.open .ti:not(.pk):not(.hfsu .ti):nth-of-type(5n+2),html[data-hqfl] .sbst:nth-child(5n+2) .mkban{background:#fde8de!important}
+html[data-hqfl] .scr.open .ti:not(.pk):not(.hfsu .ti):nth-of-type(5n+3),html[data-hqfl] .sbst:nth-child(5n+3) .mkban{background:#fdf3d4!important}
+html[data-hqfl] .scr.open .ti:not(.pk):not(.hfsu .ti):nth-of-type(5n+4),html[data-hqfl] .sbst:nth-child(5n+4) .mkban{background:#e3f4ec!important}
+html[data-hqfl] .scr.open .ti:not(.pk):not(.hfsu .ti):nth-of-type(5n),html[data-hqfl] .sbst:nth-child(5n) .mkban{background:#dff2f7!important}
+html[data-hqfl] .scr.open.pop .ti,html[data-hqfl] .scr.open.pop .mkban{animation:zup .5s cubic-bezier(.2,.8,.2,1) both}
+html[data-hqfl] .scr.open.pop .ti:nth-of-type(2),html[data-hqfl] .scr.open.pop .sbst:nth-child(2) .mkban{animation-delay:.05s}
+html[data-hqfl] .scr.open.pop .ti:nth-of-type(3),html[data-hqfl] .scr.open.pop .sbst:nth-child(3) .mkban{animation-delay:.1s}
+html[data-hqfl] .scr.open.pop .ti:nth-of-type(4),html[data-hqfl] .scr.open.pop .sbst:nth-child(4) .mkban{animation-delay:.15s}
+html[data-hqfl] .scr.open.pop .ti:nth-of-type(n+5),html[data-hqfl] .scr.open.pop .sbst:nth-child(n+5) .mkban{animation-delay:.2s}
+html[data-hqfl] body>section[role=dialog]{transition:background-color .5s ease}
+html[data-hqfl] body>section[role=dialog][data-zc="1"]{background-color:#fde8de!important}
+html[data-hqfl] body>section[role=dialog][data-zc="2"]{background-color:#fdf3d4!important}
+html[data-hqfl] body>section[role=dialog][data-zc="3"]{background-color:#e3f4ec!important}
+html[data-hqfl] body>section[role=dialog][data-zc="4"]{background-color:#e7ebf2!important}
+html[data-hqfl] .zpop{animation:zup .55s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){html[data-hqfl] .sl .bgx::before,html[data-hqfl] .sl.zin .in>*,html[data-hqfl] .scr.open.pop .ti,html[data-hqfl] .scr.open.pop .mkban,html[data-hqfl] .zpop{animation:none!important}}html[data-hqfl] body>section[role=dialog]{isolation:isolate}
 html[data-hqfl] body>section[role=dialog]::after{position:fixed;z-index:-1}
 html[data-hqfl] .bagc .ic{transform:rotate(-4deg);border-radius:14px 18px 15px 19px!important}
 html[data-hqfl] .bags>.bagc:nth-child(even) .ic{transform:rotate(3deg)}
@@ -6685,7 +6703,13 @@ addEventListener('resize',soon);if(document.fonts&&document.fonts.ready)document
 if(!('IntersectionObserver' in window))return;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&document.documentElement.dataset.hqfl!==undefined){e.target.classList.add('zin');io.unobserve(e.target)}})},{threshold:.55});
 function scan(){document.querySelectorAll('.sl:not([data-zo])').forEach(sl=>{sl.dataset.zo='';io.observe(sl)})}
+/* قصص السيرة: كلّ بطاقة جديدة بلونٍ آخر، وتدخل بلطف */
+const seen=new WeakMap();
+function dlg(){document.querySelectorAll('body>section[role=dialog]').forEach(d=>{const p=d.classList[0];if(!p)return;const c=d.querySelector('.'+p+'c');const k=c&&c.firstElementChild;if(!k)return;
+ const o=seen.get(d);if(o&&o.k===k)return;const n=o?o.n+1:0;seen.set(d,{k,n});d.dataset.zc=String(n%5);
+ if(o&&document.documentElement.dataset.hqfl!==undefined){k.classList.remove('zpop');void k.offsetWidth;k.classList.add('zpop')}})}
 let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;scan()})}).observe(document.body,{childList:true,subtree:true});scan();
+new MutationObserver(()=>requestAnimationFrame(dlg)).observe(document.body,{childList:true,subtree:true});
 })();</script>
 </body>
 </html>
