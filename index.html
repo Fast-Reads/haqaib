@@ -1290,7 +1290,7 @@ function learn(){stop();ROAD=null;setAc(null);
  </section>`;window.scrollTo(0,0)}
 function home(){stop();ROAD=null;setAc(null);
  const meta=b=>b.kind==='prizes'?`${ar(b.items.length)} جائزة`:(b.titles.length===0?'قريبًا':b.titles.length===1?'عنوان واحد':`${ar(b.titles.length)} عناوين`);
- app.innerHTML=`<section class="scr home pop"><div class="hd"><span class="orn2"></span><h1>حَقَائِبُ الْمُسَافِرِ</h1><p class="tag">قصصٌ قصيرة… وزادٌ يبقى</p><div class="hlinks"><button class="hlk" data-about>قبل أن تسافر</button><button class="hlk" data-learn>ماذا في الحقائب؟</button>${progLine()}</div></div>
+ app.innerHTML=`<section class="scr home pop"><div class="hd"><span class="orn2"></span><h1 class="wm"><svg class="wmb" viewBox="100 130 350 290" aria-hidden="true"><g transform="rotate(-6 256 290)"><path d="M208 196v-30a24 24 0 0 1 24-24h48a24 24 0 0 1 24 24v30" fill="none" stroke="#36424e" stroke-width="16" stroke-linecap="round"/><rect x="112" y="190" width="288" height="210" rx="48" fill="#fff" stroke="#36424e" stroke-width="16"/><path d="M182 196v198M330 196v198" stroke="#f0643a" stroke-width="18" stroke-linecap="round"/><path d="M400 236c26 4 30 30 18 46" fill="none" stroke="#36424e" stroke-width="7" stroke-linecap="round"/><rect x="396" y="276" width="46" height="62" rx="12" fill="#f6c454" stroke="#36424e" stroke-width="8" transform="rotate(14 419 307)"/></g></svg><span class="tx">حَقَائِبُ الْمُسَافِرِ</span></h1><p class="tag">قصصٌ قصيرة… وزادٌ يبقى</p><div class="hlinks"><button class="hlk" data-about>قبل أن تسافر</button><button class="hlk" data-learn>ماذا في الحقائب؟</button>${progLine()}</div></div>
  <button class="dly" data-daily><span class="dl">زادُ اليوم</span><span class="dp"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></button>
  <button class="rdb" data-road><span><b>طريق المسافر</b><small>${roadAt()>=roadList().length?'أتممتَ الطريق':'المحطّة '+ar(roadAt()+1)+' من '+ar(roadList().length)}، وفي آخره امتحان</small></span><i style="--p:${roadN()/roadList().length*100}%"></i></button>
  ${S.showRv===false/*RVON*/?'':(n=>n?`<button class="rvp" data-review>مراجعة ما قد تنساه <em>${ar(n)}</em></button>`:`<p class="rv0">المراجعة: لا شيء ينتظرك اليوم</p>`)(reviewCount())}
@@ -6922,6 +6922,16 @@ html[data-hqfl] .swipe::before{border-color:#f0643a}
 html[data-hqfl] .rwpgs{background:#fff;border:2px solid var(--fn,#36424e)}
 html[data-hqfl] .rwpgs .d i{border-color:var(--fn,#36424e)}
 html[data-hqfl] .rwpgs .d i.on{background:var(--fo,#f0643a)}
+</style>
+<style>/*WORDMARK*/
+.home .hd h1 .wmb{display:none}
+html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home .hd h1.wm{display:inline-flex;flex-direction:column;align-items:center;background:none;padding:0}
+html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home .hd h1.wm .wmb{display:block;width:58px;height:50px;margin:-14px 0 -8px;animation:zbagbob 3.2s ease-in-out infinite}
+html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home .hd h1.wm .tx{position:relative;padding:0 6px}
+html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home .hd h1.wm .tx:after{content:"";position:absolute;left:8%;right:8%;bottom:.18em;height:9px;border-radius:9px;background:#f0643a;z-index:-1;transform:rotate(-1.5deg)}
+html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home:before{height:296px}
+@keyframes zbagbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home .hd h1.wm .wmb{animation:none}}
 </style>
 </body>
 </html>
