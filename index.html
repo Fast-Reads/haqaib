@@ -1501,7 +1501,7 @@ function zkNav(c){const L=zkList(G.t),k=L.findIndex(x=>x.c===c),nx=L[k+1],m=zkM(
  const dots=`<div class="zprog" role="progressbar" aria-valuemin="1" aria-valuemax="${L.length}" aria-valuenow="${k+1}"><div class="zpb"><i style="width:${(k+1)/L.length*100}%"></i></div><span class="zpn">${ar(k+1)} من ${ar(L.length)}</span></div>`;
  const next=nx?(m>=2?`<button class="znx" data-znx>ما التالي؟ <b>${nx.c.h}</b></button>`:`<p class="znx2">التالي: <b>${nx.c.h}</b></p>`):`<p class="znx2">آخر ${G.t.name}</p>`;
  return{dots,next}}
-function zkHTML(c,i){const m=zkM(c.id),L=c.x.length,fs=L<70?28:L<160?24:L<300?21:19;
+function zkHTML(c,i){const m=zkM(c.id),L=c.x.length,fs=L<70?34:L<160?30:L<300?27:24;/*ZK-BIG*/
  const nv=zkNav(c);return `<span class="kind">${ZL[m]}</span>${nv.dots}<p class="zh">${c.h}</p><span class="frm">${c.n>=3&&c.n<=10?'تُقال '+ar(c.n)+' مرّات':c.n>1?'تُقال '+ar(c.n)+' مرّة':'تُقال مرّة'}</span>
  <div class="zx" style="font-size:${fs}px">${zkWords(c,m)}</div>
  ${c.f?`<p class="zf">${c.f}</p>`:''}<p class="zs">${c.s} · <b class="${c.g==='صحيح'?'ok':'mx'}">${c.g}</b></p>
@@ -2093,7 +2093,7 @@ function glossAll(root){if(!root)return;try{hgAll(root)}catch(e){}const w=docume
 function fitAll(){if(!feed)return;feed.querySelectorAll('.sl').forEach(sl=>{const inn=sl.querySelector('.in');if(!inn)return;
   sl.querySelectorAll('.zx,.dux,.tale,.gate,.mus').forEach(el=>{let fs=parseFloat(getComputedStyle(el).fontSize),n=0;
    const over=()=>el.scrollHeight>el.clientHeight+1||inn.scrollHeight>inn.clientHeight+1||inn.getBoundingClientRect().bottom>sl.getBoundingClientRect().bottom+1;
-   while(over()&&fs>12.5&&n++<40){fs-=.75;el.style.fontSize=fs+'px';if(fs<17)el.style.lineHeight='1.7'}});
+   const lo=el.classList.contains('zx')?20:12.5;/*ZK-BIG*/while(over()&&fs-.75>=lo&&n++<40){fs-=.75;el.style.fontSize=fs+'px';if(fs<17)el.style.lineHeight='1.7'}});
   let z=1;const ov=()=>inn.scrollHeight>inn.clientHeight+1||inn.getBoundingClientRect().bottom>sl.getBoundingClientRect().bottom+1;inn.style.zoom='';if(!/^(zk|tale|mus|dua|sum|tree|reel|gate|zmap|card)$/.test(sl.dataset.t||''))return;
   while(ov()&&z>.62){z-=.04;inn.style.zoom=z}})}
 addEventListener('resize',()=>{clearTimeout(fitAll.t);fitAll.t=setTimeout(fitAll,150)});
@@ -7251,6 +7251,38 @@ const rank=e=>BAGRANK(key(e));
 function srt(a){if(a.length<2)return;const r=a.map(rank);if(r.every((v,i)=>!i||r[i-1]<=v))return;const w=a[0].parentNode,anchor=a[a.length-1].nextSibling;a.map((e,i)=>[r[i],i,e]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).forEach(x=>w.insertBefore(x[2],anchor))}
 function fix(){const w=document.querySelector('#app .bags');if(w)srt([...w.children]);const L=[...document.querySelectorAll('#app .lrr[data-bag]')];if(L.length&&L.every(e=>e.parentNode===L[0].parentNode))srt(L)}
 const app=document.getElementById('app');if(app)new MutationObserver(fix).observe(app,{childList:true,subtree:true});fix();
+})();</script>
+<style>/*ZK-DIR*/
+.feed.zkh{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain}
+.feed.zkh>.sl{flex:0 0 100%;width:100%;min-width:100%}
+.feed.zkh .swipe svg{transform:rotate(-90deg)}
+.top .zdir{grid-column:3;grid-row:1}
+.top .tsh:not([hidden])~.zdir{display:none!important}
+.top .zdir svg{width:20px;height:20px}
+@media (max-height:740px){.sl[data-t=zk] .zh{font-size:20px!important;margin-top:2px}.sl[data-t=zk] .zf{font-size:13px;line-height:1.6;margin-top:4px}.sl[data-t=zk] .zs{margin-top:3px}.sl[data-t=zk] .znx2,.sl[data-t=zk] .znx{margin-top:5px}.sl[data-t=zk] .zc{width:76px;height:76px}.sl[data-t=zk] .zb{margin-top:6px}.sl[data-t=zk] .zprog{margin-top:6px}}
+.zx.zov{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent);padding-bottom:28px}
+</style>
+<script>/*ZK-DIR*/(function(){
+const K='hqZkDir',on=()=>localStorage.getItem(K)==='h';
+const IC={h:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>',
+v:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></svg>'};
+function btn(b){const h=on();b.innerHTML=h?IC.v:IC.h;b.setAttribute('aria-label',h?'اعرض الأذكار من الأعلى إلى الأسفل':'اعرض الأذكار جنبًا إلى جنب')}
+function apply(f){if(!f)return;const h=on();f.classList.toggle('zkh',h);
+ f.scrollBy=function(o){if(f.classList.contains('zkh')&&o&&typeof o==='object'&&o.top!=null&&o.left==null)o={left:(o.top<0?1:-1)*f.clientWidth,behavior:o.behavior};return Element.prototype.scrollBy.call(f,o)};
+ f.scrollTo=function(o){if(f.classList.contains('zkh')&&o&&typeof o==='object'&&o.top!=null&&o.left==null)o={left:-Math.round(o.top/(f.clientHeight||1))*f.clientWidth,behavior:o.behavior};return Element.prototype.scrollTo.call(f,o)}}
+const _fit=fitAll;fitAll=function(){const r=_fit.apply(this,arguments);try{document.querySelectorAll('#feed .zx').forEach(z=>z.classList.toggle('zov',z.scrollHeight>z.clientHeight+2&&z.scrollTop+z.clientHeight<z.scrollHeight-4))}catch(e){}return r};
+document.addEventListener('scroll',e=>{const z=e.target;if(z&&z.classList&&z.classList.contains('zx'))z.classList.toggle('zov',z.scrollTop+z.clientHeight<z.scrollHeight-4)},true);
+const _run=run;
+run=function(t,o){const r=_run.apply(this,arguments);
+ try{if(G&&G.t&&G.t.hisn){const f=document.getElementById('feed'),top=document.querySelector('#app .top');apply(f);
+  if(top&&!top.querySelector('.zdir')){const b=document.createElement('button');b.className='x zdir';btn(b);top.appendChild(b)}}}catch(e){}
+ return r};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.zdir');if(!b)return;e.stopPropagation();
+ const f=document.getElementById('feed');if(!f)return;const cur=G&&G.cur!=null?f.querySelector(`.sl[data-i="${G.cur}"]`):null;
+ localStorage.setItem(K,on()?'v':'h');apply(f);btn(b);
+ if(cur)cur.scrollIntoView({behavior:'instant',block:'start',inline:'start'});
+ if(typeof toast==='function')toast(on()?'صارت الأذكار جنبًا إلى جنب: اسحب يمينًا ويسارًا':'رجعت الأذكار من الأعلى إلى الأسفل');
+ if(typeof fitAll==='function')setTimeout(fitAll,120)},true);
 })();</script>
 </body>
 </html>
