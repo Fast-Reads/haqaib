@@ -7000,5 +7000,64 @@ html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .pzs .pzh{font-family:"Baloo B
 html[data-hqmf] .pzs .pzh{border:2px solid #1d1d1f;box-shadow:4px 4px 0 #f4878f}
 @media (max-height:780px){.pzs .pzh{font-size:16.5px!important;line-height:1.75!important;padding:8px 12px;margin:4px 0 10px}}
 html[data-hqst] .wc.hv{background:rgba(95,143,90,.5)!important;border-color:#8fcf8a!important;color:#f4f1ea!important}
-</style></body>
+</style><style>/*OPT-DESIGNS*/
+@counter-style hqabjad{system:fixed;symbols:"أ" "ب" "ج" "د" "هـ" "و" "ز" "ح";suffix:""}
+html{--o1:#e9b44c;--o2:#7fa98b;--o3:#c98a6b;--o4:#8b9cc4;--opp:#fffaf2;--oin:#2a241c;--olk:#2a241c;--ogd:#3f9a5e;--obd:#d4573f;--o1t:#2a241c;--o2t:#fff;--o3t:#fff;--o4t:#fff}
+html[data-hqfl]{--o1:#f0643a;--o2:#74cfdd;--o3:#f6c454;--o4:#9b8ad6;--opp:#fff;--oin:#36424e;--olk:#36424e;--o1t:#fff;--o2t:#1f3a44;--o3t:#36424e;--o4t:#fff}
+html[data-hqmf]{--o1:#f4878f;--o2:#5fc4dc;--o3:#f7c548;--o4:#b9a3e3;--opp:#fff;--oin:#1d1d1f;--olk:#1d1d1f;--o1t:#1d1d1f;--o2t:#1d1d1f;--o3t:#1d1d1f;--o4t:#1d1d1f}
+html[data-hqst]{--o1:#ef5a43;--o2:#c9a24a;--o3:#5f8f3e;--o4:#8fb3c9;--opp:#38393b;--oin:#f4f1ea;--olk:#f4f1ea;--ogd:#6fbf6a;--obd:#ff6b55;--o1t:#fff;--o2t:#2e2f31;--o3t:#fff;--o4t:#2e2f31}
+html[data-od] .opts{counter-reset:hqo}
+html[data-od] .op{counter-increment:hqo;position:relative;-webkit-tap-highlight-color:transparent}
+html[data-od] .op.ok,html[data-od] .op.bad{animation:none}
+@keyframes odpop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes odshk{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-1deg)}40%{transform:translateX(6px) rotate(1deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes odin{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes odstamp{0%{opacity:0;transform:translateY(-50%) scale(2.2) rotate(-18deg)}60%{opacity:1;transform:translateY(-50%) scale(.9) rotate(-10deg)}100%{opacity:1;transform:translateY(-50%) scale(1) rotate(-10deg)}}
+html[data-od] .sl .opts .op{animation:odin .45s cubic-bezier(.2,.8,.3,1.2) backwards}
+html[data-od] .sl .opts .op:nth-child(2){animation-delay:.07s}html[data-od] .sl .opts .op:nth-child(3){animation-delay:.14s}html[data-od] .sl .opts .op:nth-child(4){animation-delay:.21s}
+
+/* ===== أ: بطاقات بحرف ===== */
+html[data-od=a] .op{display:flex;align-items:center;gap:12px;text-align:start!important;min-height:60px;padding:10px 12px 10px 16px!important;border-radius:18px!important;background:var(--opp)!important;border:2px solid transparent!important;color:var(--oin)!important;box-shadow:0 6px 0 -1px rgba(0,0,0,.08),0 10px 22px -14px rgba(0,0,0,.4);font-weight:600!important}
+html[data-od=a] .op::before{content:counter(hqo,hqabjad);flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 19px "Noto Naskh Arabic",sans-serif;color:var(--o1t);background:var(--o1);transition:transform .25s}
+html[data-od=a] .op:nth-child(4n+2)::before{background:var(--o2);color:var(--o2t)}html[data-od=a] .op:nth-child(4n+3)::before{background:var(--o3);color:var(--o3t)}html[data-od=a] .op:nth-child(4n+4)::before{background:var(--o4);color:var(--o4t)}
+html[data-od=a] .opts.tf .op{justify-content:center;text-align:center!important}html[data-od=a] .opts.tf .op::before{content:none}
+html[data-od=a] .op:active{transform:translateY(3px);box-shadow:0 2px 0 -1px rgba(0,0,0,.08)}
+html[data-od=a] .op.pick{border-color:var(--o1)!important}
+html[data-od=a] .op.ok{background:var(--ogd)!important;border-color:var(--ogd)!important;color:#fff!important;animation:odpop .45s!important}
+html[data-od=a] .op.ok::before{content:"✓";background:#fff!important;color:var(--ogd)!important;transform:rotate(-8deg) scale(1.1)}
+html[data-od=a] .op.bad{background:var(--obd)!important;border-color:var(--obd)!important;color:#fff!important;animation:odshk .45s!important}
+html[data-od=a] .op.bad::before{content:"✕";background:#fff!important;color:var(--obd)!important}
+html[data-od=a] .op.dim{opacity:.45;transform:scale(.97);box-shadow:none}
+
+/* ===== ب: ألوان مكتّلة ===== */
+html[data-od=b] .op{min-height:62px;border-radius:20px!important;border:0!important;background:var(--o1)!important;color:var(--o1t)!important;font-weight:700!important;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 10px 20px -14px rgba(0,0,0,.5);padding:10px 18px 14px!important;}
+html[data-od=b] .op:nth-child(4n+2){background:var(--o2)!important;color:var(--o2t)!important}
+html[data-od=b] .op:nth-child(4n+3){background:var(--o3)!important;color:var(--o3t)!important}
+html[data-od=b] .op:nth-child(4n+4){background:var(--o4)!important;color:var(--o4t)!important}
+html[data-od=b] .op:active{transform:translateY(4px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+html[data-od=b] .op.pick{outline:3px solid var(--oin);outline-offset:3px}
+html[data-od=b] .op::after{content:"";position:absolute;inset-inline-start:14px;top:10px;width:16px;height:8px;border-radius:8px;background:rgba(255,255,255,.45);transform:rotate(-20deg)}
+html[data-od=b] .op.ok{background:var(--ogd)!important;color:#fff!important;animation:odpop .5s!important;padding-inline-end:52px!important}
+html[data-od=b] .op.ok::after{content:"✓";inset-inline-start:auto;inset-inline-end:12px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ogd);font:800 20px sans-serif;transform:none;animation:odpop .5s}
+html[data-od=b] .op.bad{background:var(--obd)!important;color:#fff!important;animation:odshk .45s!important}
+html[data-od=b] .op.bad::after{content:"✕";inset-inline-start:auto;inset-inline-end:12px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);color:var(--obd);font:800 16px sans-serif;transform:none}
+html[data-od=b] .op.dim{filter:grayscale(.85);opacity:.45;box-shadow:none}
+
+/* ===== ج: ملصقات مرسومة ===== */
+html[data-od=c] .op{min-height:58px;border-radius:14px!important;background:var(--opp)!important;border:2.5px solid var(--olk)!important;color:var(--oin)!important;font-weight:600!important;box-shadow:5px 5px 0 var(--o1);transform:rotate(-.8deg);transition:transform .15s,box-shadow .15s;padding:10px 46px 10px 16px!important}
+html[data-od=c] .op:nth-child(even){transform:rotate(.8deg);box-shadow:-5px 5px 0 var(--o2)}
+html[data-od=c] .op:nth-child(3){box-shadow:5px 5px 0 var(--o3)}html[data-od=c] .op:nth-child(4){box-shadow:-5px 5px 0 var(--o4)}
+html[data-od=c] .op::before{content:counter(hqo,hqabjad);position:absolute;inset-inline-start:-6px;top:50%;margin-top:-17px;width:34px;height:34px;display:grid;place-items:center;font:700 17px "Noto Naskh Arabic",sans-serif;color:var(--oin);background:var(--o3);border:2px solid var(--olk);border-radius:10px;transform:rotate(-8deg)}
+html[data-od=c] .op:nth-child(even)::before{transform:rotate(7deg);background:var(--o2)}
+html[data-od=c] .opts.tf .op{padding-inline:16px!important}html[data-od=c] .opts.tf .op::before{content:none}
+html[data-od=c] .op:active{transform:translate(3px,3px) rotate(0);box-shadow:1px 1px 0 var(--o1)}
+html[data-od=c] .op.pick{background:var(--o3)!important;color:#1d1d1f!important}
+html[data-od=c] .op.ok{background:color-mix(in srgb,var(--ogd) 16%,var(--opp))!important;border-color:var(--ogd)!important;color:var(--oin)!important;box-shadow:5px 5px 0 var(--ogd)!important;transform:rotate(0)}
+html[data-od=c] .op.ok::after{content:"صح ✓";position:absolute;inset-inline-end:8px;top:50%;padding:2px 10px;border:2.5px solid var(--ogd);border-radius:8px;color:var(--ogd);font:800 15px "Noto Naskh Arabic",sans-serif;background:var(--opp);animation:odstamp .45s both}
+html[data-od=c] .op.bad{border-color:var(--obd)!important;box-shadow:5px 5px 0 var(--obd)!important;animation:odshk .45s!important;text-decoration:line-through 3px var(--obd);background:color-mix(in srgb,var(--obd) 14%,var(--opp))!important}
+html[data-od=c] .op.dim{opacity:.4;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){html[data-od] .op,html[data-od] .op::before,html[data-od] .op::after{animation:none!important}}
+</style>
+<script>/*OPT-DESIGNS*/(function(){try{const v=new URLSearchParams(location.search).get('od')||localStorage.getItem('hqOd');if(v&&/^[abc]$/.test(v))document.documentElement.dataset.od=v}catch(e){}})();</script>
+</body>
 </html>
