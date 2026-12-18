@@ -5118,7 +5118,7 @@ function bags(){const dm=DEMO(),L=LONG(),out=[];
   const it=b.titles.filter(t=>!t.list).map(t=>({k:b.id+'/'+t.id,n:t.name,d:dm?(FULL()||hsh(b.id+t.id)%100<62||out.length<1):isDone(b,t)}));
   L.filter(x=>x[3]===b.id).forEach(x=>it.push({k:'long/'+x[0],n:x[1],long:x[0],d:dm?(FULL()||hsh(x[0])%100<70):!!lj(x[2]).done}));
   if(dm&&out.length<2)it.forEach(x=>x.d=true);const d=it.filter(x=>x.d).length;out.push({b,i,id:b.id,name:b.name,color:PAL[out.length%PAL.length],it,d,n:it.length,full:d===it.length})});
- return out}
+ return window.BAGRANK?out.sort((x,y)=>BAGRANK(x.id)-BAGRANK(y.id)):out}
 const learned=B=>B.reduce((a,x)=>a+x.d,0);
 const total=B=>B.reduce((a,x)=>a+x.n,0);
 /* ألقاب المسافر */
@@ -7197,6 +7197,15 @@ let q=new Set(),pend=false;
 function flush(){pend=false;const a=[...q];q.clear();for(const r of a)if(r.isConnected&&!a.some(o=>o!==r&&o.contains(r)))run(r)}
 new MutationObserver(ms=>{for(const m of ms)for(const x of m.addedNodes){if(x.nodeType===1)q.add(x);else if(x.nodeType===3&&x.parentNode)q.add(x.parentNode)}if(q.size&&!pend){pend=true;requestAnimationFrame(flush)}}).observe(document.documentElement,{childList:true,subtree:true});
 const go=()=>run(document.body);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();
+})();</script>
+<script>/*BAG-ORDER*/(function(){
+const ORD=['b7','b5','sura','nabi','b13','b9','last','b2','b14','b10'];const GRP={b1:'nabi',bs:'nabi',b6:'nabi',b4:'sura',b12:'sura',b11:'sura',b15:'sura',b3:'last',b8:'last'};
+window.BAGRANK=id=>{const k=ORD.indexOf(GRP[id]||id);return k<0?ORD.length-1.5:k};
+const key=e=>e.hasAttribute('data-nabi')?'nabi':e.hasAttribute('data-laststop')?'last':e.hasAttribute('data-sura')?'sura':(e.dataset.bag!=null&&typeof BAGS!=='undefined'&&BAGS[+e.dataset.bag]?BAGS[+e.dataset.bag].id:'?');
+const rank=e=>BAGRANK(key(e));
+function srt(a){if(a.length<2)return;const r=a.map(rank);if(r.every((v,i)=>!i||r[i-1]<=v))return;const w=a[0].parentNode,anchor=a[a.length-1].nextSibling;a.map((e,i)=>[r[i],i,e]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).forEach(x=>w.insertBefore(x[2],anchor))}
+function fix(){const w=document.querySelector('#app .bags');if(w)srt([...w.children]);const L=[...document.querySelectorAll('#app .lrr[data-bag]')];if(L.length&&L.every(e=>e.parentNode===L[0].parentNode))srt(L)}
+const app=document.getElementById('app');if(app)new MutationObserver(fix).observe(app,{childList:true,subtree:true});fix();
 })();</script>
 </body>
 </html>
