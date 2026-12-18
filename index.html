@@ -7285,5 +7285,26 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(typeof toast==='function')toast(on()?'صارت الأذكار جنبًا إلى جنب: اسحب يمينًا ويسارًا':'رجعت الأذكار من الأعلى إلى الأسفل');
  if(typeof fitAll==='function')setTimeout(fitAll,120)},true);
 })();</script>
+<style>/*ZK-SHOW*/
+.sl[data-t="zk"] .in>.kind{display:none}
+.sl[data-t="zk"] .frm{display:none}
+.sl[data-t="zk"] .zprog{margin-top:2px}
+.sl[data-t="zk"] .zh{font-size:21px!important;margin-top:4px}
+.sl[data-t="zk"] .zx{line-height:1.85;margin-top:8px}
+.sl[data-t="zk"] .zx.zq{line-height:2.05}
+</style>
+<script>/*ZK-SHOW*/(function(){
+/* طمأنينة: النصّ ظاهر دائمًا (لا إخفاء للكلمات)، والذكر يأخذ أكبر خطّ تتّسع له البطاقة */
+zkM=function(){return 0};
+const MAX=40,MIN=20;
+function grow(z){if(!z.isConnected||!z.clientHeight)return;
+ const ok=()=>z.scrollHeight<=z.clientHeight+1&&z.scrollWidth<=z.clientWidth+1;
+ let lo=MIN,hi=MAX;z.style.fontSize=lo+'px';if(!ok())return;
+ while(hi-lo>.5){const mid=(lo+hi)/2;z.style.fontSize=mid+'px';if(ok())lo=mid;else hi=mid}
+ z.style.fontSize=Math.floor(lo*2)/2+'px'}
+const _f=fitAll;fitAll=function(){const r=_f.apply(this,arguments);
+ try{document.querySelectorAll('#feed .sl[data-t="zk"] .zx').forEach(z=>{grow(z);z.classList.toggle('zov',z.scrollHeight>z.clientHeight+2&&z.scrollTop+z.clientHeight<z.scrollHeight-4)})}catch(e){}
+ return r};
+})();</script>
 </body>
 </html>
