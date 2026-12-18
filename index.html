@@ -7058,7 +7058,7 @@ html[data-hqst] .slp .slc button.on{background:#f4f1ea;color:#2e2f31}
 </style>
 <script>/*SALAT*/(function(){
 /* مواقيت الصلاة: رابطة العالم الإسلامي (الفجر ١٨°، العشاء ١٧°)، والعصر شافعي،
-   كما يحسبها تطبيق «أوائل» لمدن لبنان (al-awail.com). التقريب: الصلوات إلى الدقيقة التالية، والشروق إلى السابقة.
+   والتقريب إلى أقرب دقيقة (/*SALAT-ROUND*/: كان سابقًا إلى الدقيقة التالية فتأخّرت أكثر الأوقات دقيقة).
    يُحسب على الجهاز، ويُعرض بتوقيت الهاتف (فيدخل التوقيت الصيفيّ تلقائيًّا). */
 const D=Math.PI/180,KEY='hqSalat',MEK='hqSalatMe';
 const CITIES=[['بيروت',33.8719444,35.5097222],['طرابلس',34.4333333,35.85],['صيدا',33.5631,35.3689],['صور',33.2705,35.2038],['النبطية',33.3779,35.4839],['زحلة',33.8463,35.902],['بعلبك',34.0047,36.211],['جبيل',34.1211,35.6481],['حلبا',34.5428,36.0797]];
@@ -7072,10 +7072,10 @@ function sun(jd){const T=(jd-2451545)/36525,L0=(280.46646+T*(36000.76983+.000303
 /* دقائق بعد منتصف ليل UTC لذلك التاريخ */
 function calc(y,m,d,lat,lng){const J0=jdOf(y,m,d);
  const ha=(alt,s)=>{const c=(Math.sin(alt*D)-Math.sin(s.decl*D)*Math.sin(lat*D))/(Math.cos(s.decl*D)*Math.cos(lat*D));return c>1||c<-1?NaN:Math.acos(c)/D/15};
- const noon=s=>12-lng/15-s.eqt/60,ev=(f,g)=>{let h=g;for(let i=0;i<4;i++)h=f(sun(J0+h/24));return h},sf=sun(J0+(21.37-lng/15)/24);
- const r={fajr:noon(sf)-ha(-18,sf),sunrise:ev(s=>noon(s)-ha(-.833,s),4),dhuhr:ev(s=>noon(s),10),
+ const noon=s=>12-lng/15-s.eqt/60,ev=(f,g)=>{let h=g;for(let i=0;i<5;i++)h=f(sun(J0+h/24));return h};
+ const r={fajr:ev(s=>noon(s)-ha(-18,s),3),sunrise:ev(s=>noon(s)-ha(-.833,s),4),dhuhr:ev(s=>noon(s),10),
   asr:ev(s=>noon(s)+ha(Math.atan(1/(1+Math.tan(Math.abs(lat-s.decl)*D)))/D,s),13),maghrib:ev(s=>noon(s)+ha(-.833,s),15),isha:ev(s=>noon(s)+ha(-17,s),17)};
- for(const k in r)r[k]=k==='sunrise'?Math.floor(r[k]*60):Math.ceil(r[k]*60);return r}
+ for(const k in r)r[k]=Math.round(r[k]*60);return r}
 function place(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&isFinite(o.lat)&&isFinite(o.lng))return o}catch(e){}return{n:'بيروت',lat:CITIES[0][1],lng:CITIES[0][2]}}
 function me(){try{const o=JSON.parse(localStorage.getItem(MEK)||'null');if(o&&isFinite(o.lat)&&isFinite(o.lng))return o}catch(e){}const p=place();return p.gps?p:null}
 function day(dt,p){const r=calc(dt.getFullYear(),dt.getMonth()+1,dt.getDate(),p.lat,p.lng),u=Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate()),o={};for(const k in r)o[k]=isNaN(r[k])?null:new Date(u+r[k]*60000);return o}
