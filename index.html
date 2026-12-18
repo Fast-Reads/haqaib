@@ -6962,55 +6962,34 @@ html[data-hqfl]{--rp:#fff;--rq:#fde7df;--rl:rgba(54,66,78,.12);--rf1:#f0643a;--r
 html[data-hqmf]{--rp:#fff;--rq:#ffe2e5;--rl:rgba(29,29,31,.14);--rf1:#f4878f;--rf2:#fff;--rf3:#f7c548;--rk:#1d1d1f}
 html[data-hqst]{--rp:#38393b;--rq:rgba(239,90,67,.18);--rl:rgba(244,241,234,.12);--rf1:#ef5a43;--rf2:#2e2f31;--rf3:#c9a24a;--rk:#f4f1ea}
 @keyframes rdup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes rdno{from{opacity:0;transform:translateY(16px) rotate(0)}}
 
-/* A: book page */
-html[data-rd=a] .sl[data-t=reel] .lines{display:block;flex:0 1 auto;margin:auto 0;text-align:start;background:var(--rp) repeating-linear-gradient(transparent 0 41px,var(--rl) 41px 42px);background-position:0 22px;border-radius:6px 22px 22px 6px;padding:26px 24px 22px;box-shadow:0 1px 0 var(--rl),0 18px 40px -22px rgba(0,0,0,.35);position:relative}
-html[data-rd=a] .sl[data-t=reel] .lines:before{content:"";position:absolute;inset:8px 8px auto auto;width:34px;height:34px;border-top:3px solid var(--rf1);border-right:3px solid var(--rf1);border-radius:0 14px 0 0;opacity:.8}
-html[data-rd=a] .sl[data-t=reel] .ln{display:inline;font-size:20px;line-height:42px;font-weight:500;text-wrap:wrap}
-html[data-rd=a] .sl[data-t=reel] .ln.s:not(.qt):not(.sm):after{content:" "}
-html[data-rd=a] .sl[data-t=reel] .ln:first-child{font-weight:700;color:var(--ac)}
-html[data-rd=a] .sl[data-t=reel] .ln.qt,html[data-rd=a] .sl[data-t=reel] .ln.sm{display:block;line-height:1.8}
-html[data-rd=a] .sl[data-t=reel] .ln.qt{margin:16px 0 4px;padding:14px 16px 12px;background:var(--rq);border-radius:16px;text-align:center;font-size:20px}
-html[data-rd=a] .sl[data-t=reel] .ln.qt:before{content:"❝";position:static;display:block;height:auto;background:none;font-size:30px;line-height:1;color:var(--rf1)}
-html[data-rd=a] .sl[data-t=reel] .ln.qt:after{display:none}
-html[data-rd=a] .sl[data-t=reel] .ln.sm{margin-top:14px;font-size:17px;opacity:.8;text-align:center}
-html[data-rd=a] .sl[data-t=reel] .kind{align-self:center;font-size:15px;padding:4px 18px}
 
-/* B: note cards */
-html[data-rd=b] .sl[data-t=reel] .lines{align-items:stretch;gap:12px;padding:0 4px}
-html[data-rd=b] .sl[data-t=reel] .ln{font-size:19px;line-height:1.75;font-weight:600;text-align:start;background:var(--rp);border-radius:18px;padding:11px 16px;box-shadow:0 10px 24px -16px rgba(0,0,0,.45);max-width:88%}
-html[data-rd=b] .sl[data-t=reel] .ln:nth-child(odd){align-self:flex-start;transform:rotate(-1deg)}
-html[data-rd=b] .sl[data-t=reel] .ln:nth-child(even){align-self:flex-end;transform:rotate(1deg)}
-html[data-rd=b] .sl[data-t=reel] .ln:first-child{background:var(--rf1);color:#fff}
-html[data-rd=b] .sl[data-t=reel] .ln.qt{align-self:center;max-width:100%;transform:none;background:var(--rq);text-align:center;font-size:19px;border:2px dashed var(--rf1)}
-html[data-rd=b] .sl[data-t=reel] .ln.qt:before,html[data-rd=b] .sl[data-t=reel] .ln.qt:after{display:none}
-html[data-rd=b] .sl[data-t=reel] .ln.sm{align-self:center;transform:none;background:none;box-shadow:none;font-size:17px;text-align:center;padding:4px 10px;border-bottom:3px solid var(--rf3);border-radius:0}
-html[data-rd=b] .sl[data-t=reel].rdin .ln{animation:rdno .5s cubic-bezier(.2,.8,.3,1.2) both}
-html[data-rd=b] .sl[data-t=reel].rdin .ln:nth-child(2){animation-delay:.12s}
-html[data-rd=b] .sl[data-t=reel].rdin .ln:nth-child(3){animation-delay:.24s}
-html[data-rd=b] .sl[data-t=reel].rdin .ln:nth-child(4){animation-delay:.36s}
-html[data-rd=b] .sl[data-t=reel].rdin .ln:nth-child(5){animation-delay:.48s}
-html[data-rd=b] .sl[data-t=reel].rdin .ln:nth-child(n+6){animation-delay:.6s}
 
 /* C: drawn scene */
-html[data-rd=c] .sl[data-t=reel] .rsc{display:block;align-self:stretch;height:118px;margin:4px 0 0;border-radius:24px;background:var(--rp);color:var(--rk);padding:14px;box-shadow:0 14px 30px -22px rgba(0,0,0,.5)}
-html[data-rd=c] .sl[data-t=reel] .rsc svg{width:100%;height:100%}
-html[data-rd=c] .sl[data-t=reel].rdin .rsc svg{animation:rdup .7s cubic-bezier(.2,.8,.3,1.3) both}
-html[data-rd=c] .sl[data-t=reel] .kind{margin-top:-14px;align-self:center;background:var(--rf1);color:#fff;border:0;font-size:15px;padding:5px 18px;position:relative;z-index:1}
-html[data-rd=c] .sl[data-t=reel] .kind{color:#fff!important}
-html[data-rd=c] .sl[data-t=reel] .kind:before,html[data-rd=c] .sl[data-t=reel] .kind:after{display:none!important}
-html[data-rd=c] .sl[data-t=reel] .rsc{margin-top:auto!important}
-html[data-rd=c] .sl[data-t=reel] .lines{flex:0 1 auto;margin-bottom:auto;justify-content:flex-start;align-items:stretch;text-align:start;gap:10px;padding:16px 6px 0}
-html[data-rd=c] .sl[data-t=reel] .ln{font-size:19px;line-height:1.8;font-weight:500}
-html[data-rd=c] .sl[data-t=reel] .ln:first-child{font-size:25px;font-weight:700;line-height:1.6;margin-bottom:4px}
-html[data-rd=c] .sl[data-t=reel] .ln.qt{text-align:center;background:var(--rq);border-radius:18px;padding:14px;margin-top:8px;font-size:20px}
-html[data-rd=c] .sl[data-t=reel] .ln.qt:before,html[data-rd=c] .sl[data-t=reel] .ln.qt:after{display:none}
-html[data-rd=c] .sl[data-t=reel] .ln.sm{font-size:17px;color:var(--ac);font-weight:700}
-html[data-rd=c] .sl[data-t=reel].rdin .ln{animation:rdup .5s ease both}
-html[data-rd=c] .sl[data-t=reel].rdin .ln:nth-child(2){animation-delay:.1s}
-html[data-rd=c] .sl[data-t=reel].rdin .ln:nth-child(3){animation-delay:.2s}
-html[data-rd=c] .sl[data-t=reel].rdin .ln:nth-child(n+4){animation-delay:.3s}
-@media (prefers-reduced-motion:reduce){html[data-rd] .sl[data-t=reel] .ln,html[data-rd] .sl[data-t=reel] .rsc svg{animation:none!important}}
+html .sl[data-t=reel] .rsc{display:block;align-self:stretch;height:118px;margin:4px 0 0;border-radius:24px;background:var(--rp);color:var(--rk);padding:14px;box-shadow:0 14px 30px -22px rgba(0,0,0,.5)}
+html .sl[data-t=reel] .rsc svg{width:100%;height:100%}
+html .sl[data-t=reel].rdin .rsc svg{animation:rdup .7s cubic-bezier(.2,.8,.3,1.3) both}
+html .sl[data-t=reel] .kind{margin-top:-14px;align-self:center;background:var(--rf1);color:#fff;border:0;font-size:15px;padding:5px 18px;position:relative;z-index:1}
+html .sl[data-t=reel] .kind{color:#fff!important}
+html .sl[data-t=reel] .kind:before,html .sl[data-t=reel] .kind:after{display:none!important}
+html .sl[data-t=reel] .rsc{margin-top:auto!important}
+html .sl[data-t=reel] .lines{flex:0 1 auto;margin-bottom:auto;justify-content:flex-start;align-items:stretch;text-align:start;gap:10px;padding:16px 6px 0}
+html .sl[data-t=reel] .ln{font-size:19px;line-height:1.8;font-weight:500}
+html .sl[data-t=reel] .ln:first-child{font-size:25px;font-weight:700;line-height:1.6;margin-bottom:4px}
+html .sl[data-t=reel] .ln.qt{text-align:center;background:var(--rq);border-radius:18px;padding:14px;margin-top:8px;font-size:20px}
+html .sl[data-t=reel] .ln.qt:before,html .sl[data-t=reel] .ln.qt:after{display:none}
+html .sl[data-t=reel] .ln.sm{font-size:17px;color:var(--ac);font-weight:700}
+html .sl[data-t=reel].rdin .ln{animation:rdup .5s ease both}
+html .sl[data-t=reel].rdin .ln:nth-child(2){animation-delay:.1s}
+html .sl[data-t=reel].rdin .ln:nth-child(3){animation-delay:.2s}
+html .sl[data-t=reel].rdin .ln:nth-child(n+4){animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){html .sl[data-t=reel] .ln,html .sl[data-t=reel] .rsc svg{animation:none!important}}
+html .sl[data-t=reel]:has(.ln:nth-child(6)) .rsc{height:88px;padding:10px}
+html .sl[data-t=reel]:has(.ln:nth-child(6)) .ln:first-child{font-size:22px}
+@media (max-height:760px){html .sl[data-t=reel] .rsc{height:92px;padding:10px}html .sl[data-t=reel]:has(.ln:nth-child(6)) .rsc{height:72px;padding:8px}html .sl[data-t=reel] .lines{padding-top:10px;gap:6px}}
+html .sl[data-t=reel] .ln.qt:first-child{font-size:20px!important;font-weight:inherit;line-height:1.8;margin-bottom:0}
+html .sl[data-t=reel]:has(.ln.qt:nth-child(3)) .rsc{display:none}
+html .sl[data-t=reel]:has(.ln.qt:nth-child(3)) .kind{margin-top:auto}
+html .sl[data-t=reel]:has(.ln.qt:nth-child(3)) .lines{gap:8px}html .sl[data-t=reel]:has(.ln.qt:nth-child(3)) .ln.qt{margin-top:0;padding:10px 12px}
 </style></body>
 </html>
