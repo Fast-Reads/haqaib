@@ -2715,7 +2715,7 @@ addEventListener('popstate',()=>{if(skip){skip=false;return}const f=act();if(f){
 document.addEventListener('click',()=>setTimeout(sync,60));
 document.addEventListener('keyup',()=>setTimeout(sync,60));
 window.SYSBACK={sync};setTimeout(sync,300);
-})();</script> <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+})();</script> <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))</script>
 <script>/*SEERAH-HIJRA*/(function(){
 /* طريق الهجرة: من «الرحيق المختوم» (تجربة)
    كلّ محطّة شاشة: خريطةٌ صغيرة تتقدّم عليها القافلة، وتاريخٌ يتقدّم معها، ووقفاتُ «توقّع»، وتذكاراتٌ تُجمع في «حقيبة الهجرة».
@@ -7000,5 +7000,12 @@ html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .pzs .pzh{font-family:"Baloo B
 html[data-hqmf] .pzs .pzh{border:2px solid #1d1d1f;box-shadow:4px 4px 0 #f4878f}
 @media (max-height:780px){.pzs .pzh{font-size:16.5px!important;line-height:1.75!important;padding:8px 12px;margin:4px 0 10px}}
 html[data-hqst] .wc.hv{background:rgba(95,143,90,.5)!important;border-color:#8fcf8a!important;color:#f4f1ea!important}
-</style></body>
+</style><style>/*TITLE-HIER*/
+.hfsu .hfsn{font-size:35px!important;font-weight:800!important;line-height:1.25!important;margin:0 0 4px!important}
+.hfsu .hfsm{font-size:12.5px!important;font-weight:400!important;opacity:.72;margin:0 0 18px!important}
+.ti h3{font-size:20px!important;font-weight:800!important;line-height:1.35!important;margin:0!important}
+.ti p{font-size:12.5px!important;font-weight:400!important;opacity:.8;margin-top:4px!important;line-height:1.6!important}
+html[data-hqfl] .hfsu .hfsn{color:var(--fo,#f0643a)!important}
+</style>
+</body>
 </html>
