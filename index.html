@@ -7138,7 +7138,7 @@ const SVS={sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const RIC={fajr:'hz',sunrise:'sun',dhuhr:'sun',asr:'sun',maghrib:'hz',isha:'moon'};
 const hms=(ms,s)=>{const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return A(String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+(s?':'+String(x).padStart(2,'0'):''))};
 const clk=d=>{let h=d.getHours(),ap=h<12?'ص':'م';h=h%12||12;return A(h+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'))+' '+ap};
-function night(dt,p){const t=day(dt,p),nx=new Date(dt);nx.setDate(nx.getDate()+1);const f=day(nx,p).fajr;if(!t.maghrib||!f)return{};const L=f-t.maghrib,R=x=>new Date(Math.round(x/60000)*60000);
+function night(dt,p){const t=day(dt,p),nx=new Date(dt);nx.setDate(nx.getDate()+1);const f=day(nx,p).fajr;if(!t.maghrib||!f)return{};const L=f-t.maghrib,R=x=>new Date(Math.ceil(x/60000-1e-9)*60000);
  return{mid:R(+t.maghrib+L/2),third:R(+t.maghrib+L*2/3)}}
 /* الصلاة السابقة والقادمة الآن (للعدّاد والشريط) */
 function span(p){const now=new Date(),y=new Date(now);y.setDate(y.getDate()-1);const tm=new Date(now);tm.setDate(tm.getDate()+1);
@@ -7170,7 +7170,7 @@ function page(msg){const p=place(),now=new Date(),dt=new Date(now);dt.setDate(dt
  <ul class="s2l">${rows}</ul>
  <div class="s2f"><span>منتصف الليل <b>${hm(ng.mid)}</b></span><span>الثلث الأخير <b>${hm(ng.third)}</b></span></div>
  <p class="slw" id="s2place">المكان</p>${msg&&msg.t?`<p class="slmg">${msg.t}</p>`:''}<div class="slc">${(m=>m?`<button data-slme class="${p.gps?'on':''}">موقعي المحفوظ</button>`:'')(me())}<button class="gps" data-slgps>${msg&&msg.busy?'جارٍ تحديد موقعك…':me()?'حدّث موقعي':'حسب موقعي'}</button>${CITIES.map((c,i)=>`<button data-slc="${i}" class="${!p.gps&&p.n===c[0]?'on':''}">${c[0]}</button>`).join('')}</div>
- <p class="slm">الحساب على طريقة رابطة العالم الإسلامي، والعصر على المذهب الشافعي، وهي الطريقة التي يعتمدها تطبيق «أوائل» لمدن لبنان. منتصف الليل والثلث الأخير محسوبان من المغرب إلى فجر اليوم التالي. الأوقات بتوقيت هاتفك.</p></section>`;
+ <p class="slm">الحساب على طريقة رابطة العالم الإسلامي، والعصر على المذهب الشافعي، وهي الطريقة التي يعتمدها تطبيق «أوائل» لمدن لبنان. منتصف الليل والثلث الأخير محسوبان من المغرب إلى فجر اليوم التالي، مقرّبَين إلى الدقيقة التالية كما في «أوائل». الأوقات بتوقيت هاتفك.</p></section>`;
  if(!msg||!msg.keep)window.scrollTo(0,0);tick()}
 setInterval(()=>{if(!document.hidden)tick()},1000);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sld],[data-slpick]');if(!b)return;e.stopPropagation();
