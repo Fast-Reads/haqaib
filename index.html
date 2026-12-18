@@ -1791,7 +1791,7 @@ function wdFb(g,w){const r=Array(w.length).fill('n'),c={};[...w].forEach((ch,i)=
 function wdStart(){S.wd=S.wd||{};let k,daily=S.wd.d!==ldate();
  if(daily){k=rng('wd'+ldate())()*WD.length|0;S.wd.d=ldate();S.wd.k=k;save()}else{do{k=Math.random()*WD.length|0}while(k===S.wd.last&&WD.length>1)}S.wd.last=k;
  PZ.w=WD[k];PZ.g=[];PZ.cur='';PZ.hint=1;PZ.rv=new Set([0]);PZ.daily=daily;
- pzlShell(PZ.bi,PZ.z,`${daily?'<b>كلمة اليوم</b> — ':''}كلمةٌ من حديثٍ نبويّ${WDT[PZ.w[0]]?` في <b>${WDT[PZ.w[0]]}</b>`:''}، من ${ar(PZ.w[0].length)} أحرف. أوّل حرفٍ ظاهر، وكلّ محاولةٍ خاطئة تكشف لك حرفًا جديدًا. <span class="wleg"><i class="y"></i>في مكانه <i class="m"></i>في الكلمة <i class="n"></i>ليس فيها</span>`,'<div class="wdh" id="wdh"><p class="wdcl">'+PZ.w[1]+'<small>'+PZ.w[2]+'</small></p></div><div class="wdg" id="wdg"></div><div class="wkb" id="wkb"></div>');wdDraw()}
+ pzlShell(PZ.bi,PZ.z,`${daily?'<b>كلمة اليوم</b> — ':''}كلمةٌ من حديثٍ نبويّ${WDT[PZ.w[0]]?` في <b>${WDT[PZ.w[0]]}</b>`:''}، من ${ar(PZ.w[0].length)} أحرف. أوّل حرفٍ ظاهر، وما أصبتَ مكانه يبقى ثابتًا، وكلّ محاولةٍ خاطئة تكشف لك حرفًا جديدًا حتى يبقى حرفان. <span class="wleg"><i class="y"></i>في مكانه <i class="m"></i>في الكلمة <i class="n"></i>ليس فيها</span>`,'<div class="wdh" id="wdh"><p class="wdcl">'+PZ.w[1]+'<small>'+PZ.w[2]+'</small></p></div><div class="wdg" id="wdg"></div><div class="wkb" id="wkb"></div>');wdDraw()}
 function wdDraw(){const w=PZ.w[0],L=w.length;let html='';
  for(let r=0;r<6;r++){const g=PZ.g[r],fb=g?wdFb(g,w):null,live=r===PZ.g.length&&!PZ.done,cur=live?wdComp(PZ.cur):'';
   html+=`<div class="wr" style="--n:${L}">`+Array.from({length:L},(_,i)=>`<span class="wc ${fb?fb[i]:''}${live&&PZ.rv.has(i)?' hv':cur[i]?' f':''}">${g?g[i]:(cur[i]||'')}</span>`).join('')+`</div>`}
@@ -1806,7 +1806,7 @@ function wdDel(){if(PZ.done)return;PZ.cur=PZ.cur.slice(0,-1);wdDraw()}
 function wdHint(){PZ.hint=1;document.getElementById('wdh').innerHTML=`<p class="wdcl">${PZ.w[1]}<small>${PZ.w[2]}</small></p>`}
 function wdGo(){const w=PZ.w[0];if(PZ.done)return;if(PZ.cur.length<wdNeed()){const r=document.querySelectorAll('.wr')[PZ.g.length];r.classList.remove('bad');void r.offsetWidth;r.classList.add('bad');return}
  const gs=wdComp(PZ.cur).join('');PZ.g.push(gs);const win=gs===w;PZ.cur='';if(win||PZ.g.length>=6)PZ.done=1;
- else{const hid=[...w].map((_,i)=>i).filter(i=>!PZ.rv.has(i));if(hid.length>2)PZ.rv.add(hid[Math.random()*hid.length|0])}wdDraw();
+ else{wdFb(gs,w).forEach((x,i)=>{if(x==='y')PZ.rv.add(i)});const hid=[...w].map((_,i)=>i).filter(i=>!PZ.rv.has(i));if(hid.length>2)PZ.rv.add(hid[Math.random()*hid.length|0])}wdDraw();
  if(PZ.done){document.getElementById('wkb').remove();document.getElementById('wdh').innerHTML='';
   pzlEnd(`<h3>${win?(PZ.g.length<=2?'ما شاء الله!':'عرفتَها'):'الكلمة كانت: '+w}</h3><p>${win?'في '+cnt(PZ.g.length,['محاولةٍ واحدة','محاولتين','محاولات','محاولة']):'وهذا حديثها:'}</p><blockquote class="pzq">${PZ.w[1].replace('ـــ',`<b class="wdw">${w}</b>`)}</blockquote><small class="pzs2">${PZ.w[2]}</small>`,win?PZ.g.length+(PZ.hint?.5:0):null,`${PZ.daily?'كلمة اليوم · ':''}${win?ar(PZ.g.length):'✗'}/٦${win&&!PZ.hint?' · بلا تلميح':''}\n\n`+PZ.g.map(g=>wdFb(g,w).map(x=>x==='y'?'🟩':x==='m'?'🟨':'⬛').join('')).join('\n'))}}
 /* ===== الروابط (Connections) ===== */
@@ -6998,5 +6998,6 @@ html .sl[data-t=reel]:has(.ln.qt:nth-child(3)) .lines{gap:8px}html .sl[data-t=re
 html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .pzs .pzh{font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic",sans-serif!important}
 html[data-hqmf] .pzs .pzh{border:2px solid #1d1d1f;box-shadow:4px 4px 0 #f4878f}
 @media (max-height:780px){.pzs .pzh{font-size:16.5px!important;line-height:1.75!important;padding:8px 12px;margin:4px 0 10px}}
+html[data-hqst] .wc.hv{background:rgba(95,143,90,.5)!important;border-color:#8fcf8a!important;color:#f4f1ea!important}
 </style></body>
 </html>
