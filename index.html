@@ -7371,7 +7371,8 @@ const iB=()=>BAGS.findIndex(b=>b.id==='b17');
 if(iB()<0)return;
 const T='رحلات',TC='#e0603f';
 /* «رحلات» مقفلة حتّى يجتاز المسافر الامتحان الكامل. عند النجاح: localStorage.hqRihlatOpen='1' */
-const OPEN=()=>{try{return localStorage.getItem('hqRihlatOpen')==='1'}catch(e){return false}};
+const LOCK_ON=false;/* القفل جاهز، ويُشغَّل حين يُبنى الامتحان: اجعلها true */
+const OPEN=()=>{if(!LOCK_ON)return true;try{return localStorage.getItem('hqRihlatOpen')==='1'}catch(e){return false}};
 const LOCK='<svg class="rlk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><circle cx="12" cy="15.2" r="1.3"/></svg>';
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const cnt=(n,one,two,pl,sg)=>n===1?one:n===2?two:(n%100>=3&&n%100<=10)?ar(n)+' '+pl:ar(n)+' '+sg;
@@ -7390,7 +7391,7 @@ function patchHome(sec){const g=sec.querySelector('.bags');if(!g||g.dataset.rh)r
  const a=g.querySelector(`[data-bag="${iB()}"]`);if(!a)return;
  a.removeAttribute('data-bag');a.setAttribute('data-rihlat','');a.setAttribute('aria-label',T);a.style.setProperty('--c',TC);
  const n=a.querySelector('.bn');if(n)n.textContent=T;
- let s=a.querySelector('.bsub');if(!s){s=document.createElement('small');s.className='bsub';a.appendChild(s)}s.innerHTML=OPEN()?'':LOCK+' مقفلة';a.classList.toggle('rlkh',!OPEN())}
+ let s=a.querySelector('.bsub');if(!s){s=document.createElement('small');s.className='bsub';a.appendChild(s)}s.innerHTML=OPEN()?line(iB()):LOCK+' مقفلة';a.classList.toggle('rlkh',!OPEN())}
 function patchBag(sec){const h=sec.querySelector('h2.bn'),x=sec.querySelector('.bar .x[data-home]');if(!h||!x)return;
  if(h.textContent.trim()!==BAGS[iB()].name)return;
  x.removeAttribute('data-home');x.setAttribute('data-rihlat','');x.setAttribute('aria-label','رجوع إلى «'+T+'»')}
