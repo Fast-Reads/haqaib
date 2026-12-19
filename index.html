@@ -1977,7 +1977,7 @@ function musHTML(c,i){const ti=G.t.cards.filter(x=>x.t==='mus'),k=ti.indexOf(c);
  return `<span class="kind">${ar(k+1)} / ${ar(ti.length)}</span><div class="mus" style="font-size:25px">${c.top?`<h2 class="mut">${c.top}</h2><p class="mum">${c.meta||''}</p>`:''}<h3 class="muh">${c.h}<small>${c.sub||''}</small></h3><div class="mup">${c.bas?`<p class="mub">${c.bas}</p>`:''}<p class="muv">${c.v.map(x=>`<span class="mv">${x[1]}</span> <span class="mn">﴿${x[0]}﴾</span>`).join(' ')}</p></div>${c.top?'<p class="gwh">الكلمات المنقَّط تحتها… اضغطها لمعناها</p>':''}${nxHint(i)}</div>`}
 function taleHTML(c,i){const n=c.l.reduce((s,x)=>s+(typeof x==='string'?x.length:(x.q||'').length*1.25),0),f=c.big?25:(n<230?19:n<330?17.5:n<430?16.3:15.3);
  const ti=G.t.cards.filter(x=>x.t==='tale'),k=ti.indexOf(c);
- return `<span class="kind">${ar(k+1)} / ${ar(ti.length)}</span><div class="tale" style="font-size:${f}px"><h3 class="tlh">${c.h}</h3>${c.l.map((x,k)=>typeof x==='string'?`<p class="tlp">${x}</p>`:x.p?`<p class="tlp">${gwWrap(x.p,x.g,i,k)}</p>`:x.sm?`<p class="tlsm">${x.sm}</p>`:`<p class="tlq">${x.h?'«'+x.q+'»':'﴿'+x.q+'﴾'}<small>${x.s}</small></p>`).join('')}${c.l.some(x=>x&&x.g)&&k===0?'<p class="gwh">الكلمات المنقَّط تحتها… اضغطها لمعناها</p>':''}${nxHint(i)}</div>`}
+ return `<span class="kind">${ar(k+1)} / ${ar(ti.length)}</span><div class="tale" style="font-size:${f}px"><h3 class="tlh">${c.h}</h3>${c.l.map((x,k)=>typeof x==='string'?`<p class="tlp">${x}</p>`:x.p?`<p class="tlp">${gwWrap(x.p,x.g,i,k)}</p>`:x.sm?`<p class="tlsm">${x.sm}</p>`:`<p class="tlq${x.h?' h':''}">${x.h?'«'+x.q+'»':'﴿'+x.q+'﴾'}<small>${x.s}</small></p>`).join('')}${c.l.some(x=>x&&x.g)&&k===0?'<p class="gwh">الكلمات المنقَّط تحتها… اضغطها لمعناها</p>':''}${nxHint(i)}</div>`}
 function duaHTML(c,i){const n=c.x.length,f=n<60?36:n<120?30:n<220?25:n<340?21.5:n<470?19.5:18;
  return `<span class="kind">دعاء</span>${c.from?`<span class="frm">${c.from}</span>`:''}<p class="dux" style="font-size:${f}px">«${c.x}»</p><p class="dus">${c.s}</p><button class="ghost dush" data-dush="${i}">شارك الدعاء ↗</button>`}
 function duaShare(i){const c=G.t.cards[i];shareTxt('«'+c.x+'»\n\n'+c.s+'\n\n— حقائب المسافر')}
@@ -2056,7 +2056,7 @@ const ABOUT=[['q','«كُن في الدنيا كأنّك غريبٌ أو عاب�
 const APPVER='إصدار تجريبي';
 function about(){stop();ROAD=null;
  app.innerHTML=`<section class="scr open pop abp"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button></div><h2 class="bn">قبل أن تسافر</h2>
- ${ABOUT.map(l=>typeof l==='string'?`<p>${l}</p>`:l[0]==='q'?`<blockquote>${l[1]}<small>${l[2]}</small></blockquote>`:l[0]==='s'?`<p class="abs">${l[1]}<small>${l[2]}</small></p>`:l[0]==='b'?`<p class="abb">${l[1]}</p>`:`<p class="abe">${l[1]}</p>`).join('')}
+ ${ABOUT.map(l=>typeof l==='string'?`<p>${l}</p>`:l[0]==='q'?`<blockquote${/^«/.test(l[1])?' class="h"':''}>${l[1]}<small>${l[2]}</small></blockquote>`:l[0]==='s'?`<p class="abs">${l[1]}<small>${l[2]}</small></p>`:l[0]==='b'?`<p class="abb">${l[1]}</p>`:`<p class="abe">${l[1]}</p>`).join('')}
  <button class="cta" data-home>إلى الحقائب</button><button class="ghost" data-absh>شارك هذه الكلمة ↗</button><p class="ver">${APPVER} · كانون الأول ٢٠٢٦</p></section>`;window.scrollTo(0,0)}
 function aboutShare(){shareTxt('«حقائب المسافر»… قبل أن تسافر\n\n'+ABOUT.map(l=>typeof l==='string'?l:l[0]==='q'?l[1]+' ('+l[2]+')':l[1]).join('\n\n')+'\n\n'+APPURL)}
 function reviewCount(){return srsDue(new Set(),999).length+(chkCard()?1:0)}
@@ -7328,5 +7328,18 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  const g=b.parentNode;g.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})},true);
 const app=document.getElementById('app');if(app)new MutationObserver(scan).observe(app,{childList:true});scan();
 })();</script>
+<style>/*LONG-READ*/
+/* النصوص الطويلة بخطّ «Noto Naskh Arabic» لأنّه أريح للقراءة؛ «أميري» يبقى للعناوين والزخارف، وآيات القرآن تبقى بخطّها */
+html body .dux,html body .ln,html body .stx p,html body .ste p,html body .stl,html body .chx p,html body .cm span,
+html body .rev p,html body .dd,html body .spx,html body .tlq.h,html body .abp blockquote.h,html body .abb,html body .mub,
+html body .slev q,html body .pzq,html body .slz.peek::after,html body .wdcl,html body .sog,html body .zx:not(.zq),
+html body .hjhd,html body .mdhd,html body .bdhd,html body .uhhd,html body .azhd,html body .hbhd,html body .mkhd
+{font-family:"Noto Naskh Arabic",serif!important;font-weight:500!important}
+html body .gq,html body .stq,html body .hjq,html body .mdq,html body .bdq,html body .uhq,html body .azq,html body .hbq,html body .mkq,
+html body .sl[data-t=reel] .ln:first-child
+{font-family:"Noto Naskh Arabic",serif!important;font-weight:600!important}
+html body .dux,html body .zx:not(.zq){line-height:1.8!important}
+html body .rev p.qr{font-family:"Amiri Quran",serif!important;font-weight:400!important}
+</style>
 </body>
 </html>
