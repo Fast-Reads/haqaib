@@ -7541,7 +7541,7 @@ if(typeof taleHTML==='function'){const _t0=taleHTML;taleHTML=function(c){
  h=h.replace(/<span class="kind">([^<]+?) \/ ([^<]+?)<\/span>/,'<span class="kind rkd"><b>$1</b><i></i>$2</span>');
  h=h.replace('<div class="tale"',`<div class="tale${dk?' bdk':''}"`);
  if(c.tag)h=h.replace('<h3 class="tlh">',`<span class="rtag">${c.tag}</span><h3 class="tlh">`);
- let nx='';h=h.replace(/<button class="tlnx"[^>]*>[\s\S]*?<\/button>/,m=>{nx=m.replace(/<span>↓<\/span>/,'<span>←</span>');return ''});
+ let nx='';h=h.replace(/<button class="tlnx"[^>]*>[\s\S]*?<\/button>/,m=>{nx=m;return ''});
  const end=h.lastIndexOf('</div>');h=h.slice(0,end)+`<div class="rft"><span>${BK}</span>${nx}</div>`+h.slice(end);
  return h}}
 if(typeof taleHTML==='function'){const _tale=taleHTML;taleHTML=function(){const h=_tale.apply(this,arguments);return document.documentElement.hasAttribute('data-f17')?h.replace(/(class="tale[^"]*" style="font-size:)([\d.]+)px/,(m,a,f)=>a+(+f+2.5)+'px'):h}}
@@ -7560,6 +7560,12 @@ function srt(a){if(a.length<2)return;const r=a.map(rank);if(r.every((v,i)=>!i||r
 function fix(){const w=document.querySelector('#app .bags');if(w)srt([...w.children]);const L=[...document.querySelectorAll('#app .lrr[data-bag]')];if(L.length&&L.every(e=>e.parentNode===L[0].parentNode))srt(L)}
 const app=document.getElementById('app');if(app)new MutationObserver(fix).observe(app,{childList:true,subtree:true});fix();
 })();</script>
+<style>/*NX-DIR*/
+.zt-nx .ztar::after{content:"↓"}
+.feed.zkh .zt-nx .ztar::after{content:"←"}
+.zt-foot{flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:4px;text-align:center}
+.feed.zkh .tlnx span{display:inline-block;transform:rotate(90deg)}
+</style>
 <style>/*ZK-DIR*/
 .feed.zkh{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain}
 .feed.zkh>.sl{flex:0 0 100%;width:100%;min-width:100%}
@@ -7744,7 +7750,7 @@ zkHTML=function(c,i){const k=th();if(!k)return _h.apply(this,arguments);
  <div class="zt-chips"><span class="zt-n">${c.rd?`الجولة ${ar(c.rd)} من ${ar(c.rdN)}`:times(c.n)}${dots}</span><span class="zt-s">رواه ${c.s}${c.g==='صحيح'&&!c.ng?'<b class="zt-g">صحيح</b>':''}</span></div>
  ${c.f?`<p class="zt-f">${c.f}</p>`:''}${c.f2?`<p class="zt-f">${c.f2}</p>`:''}</div>
  <div class="zb"><button class="zc" data-zc="${i}"><span class="z0">اضغط</span><small>من ${ar(c.n)}</small></button></div>
- <div class="zt-foot"><span class="zt-pg"><span>${G.t.name}</span><b>${ar(p+1)} من ${ar(L.length)}</b></span><button class="zt-nx" data-ztnx>${p+1<L.length?'يتبع ←':'تمّ ✓'}</button></div></div>`};
+ <div class="zt-foot"><span class="zt-pg"><span>${G.t.name}</span><b>${ar(p+1)} من ${ar(L.length)}</b></span><button class="zt-nx" data-ztnx>${p+1<L.length?'يتبع <span class="ztar" aria-hidden="true"></span>':'تمّ ✓'}</button></div></div>`};
 const _t=zkTap;
 zkTap=function(i){const r=_t.apply(this,arguments);try{const sl=document.querySelector(`#feed .sl[data-i="${i}"]`),n=(G.zk||{})[i]||0;if(sl)sl.querySelectorAll('.zt-dots i').forEach((d,j)=>d.classList.toggle('on',j<n))}catch(e){}return r};
 const need=(sl,lim=19)=>{const z=sl.querySelector('.zx'),inn=sl.querySelector('.in');if(!z||!inn)return false;return parseFloat(z.style.fontSize||'99')<lim||z.scrollHeight>z.clientHeight+1||inn.getBoundingClientRect().bottom>sl.getBoundingClientRect().bottom+1};
