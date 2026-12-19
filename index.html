@@ -7098,16 +7098,21 @@ function day(dt,p){const c=CITIES[p.i],m=dt.getMonth(),d=dt.getDate(),u=Date.UTC
  ALL.forEach((k,j)=>{o[k]=new Date(u+(val(c[5],n*6+j)-120)*60000)});return o}
 const hm=t=>{if(!t)return'—';let h=t.getHours()%12||12;return A(h+':'+String(t.getMinutes()).padStart(2,'0'))};
 function next(p){const now=new Date(),t=day(now,p);for(const k of PR)if(t[k]&&t[k]>now)return{k,t:t[k],today:t};const tm=new Date(now);tm.setDate(tm.getDate()+1);return{k:'fajr',t:day(tm,p).fajr,today:t,tmr:1}}
+/* الليل من المغرب إلى فجر اليوم التالي، كما في «أوائل»: المنتصف والثلث الأخير يُعدّان من الفجر رجوعًا بدقائق كاملة */
+function night(p,now){const t=day(now,p),o=new Date(now);let m,f;
+ if(now<t.fajr){o.setDate(o.getDate()-1);m=day(o,p).maghrib;f=t.fajr}else{o.setDate(o.getDate()+1);m=t.maghrib;f=day(o,p).fajr}
+ const n=Math.round((f-m)/6e4),at=k=>new Date(f-Math.floor(n/k)*6e4);return{mid:at(2),third:at(3)}}
 function left(t){const m=Math.max(0,Math.ceil((t-new Date())/60000)),h=Math.floor(m/60),mm=m%60;return h?A(h+':'+String(mm).padStart(2,'0')):A(mm)+' د'}
 const ICO='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 27V17c0-5 4.5-7.5 10-11 5.5 3.5 10 6 10 11v10z"/><path d="M3 27h26M13 27v-5a3 3 0 0 1 6 0v5M16 6V3"/></svg>';
 function bar(){const p=place(),n=next(p);if(!n.t)return'';return`<button class="slb" data-salat><span class="sli">${ICO}</span><span class="t"><small>الصلاة القادمة · ${p.n}</small><b>${NM[n.k]} <em>${hm(n.t)}</em></b></span><span class="cd">${left(n.t)}<i>متبقٍّ</i></span></button>`}
 function paint(){const h=document.querySelector('#app .home');if(!h)return;const old=h.querySelector('.slb'),html=bar();
  if(old){old.outerHTML=html;return}const at=h.querySelector('.dly');if(at&&html)at.insertAdjacentHTML('beforebegin',html)}
-function page(msg){const p=place(),n=next(p),t=n.today,now=new Date();
+function page(msg){const p=place(),n=next(p),t=n.today,now=new Date(),nt=night(p,now);
  const dt=now.toLocaleDateString('ar-LB-u-nu-arab',{weekday:'long',day:'numeric',month:'long'});
  const rows=ALL.map(k=>{const nx=!n.tmr&&k===n.k;return`<li class="${k==='sunrise'?'sr':''}${nx?' nx':''}"><span>${NM[k]}${nx?`<small>بعد ${left(n.t)}</small>`:''}</span><span>${hm(t[k])}</span></li>`}).join('');
  document.getElementById('app').innerHTML=`<section class="scr open pop slp"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button></div><h2 class="bn">مواقيت الصلاة</h2>
  <p class="sld">${p.n} · ${dt}</p><ul class="sll">${rows}</ul>${n.tmr?`<p class="sld">فجر الغد ${hm(n.t)}، بعد ${left(n.t)}</p>`:''}
+ <p class="slw">الليل</p><ul class="sll"><li class="sr"><span>منتصف الليل</span><span>${hm(nt.mid)}</span></li><li class="sr"><span>الثلث الأخير</span><span>${hm(nt.third)}</span></li></ul>
  <p class="slw">المكان</p>${msg&&msg.t?`<p class="slmg">${msg.t}</p>`:''}<div class="slc">${(m=>m?`<button data-slme class="${p.gps?'on':''}">موقعي المحفوظ</button>`:'')(me())}<button class="gps" data-slgps>${msg&&msg.busy?'جارٍ تحديد موقعك…':me()?'حدّث موقعي':'حسب موقعي'}</button>${CITIES.map((c,i)=>`<button data-slc="${i}" class="${!p.gps&&p.i===i?'on':''}">${c[1]}</button>`).join('')}</div>
  <p class="slm">المواقيت من جداول تطبيق «أوائل» (al-awail.com) لمدن لبنان، و«حسب موقعي» يختار أقرب جدول إليك. الأوقات بتوقيت هاتفك.</p></section>`;window.scrollTo(0,0)}
 function save(o){localStorage.setItem(KEY,JSON.stringify(o))}
@@ -7128,7 +7133,7 @@ const H=home;home=function(){const r=H.apply(this,arguments);paint();return r};w
 setInterval(()=>{if(document.hidden)return;if(document.querySelector('#app .home'))paint();else{const s=document.querySelector('#app .slp');if(s&&!s.querySelector('[data-slgps]').textContent.includes('…')&&!s.querySelector('.slmg'))page()}},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.querySelector('#app .home'))paint()});
 paint();
-window.hqSalat={day,place};
+window.hqSalat={day,place,night};
 })();</script>
 <style>/*TITLE-HIER*/
 .hfsu .hfsn{font-size:35px!important;font-weight:800!important;line-height:1.25!important;margin:0 0 4px!important}
