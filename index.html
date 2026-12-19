@@ -7573,7 +7573,7 @@ const LOCK='<svg class="rlk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" 
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const cnt=(n,one,two,pl,sg)=>n===1?one:n===2?two:(n%100>=3&&n%100<=10)?ar(n)+' '+pl:ar(n)+' '+sg;
 function line(i){const b=BAGS[i],n=b.titles.length;let d=0;try{if(typeof isDone==='function')b.titles.forEach(t=>{if(isDone(b,t))d++})}catch(e){}
- return d?`أتممتَ ${ar(d)} من ${cnt(n,'باب واحد','بابين','أبواب','بابًا')}`:cnt(n,'باب واحد','بابان','أبواب','بابًا')}
+ return cnt(n,'باب واحد','بابان','أبواب','بابًا')}
 function hub(){try{if(typeof stop==='function')stop()}catch(e){}try{ROAD=null}catch(e){}try{if(typeof setAc==='function')setAc(null)}catch(e){}
  const B=BAGS[iB()],app=document.getElementById('app');
  app.innerHTML=`<section class="scr open pop nbs rhs"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="hic" style="--c:${TC}"><svg viewBox="0 0 64 64"><use href="#bagL"/></svg></span></div>
