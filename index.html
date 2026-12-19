@@ -7622,5 +7622,84 @@ function wrap(root){if(!root)return;try{hgAll(root)}catch(e){}
 const o=window.sunList;if(typeof o!=='function')return;
 window.sunList=function(){const r=o.apply(this,arguments);try{wrap(document.querySelector('.slp'))}catch(e){}return r};
 })();</script>
+<style>/*ZK-THEME*/
+@font-face{font-family:'HQ Naskh';font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/amiri/v30/J7aRnpd8CGxBHpUrtLMA7w.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'HQ Naskh';font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/amiri/v30/J7acnpd8CGxBHp2VkaY6zp5yGw.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'HQ Ruqaa';font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/arefruqaa/v26/WwkYxPW1E165rajQKDulKDwNQNAY2e_7.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+html[data-zt=m]{--zt-bg:#fbefe3;--zt-ink:#5a2e24;--zt-mut:rgba(90,46,36,.62);--zt-card:#fff;--zt-line:rgba(90,46,36,.08);--zt-ac:#ee8a55;--zt-chip:#5a2e24;--zt-chipk:#fff;--zt-src:#f8eadd;--zt-srck:#7a4a3c;--zt-btn:#fff}
+html[data-zt=e]{--zt-bg:#1b1d3d;--zt-ink:#fff;--zt-mut:rgba(255,255,255,.62);--zt-card:#262a55;--zt-line:rgba(255,255,255,.09);--zt-ac:#e9c46a;--zt-chip:#e9c46a;--zt-chipk:#1b1d3d;--zt-src:#15173a;--zt-srck:rgba(255,255,255,.8);--zt-btn:#262a55}
+html[data-zt=n]{--zt-bg:#120f2b;--zt-ink:#f3efff;--zt-mut:rgba(243,239,255,.6);--zt-card:#211d47;--zt-line:rgba(255,255,255,.08);--zt-ac:#c9b6ff;--zt-chip:#c9b6ff;--zt-chipk:#120f2b;--zt-src:#0d0b22;--zt-srck:rgba(243,239,255,.8);--zt-btn:#211d47}
+html[data-zt] #feed .sl[data-t="zk"]{background:var(--zt-bg)!important;color:var(--zt-ink)}
+html[data-zt] #feed .sl[data-t="zk"] .bgx{background:var(--bgsvg) center bottom/100% auto no-repeat,var(--stars,none),var(--zt-bg)!important;opacity:1!important;filter:none!important}
+html[data-zt] #feed .sl[data-t="zk"] .bgx::before,html[data-zt] #feed .sl[data-t="zk"] .bgx::after{display:none!important}
+html[data-zt=m] #feed .sl[data-t="zk"] .bgx{--bgsvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150'%3E%3Ccircle cx='200' cy='175' r='125' fill='%23f6d8c3'/%3E%3Ccircle cx='200' cy='175' r='92' fill='%23f2c1a3'/%3E%3Ccircle cx='200' cy='175' r='58' fill='%23ee9e72'/%3E%3Cpath d='M0 125 Q120 108 230 122 T400 112 V150 H0Z' fill='%23f5dcc6'/%3E%3C/svg%3E")}
+html[data-zt=e] #feed .sl[data-t="zk"] .bgx{--bgsvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150'%3E%3Cpath d='M0 150 L85 70 L185 150Z' fill='%23222650'/%3E%3Cpath d='M110 150 L200 40 L300 150Z' fill='%23252a58'/%3E%3Cpath d='M230 150 L330 62 L400 120 V150Z' fill='%23222650'/%3E%3C/svg%3E");--stars:radial-gradient(1.6px 1.6px at 12% 9%,#fff8,transparent 70%),radial-gradient(1.4px 1.4px at 82% 22%,#fff7,transparent 70%),radial-gradient(1.8px 1.8px at 6% 44%,#fff6,transparent 70%),radial-gradient(1.3px 1.3px at 93% 55%,#fff7,transparent 70%),radial-gradient(1.5px 1.5px at 22% 68%,#fff5,transparent 70%),radial-gradient(1.2px 1.2px at 64% 6%,#fff6,transparent 70%),radial-gradient(1.4px 1.4px at 48% 60%,#fff3,transparent 70%)}
+html[data-zt=n] #feed .sl[data-t="zk"] .bgx{--bgsvg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150'%3E%3Cpath d='M0 110 Q100 70 200 105 T400 95 V150 H0Z' fill='%231b1840'/%3E%3Cpath d='M0 130 Q130 100 260 128 T400 122 V150 H0Z' fill='%23221e4c'/%3E%3C/svg%3E");--stars:radial-gradient(1.6px 1.6px at 10% 12%,#fff9,transparent 70%),radial-gradient(1.2px 1.2px at 30% 4%,#fff6,transparent 70%),radial-gradient(1.5px 1.5px at 78% 18%,#fff8,transparent 70%),radial-gradient(1.8px 1.8px at 90% 40%,#fff6,transparent 70%),radial-gradient(1.3px 1.3px at 5% 50%,#fff6,transparent 70%),radial-gradient(1.4px 1.4px at 58% 9%,#fff7,transparent 70%),radial-gradient(1.2px 1.2px at 40% 64%,#fff4,transparent 70%),radial-gradient(1.6px 1.6px at 70% 70%,#fff4,transparent 70%)}
+html[data-zt] #app>.top .ttl{visibility:hidden}
+.ztin{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;width:100%;text-align:center}
+.zt-top{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font:700 14px "Noto Naskh Arabic",sans-serif;color:var(--zt-ac)}
+html[data-zt=m] .zt-top{color:#8a4b37}
+.zt-top svg{width:24px;height:24px;flex:0 0 auto}
+.zt-title{font:700 clamp(38px,11vw,52px)/1.15 'HQ Ruqaa','Aref Ruqaa',serif;color:var(--zt-ink);margin:0 0 6px;text-shadow:none}
+.zt-card{position:relative;flex:1 1 0;min-height:0;display:flex;flex-direction:column;background:var(--zt-card);border:1px solid var(--zt-line);border-radius:26px;padding:26px 16px 14px;margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.zt-q{position:absolute;top:-21px;left:50%;margin-left:-21px;width:42px;height:42px;border-radius:50%;background:var(--zt-ac);display:grid;place-items:center;box-shadow:0 0 0 5px var(--zt-bg)}
+.zt-q svg{width:20px;height:20px;fill:#fff}
+html[data-zt=e] .zt-q svg,html[data-zt=n] .zt-q svg{fill:var(--zt-chipk)}
+.zt-h{font:600 13.5px "Noto Naskh Arabic",sans-serif;color:var(--zt-mut);margin:0}
+html[data-zt] #feed .sl[data-t="zk"] .ztin .zx{flex:1 1 0;min-height:0;font-family:'HQ Naskh','Amiri',serif;font-weight:700;color:var(--zt-ink);line-height:1.8;margin:4px 0 0;padding:0 2px!important}
+html[data-zt] #feed .sl[data-t="zk"] .ztin .zx.zq{font-family:"Amiri Quran",serif;font-weight:400;line-height:2.05}
+.zt-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.zt-n,.zt-s{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;font:700 13px "Noto Naskh Arabic",sans-serif;line-height:1.4}
+.zt-n{background:var(--zt-chip);color:var(--zt-chipk)}
+.zt-s{background:var(--zt-src);color:var(--zt-srck);font-weight:500}
+.zt-g{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:#3f8f5b;margin-inline-start:4px}.zt-g::before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6}html[data-zt=e] .zt-g,html[data-zt=n] .zt-g{color:#8fd6a6}.zt-pg{display:inline-flex;gap:8px;align-items:center}.zt-pg b{font-weight:700;color:var(--zt-ink)}
+.sl.zt2 .zt-top,.sl.zt2 .zt-h{display:none}.sl.zt3 .zt-title,.sl.zt3 .zt-f{display:none}.sl.zt3 .zt-card{margin-top:22px}.sl.zt2 .zt-title{font-size:26px!important;margin:0}.sl.zt2 .zt-card{margin-top:14px;padding:18px 12px 10px;border-radius:20px}.sl.zt2 .zt-q{width:32px;height:32px;top:-16px;margin-left:-16px}.sl.zt2 .zt-q svg{width:15px;height:15px}.sl.zt2 .ztin .zb{margin-top:6px}html[data-zt] #feed .sl[data-t="zk"].zt2 .ztin .zc{width:54px!important;height:54px!important;font-size:14px!important}html[data-zt] #feed .sl[data-t="zk"].zt2 .ztin .zc span,html[data-zt] #feed .sl[data-t="zk"].ztight .ztin .zc span{font-size:15px!important}html[data-zt] #feed .sl[data-t="zk"].zt2 .ztin .zc small{font-size:10px!important}.sl.zt2 .zt-foot{margin-top:2px;font-size:12px}
+.zt-dots{display:inline-flex;gap:3px}.zt-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.35;transition:opacity .25s}.zt-dots i.on{opacity:1}
+.zt-f{font:500 12.5px/1.6 "Noto Naskh Arabic",sans-serif;color:var(--zt-mut);margin:8px 0 0}
+.ztin .zb{margin:12px 0 0;display:flex;justify-content:center}
+html[data-zt] #feed .sl[data-t="zk"] .ztin .zc{width:70px!important;height:70px!important;border:2px solid var(--zt-ac)!important;background:var(--zt-btn)!important;color:var(--zt-ink)!important;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+html[data-zt] #feed .sl[data-t="zk"] .ztin .zc span{color:var(--zt-ink)!important}
+html[data-zt] #feed .sl[data-t="zk"] .ztin .zc small{color:var(--zt-mut)}
+html[data-zt] #feed .sl[data-t="zk"] .ztin .zc.done{background:var(--zt-ac)!important;border-color:var(--zt-ac)!important}
+html[data-zt] #feed .sl[data-t="zk"] .ztin .zc.done span,html[data-zt] #feed .sl[data-t="zk"] .ztin .zc.done small{color:var(--zt-chipk)!important}
+html[data-zt=m] #feed .sl[data-t="zk"] .ztin .zc.done span,html[data-zt=m] #feed .sl[data-t="zk"] .ztin .zc.done small{color:#fff!important}
+.zt-foot{display:flex;align-items:center;justify-content:space-between;margin:10px 4px 0;font:500 13.5px "Noto Naskh Arabic",sans-serif;color:var(--zt-mut);position:relative;z-index:1}
+.zt-nx{font:700 14px "Noto Naskh Arabic",sans-serif;color:var(--zt-ink);background:none;border:0;padding:6px 2px}
+html[data-zt=e] .zt-nx,html[data-zt=n] .zt-nx{color:var(--zt-ac)}
+.sl.ztight .zt-title{font-size:30px;margin-bottom:2px}.sl.ztight .zt-card{margin-top:16px;padding-top:22px}.sl.ztight .zt-f{font-size:11.5px;margin-top:4px}.sl.ztight .zt-chips{margin-top:6px;gap:6px}.sl.ztight .zt-n,.sl.ztight .zt-s{padding:4px 10px;font-size:12px}
+html[data-zt] #feed .sl[data-t="zk"].ztight .ztin .zc{width:60px!important;height:60px!important}
+.sl.ztight .zt-foot{margin-top:6px}
+</style>
+<script>/*ZK-THEME*/(function(){
+/* تصميم أذكار الصباح والمساء والنوم: ورد اليوم، عنوان بخطّ الرقعة، بطاقة بعلامة اقتباس، شارتا العدد والمصدر */
+const TH={h0:'m',h1:'e',h2:'n'};
+const ICON={m:'<svg viewBox="0 0 24 24" fill="none" stroke="#ee8a55" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#ee8a55"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>',
+e:'<svg viewBox="0 0 24 24"><path d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2z" fill="#e9c46a"/></svg>',
+n:'<svg viewBox="0 0 24 24"><path d="M14.5 3.5A8.5 8.5 0 1 0 20.5 15 6.8 6.8 0 0 1 14.5 3.5z" fill="#e9c46a"/><path d="M19 3.6l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" fill="#c9b6ff"/></svg>'};
+const QUOTE='<svg viewBox="0 0 24 24"><path d="M10 6.5C6.6 7.6 4.5 10.3 4.5 13.9v3.6h5.2v-5.2H7.3c.2-1.9 1.4-3.3 3.3-3.9zm9.5 0c-3.4 1.1-5.5 3.8-5.5 7.4v3.6h5.2v-5.2h-2.4c.2-1.9 1.4-3.3 3.3-3.9z"/></svg>';
+const W={1:'مرّة واحدة',2:'مرّتان',3:'ثلاث مرّات',4:'أربع مرّات',5:'خمس مرّات',6:'ستّ مرّات',7:'سبع مرّات',8:'ثماني مرّات',9:'تسع مرّات',10:'عشر مرّات',100:'مئة مرّة'};
+const times=n=>W[n]||(ar(n)+(n<=10?' مرّات':' مرّة'));
+const th=()=>G&&G.t&&TH[G.t.id];
+const _h=zkHTML;
+zkHTML=function(c,i){const k=th();if(!k)return _h.apply(this,arguments);
+ const L=zkList(G.t),p=L.findIndex(x=>x.c===c),q=!!c.q;
+ const dots=c.n>1&&c.n<=7?`<span class="zt-dots">${'<i></i>'.repeat(c.n)}</span>`:'';
+ return `<div class="ztin"><p class="zt-top">${ICON[k]}<span>وِرد اليوم</span></p>
+ <h2 class="zt-title">${G.t.name}</h2>
+ <div class="zt-card"><span class="zt-q">${QUOTE}</span><p class="zt-h">${c.h}</p>
+ <div class="zx${q?' zq':''}">${c.x}</div>
+ <div class="zt-chips"><span class="zt-n">${times(c.n)}${dots}</span><span class="zt-s">رواه ${c.s}${c.g==='صحيح'&&!c.ng?'<b class="zt-g">صحيح</b>':''}</span></div>
+ ${c.f?`<p class="zt-f">${c.f}</p>`:''}</div>
+ <div class="zb"><button class="zc" data-zc="${i}"><span class="z0">اضغط</span><small>من ${ar(c.n)}</small></button></div>
+ <div class="zt-foot"><span class="zt-pg"><span>${G.t.name}</span><b>${ar(p+1)} من ${ar(L.length)}</b></span><button class="zt-nx" data-ztnx>${p+1<L.length?'يتبع ←':'تمّ ✓'}</button></div></div>`};
+const _t=zkTap;
+zkTap=function(i){const r=_t.apply(this,arguments);try{const sl=document.querySelector(`#feed .sl[data-i="${i}"]`),n=(G.zk||{})[i]||0;if(sl)sl.querySelectorAll('.zt-dots i').forEach((d,j)=>d.classList.toggle('on',j<n))}catch(e){}return r};
+const need=(sl,lim=19)=>{const z=sl.querySelector('.zx'),inn=sl.querySelector('.in');if(!z||!inn)return false;return parseFloat(z.style.fontSize||'99')<lim||z.scrollHeight>z.clientHeight+1||inn.getBoundingClientRect().bottom>sl.getBoundingClientRect().bottom+1};
+const _fa=fitAll;fitAll=function(){if(!th())return _fa.apply(this,arguments);const S=[...document.querySelectorAll('#feed .sl[data-t="zk"]')];S.forEach(sl=>sl.classList.remove('zt2','zt3'));let r=_fa.apply(this,arguments);let again=false;S.forEach(sl=>{if(need(sl)){sl.classList.add('zt2');again=true}});if(again){r=_fa.apply(this,arguments);again=false;S.forEach(sl=>{if(sl.classList.contains('zt2')&&need(sl,15)){sl.classList.add('zt3');again=true}});if(again)r=_fa.apply(this,arguments)}return r};
+const _r=run;
+run=function(t,o){const k=t&&TH[t.id];if(k)document.documentElement.dataset.zt=k;else delete document.documentElement.dataset.zt;return _r.apply(this,arguments)};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ztnx]');if(!b)return;e.stopPropagation();const f=document.getElementById('feed');if(f)f.scrollBy({top:f.clientHeight,behavior:'smooth'})},true);
+const app=document.getElementById('app');if(app)new MutationObserver(()=>{if(!document.getElementById('feed'))delete document.documentElement.dataset.zt}).observe(app,{childList:true});
+})();</script>
 </body>
 </html>
