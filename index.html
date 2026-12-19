@@ -7354,7 +7354,7 @@ html[data-f17] .feed .sl .bgx>*,html[data-f17] .feed .sl .bgx::before,html[data-
 html[data-f17] .feed .sl:has(.tale.bdk) .bgx{background:var(--bdD) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2.2'%3E%3Crect x='30' y='30' width='120' height='120' transform='rotate(45 90 90)'/%3E%3Crect x='40' y='40' width='100' height='100'/%3E%3Ccircle cx='60' cy='140' r='34'/%3E%3C/svg%3E") no-repeat -70px calc(100% + 50px)/230px!important}
 html[data-f17] .top .ttl{background:rgba(250,245,236,.94);color:var(--bdT);padding:3px 14px;border-radius:999px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
 html[data-f17] .feed .tale{text-align:right}
-html[data-f17] .feed .tale .tlh{font-family:"Aref Ruqaa","Noto Naskh Arabic",serif;font-weight:700;font-size:1.85em;line-height:1.25;color:var(--bdT);margin:.05em 0 .3em;text-align:right}
+html[data-f17] .feed .tale .tlh{font-family:"Scheherazade New","Noto Naskh Arabic",serif;font-weight:700;font-size:1.85em;line-height:1.25;color:var(--bdT);margin:.05em 0 .3em;text-align:right}
 html[data-f17] .feed .tale.bdk .tlh{color:#fff}
 html[data-f17] .feed .tale .tlp,html[data-f17] .feed .sum li{color:var(--bdI)!important;font-weight:500!important}
 html[data-f17] .feed .tale.bdk .tlp{color:#e9f1ef!important}
@@ -7377,12 +7377,12 @@ html[data-f17] .feed .rrows>div:nth-child(even) b{background:var(--bdO);color:#f
 html[data-f17] .feed .bdk .rrows>div{background:var(--bdP);border-color:transparent;color:#eef4f2}
 html[data-f17] .feed .bdk .rrows b{background:#2c6b67;color:#fff}html[data-f17] .feed .bdk .rrows>div:nth-child(even) b{background:var(--bdOl);color:var(--bdD)}
 html[data-f17] .feed .rtiles{display:flex;justify-content:center;align-items:center;gap:10px;margin:6px 0 16px;direction:rtl}
-html[data-f17] .feed .rtiles span{width:68px;height:68px;border-radius:16px;display:grid;place-items:center;background:var(--bdT);color:var(--bdC);font:700 38px/1 "Aref Ruqaa","Noto Naskh Arabic",serif}
+html[data-f17] .feed .rtiles span{width:68px;height:68px;border-radius:16px;display:grid;place-items:center;background:var(--bdT);color:var(--bdC);font:700 38px/1 "Scheherazade New","Noto Naskh Arabic",serif}
 html[data-f17] .feed .rtiles span:last-child{background:var(--bdO);color:#fff}html[data-f17] .feed .rtiles i{width:12px;height:2px;background:var(--bdO)}
 html[data-f17] .feed .rcmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
 html[data-f17] .feed .rcmp>div{background:#fff;border:1px solid #ece3d3;border-top:4px solid var(--bdT);border-radius:16px;padding:12px 12px;text-align:right}
 html[data-f17] .feed .rcmp>div:nth-child(2){border-top-color:var(--bdO)}
-html[data-f17] .feed .rcmp b{display:block;color:var(--bdT);font:700 1.1em/1.3 "Aref Ruqaa","Noto Naskh Arabic",serif;margin-bottom:6px}
+html[data-f17] .feed .rcmp b{display:block;color:var(--bdT);font:700 1.1em/1.3 "Scheherazade New","Noto Naskh Arabic",serif;margin-bottom:6px}
 html[data-f17] .feed .rcmp>div:nth-child(2) b{color:var(--bdO)}
 html[data-f17] .feed .rcmp span{display:block;font:500 .76em/1.65 "Noto Naskh Arabic",sans-serif;color:var(--bdI)}
 html[data-f17] .feed .bdk .rcmp>div{background:var(--bdP);border-color:transparent;border-top-color:#5fb3ab}html[data-f17] .feed .bdk .rcmp>div:nth-child(2){border-top-color:var(--bdOl)}
@@ -7456,7 +7456,7 @@ function patchHome(sec){const g=sec.querySelector('.bags');if(!g||g.dataset.rh)r
  const a=g.querySelector(`[data-bag="${iB()}"]`);if(!a)return;
  a.removeAttribute('data-bag');a.setAttribute('data-rihlat','');a.setAttribute('aria-label',T);a.style.setProperty('--c',TC);
  const n=a.querySelector('.bn');if(n)n.textContent=T;
- let s=a.querySelector('.bsub');if(!s){s=document.createElement('small');s.className='bsub';a.appendChild(s)}s.innerHTML=OPEN()?line(iB()):LOCK+' مقفلة';a.classList.toggle('rlkh',!OPEN())}
+ let s=a.querySelector('.bsub');if(OPEN()){if(s)s.remove()}else{if(!s){s=document.createElement('small');s.className='bsub';a.appendChild(s)}s.innerHTML=LOCK+' مقفلة'}a.classList.toggle('rlkh',!OPEN())}
 function patchBag(sec){const h=sec.querySelector('h2.bn'),x=sec.querySelector('.bar .x[data-home]');if(!h||!x)return;
  if(h.textContent.trim()!==BAGS[iB()].name)return;
  x.removeAttribute('data-home');x.setAttribute('data-rihlat','');x.setAttribute('aria-label','رجوع إلى «'+T+'»');
@@ -7476,7 +7476,7 @@ const RX={pts:x=>`<ol class="rpts">${x.pts.map(p=>`<li><span>${Array.isArray(p)?
 const RK=['pts','cmp','chips','rows','tiles','stat','flow'];
 const rk=x=>x&&typeof x==='object'?(RK.find(k=>x[k])||''):'';
 const BK='عن كتاب «المفيد في علوم الكتاب المجيد»';
-try{if(!document.getElementById('bdfont'))document.head.insertAdjacentHTML('beforeend','<link id="bdfont" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap">')}catch(e){}
+try{if(!document.getElementById('bdfont'))document.head.insertAdjacentHTML('beforeend','<link id="bdfont" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@700&display=swap">')}catch(e){}
 if(typeof taleHTML==='function'){const _t0=taleHTML;taleHTML=function(c){
  const f17=document.documentElement.hasAttribute('data-f17');
  if(!f17||!c||!c.l)return _t0.apply(this,arguments);
