@@ -7852,5 +7852,17 @@ b.titles.forEach(t=>{if(!t.hisn)return;const out=[];t.cards.forEach(c=>{
  t.cards=out});
 const _p=zkPrep;zkPrep=function(t){if(!t.cards.some(c=>c.rd>1))return _p.apply(this,arguments);const r=_p.call(this,{...t,cards:t.cards.filter(c=>!(c.rd>1))});return{...t,cards:[...t.cards,r.cards[r.cards.length-1]]}};
 })();</script>
+<style>/*ZK-BASMALA*/
+.zx>.zxi{flex:0 0 100%;width:100%;text-align:justify;text-align-last:center;text-justify:inter-word}
+.zx .zbs{display:block;font-family:"Amiri Quran",serif!important;font-weight:400!important;font-size:.9em;line-height:1.9;margin:0 0 .15em;text-align:center;text-align-last:center}
+</style>
+<script>/*ZK-BASMALA*/(function(){
+/* طمأنينة: البسملة على سطر لحالها، ونصّ الذكر مضبوط من الجهتين */
+const B='بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
+const RX=/(<div class="zx[^"]*"[^>]*>)([\s\S]*?)<\/div>/;
+const BS=/^\s*(بسم الله الرحمن الرحيم:?|بِسۡمِ\s+\S+\s+\S+\s+\S+(?:\s*﴿١﴾)?)\s*/;
+const _h=zkHTML;
+zkHTML=function(c,i){const h=_h.apply(this,arguments);try{return h.replace(RX,(m,d,x)=>d+'<div class="zxi">'+x.replace(BS,(q,b)=>'<span class="zbs">'+(/^بسم /.test(b)?B:b)+'</span>')+'</div></div>')}catch(e){return h}};
+})();</script>
 </body>
 </html>
