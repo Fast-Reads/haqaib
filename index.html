@@ -7346,6 +7346,13 @@ html[data-f17] .feed .gq{font-size:clamp(26px,7.4vw,33px)}
 html[data-f17] .feed .op{font-size:19px;line-height:1.65}
 html[data-f17] .feed .gate .tlp{font-size:18px}
 html[data-f17] .feed .tlp,html[data-f17] .feed .sum li{font-weight:600;color:var(--k-1c1609)!important}
+.rlk{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:-.12em}
+.rlkh .bsub{display:inline-flex;align-items:center;gap:4px;opacity:.85}
+.rhs .rlkb{margin:14px 0 16px;padding:16px;border-radius:18px;background:rgba(var(--k-inkr),.05);border:1.5px dashed rgba(var(--k-inkr),.18);text-align:center;display:grid;gap:4px;justify-items:center}
+.rhs .rlkb .rlk{width:34px;height:34px;color:var(--k-8b5e3c)}
+.rhs .rlkb b{font-size:19px;color:var(--k-2a241c)}
+.rhs .rlkb span{font-size:15px;color:var(--k-5a4f40)}
+.rhs .nbd.rlkd{opacity:.5!important;filter:grayscale(.7);cursor:default}
 html[data-f17] .feed .rpts{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:7px;counter-reset:rp}
 html[data-f17] .feed .rpts li{counter-increment:rp;display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--k-fffaf2) 72%,transparent);border:1.5px solid rgba(var(--k-inkr),.10);border-radius:14px;padding:7px 11px;font:600 .8em/1.5 "Noto Naskh Arabic",sans-serif;color:var(--k-1c1609);text-align:right}
 html[data-f17] .feed .rpts li::before{content:counter(rp,arabic-indic);flex:none;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;background:var(--k-8b5e3c);color:var(--k-f5efe3);font:700 .78em/1 "Noto Naskh Arabic",sans-serif}
@@ -7362,7 +7369,10 @@ html[data-f17] .feed .rchips span{background:color-mix(in srgb,var(--k-fffaf2) 8
 if(typeof BAGS==='undefined'||typeof bag!=='function')return;
 const iB=()=>BAGS.findIndex(b=>b.id==='b17');
 if(iB()<0)return;
-const T='رحلات',TC='#e0603f',TS='المستوى الثاني';
+const T='رحلات',TC='#e0603f';
+/* «رحلات» مقفلة حتّى يجتاز المسافر الامتحان الكامل. عند النجاح: localStorage.hqRihlatOpen='1' */
+const OPEN=()=>{try{return localStorage.getItem('hqRihlatOpen')==='1'}catch(e){return false}};
+const LOCK='<svg class="rlk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><circle cx="12" cy="15.2" r="1.3"/></svg>';
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const cnt=(n,one,two,pl,sg)=>n===1?one:n===2?two:(n%100>=3&&n%100<=10)?ar(n)+' '+pl:ar(n)+' '+sg;
 function line(i){const b=BAGS[i],n=b.titles.length;let d=0;try{if(typeof isDone==='function')b.titles.forEach(t=>{if(isDone(b,t))d++})}catch(e){}
@@ -7370,17 +7380,17 @@ function line(i){const b=BAGS[i],n=b.titles.length;let d=0;try{if(typeof isDone=
 function hub(){try{if(typeof stop==='function')stop()}catch(e){}try{ROAD=null}catch(e){}try{if(typeof setAc==='function')setAc(null)}catch(e){}
  const B=BAGS[iB()],app=document.getElementById('app');
  app.innerHTML=`<section class="scr open pop nbs rhs"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="hic" style="--c:${TC}"><svg viewBox="0 0 64 64"><use href="#bagL"/></svg></span></div>
- <h2 class="bn">${T}</h2><p class="sub">${TS}… رحلاتٌ أعمق من الحقائب</p>
+ <h2 class="bn">${T}</h2><p class="sub">رحلاتٌ أعمق من الحقائب</p>
  <div class="nbc">
- <button class="nbd" data-bag="${iB()}" style="--c:${B.color}"><span class="ni"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 18c-6-5-14-6-22-5v34c8-1 16 0 22 5 6-5 14-6 22-5V13c-8-1-16 0-22 5z"/><path d="M32 18v34"/></svg></span><span class="nt"><b>${B.name}</b><span>علوم القرآن: كيف نزل، وكيف جُمع وكُتب، وكيف نفهمه</span><small>${line(iB())}</small></span><i aria-hidden="true">‹</i></button>
- </div><p class="nbn">ويُحفظ ما تتمّه من أبوابها.</p></section>`;
+ <button class="nbd${OPEN()?'':' rlkd'}" ${OPEN()?`data-bag="${iB()}"`:'disabled aria-disabled="true"'} style="--c:${B.color}"><span class="ni"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 18c-6-5-14-6-22-5v34c8-1 16 0 22 5 6-5 14-6 22-5V13c-8-1-16 0-22 5z"/><path d="M32 18v34"/></svg></span><span class="nt"><b>${B.name}</b><span>علوم القرآن: كيف نزل، وكيف جُمع وكُتب، وكيف نفهمه</span><small>${OPEN()?line(iB()):'مقفلة'}</small></span><i aria-hidden="true">‹</i></button>
+ </div>${OPEN()?'<p class="nbn">ويُحفظ ما تتمّه من أبوابها.</p>':`<div class="rlkb">${LOCK}<b>مقفلة</b><span>تُفتح بعد أن تجتاز الامتحان الكامل.</span></div>`}</section>`;
  window.scrollTo(0,0)}
 window.RIHLAT={open:hub};
 function patchHome(sec){const g=sec.querySelector('.bags');if(!g||g.dataset.rh)return;g.dataset.rh=1;
  const a=g.querySelector(`[data-bag="${iB()}"]`);if(!a)return;
  a.removeAttribute('data-bag');a.setAttribute('data-rihlat','');a.setAttribute('aria-label',T);a.style.setProperty('--c',TC);
  const n=a.querySelector('.bn');if(n)n.textContent=T;
- let s=a.querySelector('.bsub');if(!s){s=document.createElement('small');s.className='bsub';a.appendChild(s)}s.textContent=TS}
+ let s=a.querySelector('.bsub');if(!s){s=document.createElement('small');s.className='bsub';a.appendChild(s)}s.innerHTML=OPEN()?'':LOCK+' مقفلة';a.classList.toggle('rlkh',!OPEN())}
 function patchBag(sec){const h=sec.querySelector('h2.bn'),x=sec.querySelector('.bar .x[data-home]');if(!h||!x)return;
  if(h.textContent.trim()!==BAGS[iB()].name)return;
  x.removeAttribute('data-home');x.setAttribute('data-rihlat','');x.setAttribute('aria-label','رجوع إلى «'+T+'»')}
