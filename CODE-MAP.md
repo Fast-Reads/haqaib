@@ -120,8 +120,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/103-dua-tash.css` | 0 | b5 duas vowelled + word meanings |
 | `js/feat/104-dua-tash.js` | 1 | b5 duas vowelled + word meanings |
 | `js/feat/105-sl-tash.js` | 4 | «سننُ يومك» vowelled + meanings |
-| `css/106-zk-theme.css` | 8 | طمأنينة card design (ورد اليوم, Ruqaa title…) |
-| `js/feat/107-zk-theme.js` | 4 | طمأنينة card design (ورد اليوم, Ruqaa title…) |
+| `css/106-zk-theme.css` | 11 | طمأنينة card design (ورد اليوم, Ruqaa title…) |
+| `js/feat/107-zk-theme.js` | 6 | طمأنينة card design (ورد اليوم, Ruqaa title…) |
 | `js/feat/108-zk-split.js` | 1 | طمأنينة: الإخلاص والمعوّذتان each on its own card |
 | `css/109-zk-basmala.css` | 0 | طمأنينة: basmala on its own line |
 | `js/feat/110-zk-basmala.js` | 0 | طمأنينة: basmala on its own line |
@@ -159,13 +159,14 @@ Other functions: grep `function NAME` in js/core.
 
 - `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`
 - `duaHTML`: `039-levels-cards.js` → `104-dua-tash.js`, `112-du-lav.js`
-- `end`: `042-flow.js` → `062-rewards.js`, `116-du-flow.js`
-- `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`
+- `end`: `042-flow.js` → `062-rewards.js`, `107-zk-theme.js`, `116-du-flow.js`
+- `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`
 - `home`: `027-home-bag.js` → `049-hifz.js`, `062-rewards.js`, `070-theme-ui.js`, `087-salat.js`, `089-lib-link.js`
 - `learn`: `026-state.js` → `062-rewards.js`
 - `road`: `040-road-sunan-about.js` → `062-rewards.js`
 - `roadAt`: `040-road-sunan-about.js` → `062-rewards.js`
 - `run`: `042-flow.js` → `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`
+- `slideHTML`: `030-cards.js` → `107-zk-theme.js`
 - `sunList`: `040-road-sunan-about.js` → `105-sl-tash.js`
 - `taleHTML`: `039-levels-cards.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `114-b8-garden.js`
 - `trip`: `026-state.js` → `060-keepsakes.js`, `062-rewards.js`
