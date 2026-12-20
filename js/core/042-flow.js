@@ -83,7 +83,7 @@ function end(){
  if(played){r.best=Math.max(r.best||0,G.sc);r.last=Date.now();r.miss=games.filter(i=>G.ans[i]!==true);if(G.m!=null)r.m=G.m;save()}
  if(G.daily){const dm=new Set(S.dmiss||[]);games.forEach(i=>{const k=t.cards[i].key;if(G.ans[i]===false)dm.add(k);else if(G.ans[i]===true)dm.delete(k)});S.dmiss=[...dm];save()}
  const st=starOf(G.sc,n),m=G.m!=null?G.m:r.m,mc=t.cards.find(c=>c.t==='mission');
- if(t.hisn){document.getElementById('endin').innerHTML=`<div class="endc pop"><h2 class="rvh">${t.name}</h2><p>في حفظ الله… وكلّ يومٍ يختفي من النصّ أكثر، حتى تحفظه.</p><button class="cta" data-home>إلى الحقائب</button><button class="ghost" data-bag="${G.bi}">رجوع إلى الحقيبة</button></div>`;return}
+ if(t.hisn){document.getElementById('endin').innerHTML=`<div class="endc pop"><h2 class="rvh">${t.name}</h2><button class="cta" data-home>إلى الحقائب</button><button class="ghost" data-bag="${G.bi}">رجوع إلى الحقيبة</button></div>`;return}
  const rb=!G.daily&&BAGS[G.bi]&&BAGS[G.bi].kind==='random';
  if(rb){document.getElementById('endin').innerHTML=`<div class="endc pop"><h2 class="rvh">${t.name}</h2><p>لا تنسَ عملَ اليوم.</p><button class="cta" data-rand="${G.bi}">آيةٌ أخرى</button><button class="ghost" data-home>إلى الحقائب</button></div>`;return}
  const LB=BAGS[G.bi];if(!G.daily&&!G.mix&&LB&&LB.lv&&G.ti!=null&&LB.titles[G.ti]&&LB.titles[G.ti].id===t.id){const n2=nLv(t),s2=lvSt(G.sc,n2),pv=lvStars(t);S.lvd=S.lvd||{};S.lvd[t.id]=Math.max(s2,pv);save();

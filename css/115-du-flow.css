@@ -1,0 +1,19 @@
+/*DU-FLOW*/
+/* «فإنّي قريب»: انتقالٌ سلس من باب إلى الباب الذي بعده */
+html[data-du] #feed .sl.dunx{background:var(--dl-bg)!important;color:var(--dl-ink)!important;transition:background-color .45s ease}
+html[data-du] #feed .sl.dunx .bgx{background:var(--dl-c1) right top/100% auto no-repeat,var(--dl-c2) left bottom/100% auto no-repeat,var(--dl-bg)!important;opacity:1!important;filter:none!important;animation:none!important}
+html[data-du] #feed .sl.dunx .bgx::before,html[data-du] #feed .sl.dunx .bgx::after{display:none!important}
+html[data-du] #feed .sl:is([data-t="dua"],[data-i="end"]){transition:background-color .45s ease}
+.dunx .dlin{justify-content:flex-start}
+.dunx-mid{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.dunx-k{margin:0;display:inline-flex;border-radius:999px;padding:6px 16px;background:var(--dl-ac);color:var(--dl-ack);font:700 13.5px/1.5 'HQ Tajawal','Tajawal',"Noto Naskh Arabic",sans-serif}
+.dunx-n{margin:0;font:700 14px/1.6 'HQ Tajawal','Tajawal',"Noto Naskh Arabic",sans-serif;color:var(--dl-mut)}
+.dunx-dots{display:flex;gap:6px;margin-top:6px}
+.dunx-dots i{width:7px;height:7px;border-radius:50%;background:var(--dl-ac);opacity:.35;animation:dunxd 1s ease-in-out infinite}
+.dunx-dots i:nth-child(2){animation-delay:.15s}.dunx-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dunxd{50%{opacity:1;transform:translateY(-3px)}}
+#feed.dufin .sl:first-child .dl-card,#feed.dufin .sl:first-child .dl-foot{animation:dufin .5s cubic-bezier(.2,.8,.3,1) both}
+#feed.dufin .sl:first-child .dl-foot{animation-delay:.08s}
+@keyframes dufin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+html[data-du] #feed .sl[data-i="end"] .dunx-h{margin:10px 0 0;font:700 12.5px/1.5 'HQ Tajawal','Tajawal',sans-serif;color:var(--dl-mut);opacity:.85}
+@media (prefers-reduced-motion:reduce){#feed.dufin .sl:first-child .dl-card,#feed.dufin .sl:first-child .dl-foot,.dunx-dots i{animation:none}}

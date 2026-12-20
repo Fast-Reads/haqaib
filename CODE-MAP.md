@@ -55,7 +55,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/core/039-levels-cards.js` | 11 | ENGINE: levels (lvLocked…), tree/flip/num/build/gate cards, mus/tale/dua/sum/sort html |
 | `js/core/040-road-sunan-about.js` | 10 | ENGINE: travellers' road, «سننُ يومك» screen, play(), about |
 | `js/core/041-gloss.js` | 57 | ENGINE+DATA: word meanings (GLS, HGLS), gwPop, glossAll |
-| `js/core/042-flow.js` | 12 | ENGINE: run() builds a title's feed, daily feed, enter/advance/answer, end() card |
+| `js/core/042-flow.js` | 11 | ENGINE: run() builds a title's feed, daily feed, enter/advance/answer, end() card |
 | `js/core/043-events.js` | 5 | ENGINE: the main click handler (data-* buttons) |
 | `js/data/044-fixes-1.js` | 16 | DATA patches: XBAGS merge, b1 g9, b14 najjar, colours, de-dup, b11 tajweed extra, disputed adhkar filter |
 | `js/data/045-b7-nawm-ruqya.js` | 26 | DATA b7 «طمأنينة»: أذكار النوم h2 + الرقية h3 |
@@ -128,6 +128,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/112-du-lav.js` | 3 | b5 «فإنّي قريب» design, colour per title d1–d6 |
 | `css/113-b8-garden.css` | 11 | b8 design «ربيع», colour per title |
 | `js/feat/114-b8-garden.js` | 3 | b8 design «ربيع», colour per title |
+| `css/115-du-flow.css` | 1 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
+| `js/feat/116-du-flow.js` | 2 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
 
 ## Bags (files that mention each bag id)
 
@@ -136,7 +138,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - **b2**: `017-b2-prizes.js`, `026-state.js`, `043-events.js`, `044-fixes-1.js`, `046-fixes-2.js`, `096-bag-order.js`
 - **b3**: `018-b3-iqtarabat.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `075-last-merge.js`
 - **b4**: `019-b4-114.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `074-sura-merge.js`
-- **b5**: `020-b5-fainni-qarib.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `096-bag-order.js`, `112-du-lav.js`
+- **b5**: `020-b5-fainni-qarib.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `096-bag-order.js`, `112-du-lav.js`, `116-du-flow.js`
 - **b6**: `022-b6-sunna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `073-nabi-merge.js`
 - **b7**: `023-b7-tamaneena.js`, `026-state.js`, `034-puzzles.js`, `044-fixes-1.js`, `045-b7-nawm-ruqya.js`, `062-rewards.js`, `071-hqnav.js`, `096-bag-order.js`, `101-zk-show.js`, `108-zk-split.js`
 - **b8**: `024-b8-jannah.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `075-last-merge.js`, `114-b8-garden.js`
@@ -156,17 +158,16 @@ Other functions: grep `function NAME` in js/core.
 
 - `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`
 - `duaHTML`: `039-levels-cards.js` → `104-dua-tash.js`, `112-du-lav.js`
-- `end`: `042-flow.js` → `062-rewards.js`
+- `end`: `042-flow.js` → `062-rewards.js`, `116-du-flow.js`
 - `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`
 - `home`: `027-home-bag.js` → `049-hifz.js`, `062-rewards.js`, `070-theme-ui.js`, `087-salat.js`, `089-lib-link.js`
 - `learn`: `026-state.js` → `062-rewards.js`
 - `road`: `040-road-sunan-about.js` → `062-rewards.js`
 - `roadAt`: `040-road-sunan-about.js` → `062-rewards.js`
-- `run`: `042-flow.js` → `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`
+- `run`: `042-flow.js` → `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`
 - `sunList`: `040-road-sunan-about.js` → `105-sl-tash.js`
 - `taleHTML`: `039-levels-cards.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `114-b8-garden.js`
 - `trip`: `026-state.js` → `060-keepsakes.js`, `062-rewards.js`
 - `zkHTML`: `029-adhkar.js` → `045-b7-nawm-ruqya.js`, `107-zk-theme.js`, `110-zk-basmala.js`
 - `zkM`: `029-adhkar.js` → `045-b7-nawm-ruqya.js`, `101-zk-show.js`
-- `zkPrep`: `029-adhkar.js` → `108-zk-split.js`
 - `zkTap`: `029-adhkar.js` → `107-zk-theme.js`
