@@ -25,7 +25,7 @@ DESC = {
  'gloss':'ENGINE+DATA: word meanings (GLS, HGLS), gwPop, glossAll','flow':'ENGINE: run() builds a title\'s feed, daily feed, enter/advance/answer, end() card',
  'events':'ENGINE: the main click handler (data-* buttons)','fixes-1':'DATA patches: XBAGS merge, b1 g9, b14 najjar, colours, de-dup, b11 tajweed extra, disputed adhkar filter',
  'b7-nawm-ruqya':'DATA b7 «طمأنينة»: أذكار النوم h2 + الرقية h3','fixes-2':'DATA patches: b11 تلاوة حيّة, b2 renamed «حقيبةٌ ثقيلة»',
- 'prizes-2':'ENGINE: prizes() page, pzOpts, prize, pzReveal (current versions)','boot':'ENGINE: start (daily feed or home) + new-day check',
+ 'prizes-2':'ENGINE: prizes() page, pzOpts, prize, pzReveal (current versions)','boot':'ENGINE: start (daily feed or home) + new-day check. HQ_DAILY_OFF=true hides «زاد اليوم» (set false to bring it back)',
  'hifz':'memorisation mode for b15 surahs','story-yusuf':'story «يوسف» player','sysback':'phone back button = on-screen back',
  'sw-register':'registers sw.js','seerah-hijra':'seerah story «الهجرة» (data+player)','seerah-madina':'seerah story «المدينة»','seerah-badr':'seerah story «بدر»',
  'seerah-uhud':'seerah story «أحد»','seerah-ahzab':'seerah story «الأحزاب»','seerah-hudaybiya':'seerah story «الحديبية»','seerah-makka':'seerah story «فتح مكّة»',
@@ -67,7 +67,8 @@ o = ['# CODE-MAP — حقائب المسافر', '',
  '- `js/data/` = content (bags, cards). `js/core/` = the engine (was one big script, split in order). `js/feat/` = later features/patches, each self-contained. `css/` = styles, same order as before.',
  '- Release: `python3 tools/release.py N` (sets `sw.js` version and every `?v=N` in index.html, rebuilds the offline list). Without it phones may keep old files.',
  '- New feature: add `css/NNN-name.css` / `js/feat/NNN-name.js` (next number), link it at the end of `index.html`, add a line to DESC in `tools/map.py`, run `python3 tools/map.py`.',
- '- A bag\'s content can be changed by several files: see **Bags** below.', '',
+ '- A bag\'s content can be changed by several files: see **Bags** below.',
+ '- Switched off for now: «زاد اليوم» (daily feed) via `HQ_DAILY_OFF=true` in `js/core/048-boot.js` (set false to bring it back); travellers\' road via `HQ_ROAD_OFF` in `js/feat/061-road-off.js`.', '',
  '## Files', '', '| file | KB | what |', '|---|---:|---|']
 o += ['| `%s` | %d | %s |' % r for r in rows]
 o += ['', '## Bags (files that mention each bag id)', '']

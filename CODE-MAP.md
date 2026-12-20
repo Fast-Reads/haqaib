@@ -9,6 +9,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - Release: `python3 tools/release.py N` (sets `sw.js` version and every `?v=N` in index.html, rebuilds the offline list). Without it phones may keep old files.
 - New feature: add `css/NNN-name.css` / `js/feat/NNN-name.js` (next number), link it at the end of `index.html`, add a line to DESC in `tools/map.py`, run `python3 tools/map.py`.
 - A bag's content can be changed by several files: see **Bags** below.
+- Switched off for now: «زاد اليوم» (daily feed) via `HQ_DAILY_OFF=true` in `js/core/048-boot.js` (set false to bring it back); travellers' road via `HQ_ROAD_OFF` in `js/feat/061-road-off.js`.
 
 ## Files
 
@@ -61,7 +62,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/data/045-b7-nawm-ruqya.js` | 26 | DATA b7 «طمأنينة»: أذكار النوم h2 + الرقية h3 |
 | `js/data/046-fixes-2.js` | 4 | DATA patches: b11 تلاوة حيّة, b2 renamed «حقيبةٌ ثقيلة» |
 | `js/core/047-prizes-2.js` | 7 | ENGINE: prizes() page, pzOpts, prize, pzReveal (current versions) |
-| `js/core/048-boot.js` | 0 | ENGINE: start (daily feed or home) + new-day check |
+| `js/core/048-boot.js` | 0 | ENGINE: start (daily feed or home) + new-day check. HQ_DAILY_OFF=true hides «زاد اليوم» (set false to bring it back) |
 | `js/feat/049-hifz.js` | 24 | memorisation mode for b15 surahs |
 | `js/feat/050-story-yusuf.js` | 21 | story «يوسف» player |
 | `js/feat/051-sysback.js` | 1 | phone back button = on-screen back |
