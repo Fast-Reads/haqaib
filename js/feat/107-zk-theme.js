@@ -17,7 +17,7 @@ zkHTML=function(c,i){const k=th();if(!k)return _h.apply(this,arguments);
  <h2 class="zt-title">${G.t.name}</h2>
  <div class="zt-card"><span class="zt-q">${QUOTE}</span><p class="zt-h">${c.h}</p>
  <div class="zx${q?' zq':''}${c.x.split(/\s+/).length<=7?' ztc':''}">${c.x}</div>
- <div class="zt-chips"><span class="zt-n">${c.rd?`الجولة ${ar(c.rd)} من ${ar(c.rdN)}`:times(c.n)}${dots}</span><span class="zt-s${/﴿/.test(c.s)?' zt-sq':''}">${/﴿/.test(c.s)||ref(c.s)?c.s:'رواه '+c.s}${c.g==='صحيح'&&!c.ng?'<b class="zt-g">صحيح</b>':''}</span></div>
+ <div class="zt-chips"><span class="zt-n">${c.rd?`الجولة ${ar(c.rd)} من ${ar(c.rdN)}`:times(c.n)}${dots}</span><span class="zt-s${/﴿/.test(c.s)?' zt-sq':''}">${/﴿/.test(c.s)||ref(c.s)||/^سورة /.test(c.s)?c.s:'رواه '+c.s}${c.g==='صحيح'&&!c.ng?'<b class="zt-g">صحيح</b>':''}</span></div>
  ${c.f?`<p class="zt-f">${c.f}</p>`:''}${c.f2?`<p class="zt-f">${c.f2}</p>`:''}</div>
  <div class="zb"><button class="zc" data-zc="${i}"><span class="z0">اضغط</span><small>من ${ar(c.n)}</small></button></div>
  <div class="zt-foot"><span class="zt-pg"><span>${G.t.name}</span><b>${ar(p+1)} من ${ar(L.length)}</b></span><button class="zt-nx" data-ztnx>${p+1<L.length?'يتبع <span class="ztar" aria-hidden="true"></span>':'تمّ ✓'}</button></div></div>`};
