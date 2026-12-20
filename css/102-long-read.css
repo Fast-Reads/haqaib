@@ -1,0 +1,12 @@
+/*LONG-READ*/
+/* النصوص الطويلة بخطّ «Noto Naskh Arabic» لأنّه أريح للقراءة؛ «أميري» يبقى للعناوين والزخارف، وآيات القرآن تبقى بخطّها */
+html body .dux,html body .ln,html body .stx p,html body .ste p,html body .stl,html body .chx p,html body .cm span,
+html body .rev p,html body .dd,html body .spx,html body .tlq.h,html body .abp blockquote.h,html body .abb,html body .mub,
+html body .slev q,html body .pzq,html body .slz.peek::after,html body .wdcl,html body .sog,html body .zx:not(.zq),
+html body .hjhd,html body .mdhd,html body .bdhd,html body .uhhd,html body .azhd,html body .hbhd,html body .mkhd
+{font-family:"Noto Naskh Arabic",serif!important;font-weight:500!important}
+html body .gq,html body .stq,html body .hjq,html body .mdq,html body .bdq,html body .uhq,html body .azq,html body .hbq,html body .mkq,
+html body .sl[data-t=reel] .ln:first-child
+{font-family:"Noto Naskh Arabic",serif!important;font-weight:600!important}
+html body .dux,html body .zx:not(.zq){line-height:1.8!important}
+html body .rev p.qr{font-family:"Amiri Quran",serif!important;font-weight:400!important}

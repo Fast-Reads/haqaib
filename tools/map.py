@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Regenerates CODE-MAP.md from the files listed in index.html.
+Run after adding/renaming a file: python3 tools/map.py
+Descriptions live in DESC below; a new file without a description gets '?' — add one here."""
+import re, os
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DESC = {
+ 'tokens':'colour tokens (--k-*) used everywhere','theme-engine':'app colours chosen by the user (palettes, derived colours); runs first',
+ 'hqbg':'optional page backgrounds (patterns)','main-base':'base CSS variables, body, fonts','main-home-bag':'home screen + bag page',
+ 'main-feed':'card feed (slides) basics','main-shell':'main look of cards, buttons, end card, sheets','main-hifz-mode':'memorisation mode (وضع الحفظ)',
+ 'main-paper':'«paper» theme + Naskh, puzzles paper, trip labels','main-fixes':'many small later CSS fixes (heavy bag, no-share, exam note, version)',
+ 'suwar':'DATA b15 «السُّوَر» (Quran pages for reading/hifz) as window.XBAGS','hf-last':'«last memorised» box','lightonly':'force light colour scheme',
+ 'flowers':'flower icon colours per theme','read-designs':'FLW flower svg + reading designs helpers',
+ 'bags-b1':'DATA: const BG (card backgrounds) + BAGS with b1 «كأنّك معه ﷺ»','b2-prizes':'DATA: PRIZES + b2 (prizes bag «حقيبةٌ ثقيلة»)',
+ 'b3-iqtarabat':'DATA b3 «اقتربت الساعة»','b4-114':'DATA b4 «١١٤» (surah intros) + SUWAR2','b5-fainni-qarib':'DATA b5 «فإنّي قريب» (6 dua titles d1–d6)',
+ 'sunan-list':'DATA SL «سننُ يومك» list','b6-sunna':'DATA b6 «سنّةٌ تعود»','b7-tamaneena':'DATA b7 «طمأنينة»: أذكار الصباح h0 + المساء h1',
+ 'b8-jannah':'DATA b8 «فيها ما تشتهي الأنفس»','b9-qif-huna':'DATA b9 «قِف هنا» (random verse)',
+ 'state':'ENGINE: storage S/save, helpers (ar, shuffle, isQ…), progress, trip, learn sheet','home-bag':'ENGINE: home(), mix picker, bag() page',
+ 'prizes':'ENGINE: hijri date, today\'s prizes, prize drawing (prizes() itself is in prizes-2)','adhkar':'ENGINE: today(), tasbih, adhkar cards zk* (zkHTML, zkTap, zkPrep)',
+ 'cards':'ENGINE: story/chat/match/spot/challenge cards, slideHTML (card type → html), drawCard, levels','review':'ENGINE: order cards, spaced review (srs*), withReview',
+ 'b10-puzzle':'DATA: PATHS, PZL + b10 «استراحة المسافر» (puzzles)','b17-bayna-daffatayn':'DATA b17 «بينَ الدفّتين»',
+ 'puzzles':'ENGINE: puzzle games (gs, slz, mm, ph, wd, cn, tl), cnt()','b12-nahnu-naqus':'DATA b12 «نحن نقصُّ عليك» (prophets\' stories)',
+ 'b13-mudgha':'DATA b13 «المُضغة»','b11-rattil':'DATA b11 «ورتِّل» (tajweed)','b14-illa-ma-saa':'DATA b14 «إلّا ما سعى»',
+ 'levels-cards':'ENGINE: levels (lvLocked…), tree/flip/num/build/gate cards, mus/tale/dua/sum/sort html','road-sunan-about':'ENGINE: travellers\' road, «سننُ يومك» screen, play(), about',
+ 'gloss':'ENGINE+DATA: word meanings (GLS, HGLS), gwPop, glossAll','flow':'ENGINE: run() builds a title\'s feed, daily feed, enter/advance/answer, end() card',
+ 'events':'ENGINE: the main click handler (data-* buttons)','fixes-1':'DATA patches: XBAGS merge, b1 g9, b14 najjar, colours, de-dup, b11 tajweed extra, disputed adhkar filter',
+ 'b7-nawm-ruqya':'DATA b7 «طمأنينة»: أذكار النوم h2 + الرقية h3','fixes-2':'DATA patches: b11 تلاوة حيّة, b2 renamed «حقيبةٌ ثقيلة»',
+ 'prizes-2':'ENGINE: prizes() page, pzOpts, prize, pzReveal (current versions)','boot':'ENGINE: start (daily feed or home) + new-day check',
+ 'hifz':'memorisation mode for b15 surahs','story-yusuf':'story «يوسف» player','sysback':'phone back button = on-screen back',
+ 'sw-register':'registers sw.js','seerah-hijra':'seerah story «الهجرة» (data+player)','seerah-madina':'seerah story «المدينة»','seerah-badr':'seerah story «بدر»',
+ 'seerah-uhud':'seerah story «أحد»','seerah-ahzab':'seerah story «الأحزاب»','seerah-hudaybiya':'seerah story «الحديبية»','seerah-makka':'seerah story «فتح مكّة»',
+ 'keepsakes':'story keepsakes in «رحلتي»','road-off':'flag: travellers\' road hidden (HQ_ROAD_OFF)','rewards':'rewards: books on the shelf, library «مكتبتي», cups, challenges, «بقي سؤال…» end messages (big IIFE)',
+ 'install':'«add to home screen» banner','stats':'goatcounter events','seerah-bag':'adds bag «على خُطاه ﷺ» (bs)','swipe-cue':'swipe hint in stories',
+ 'theme-ui':'page «ألوان التطبيق» (palettes, backgrounds, own colours)','hqnav':'scroll hint + first-open guide sheet per bag (steps())',
+ 'seerah-gloss':'seerah stories: arrows + word meanings','nabi-merge':'home: one bag «مع النبي ﷺ» (bs, b1, b6)','sura-merge':'home: one bag «١١٤» (b4, b15, b11, b12)',
+ 'last-merge':'home: one bag «المحطّة الأخيرة» (b3, b8)','seerah-play':'seerah stories more interactive (questions for adults)','fit-text':'«اختر نهايتك» text fit',
+ 'zahi-motion':'theme «زاهي»: card entry motion','zahi-font':'theme «زاهي»: Baloo font','card-ux':'card text sizes','vols':'library volumes look',
+ 'wordmark':'home title wordmark per theme','theme-bag':'home bag icon per theme','read-designs-css':'reading designs CSS','pzh-big':'puzzle header look',
+ 'salat':'prayer times page «مواقيت الصلاة»','title-hier':'title sizes on bag pages','lib-link':'«مكتبتي» link on home','opt-designs':'answer options look (stickers)',
+ 'quran-font':'verses in ﴿﴾ get the Quran font','rihlat-big':'«رحلات» / b17 big card designs','rihlat-hub':'home bag «رحلات» (level 2 bags)',
+ 'bag-order':'order of bags on home (ORD)','nx-dir':'next arrow direction','zk-dir':'adhkar: vertical/horizontal swipe','zk-show':'طمأنينة: text always shown, fit to card, view switch',
+ 'long-read':'long texts in Naskh','dua-tash':'b5 duas vowelled + word meanings','sl-tash':'«سننُ يومك» vowelled + meanings','zk-theme':'طمأنينة card design (ورد اليوم, Ruqaa title…)',
+ 'zk-split':'طمأنينة: الإخلاص والمعوّذتان each on its own card','zk-basmala':'طمأنينة: basmala on its own line','du-lav':'b5 «فإنّي قريب» design, colour per title d1–d6',
+ 'b8-garden':'b8 design «ربيع», colour per title','du-flow':'b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card',
+}
+h = open(os.path.join(R, 'index.html'), encoding='utf8').read()
+files = [f.split('?')[0] for f in re.findall(r'(?:href|src)="((?:css|js)/[^"]+)"', h)]
+def key(f):
+    k = re.sub(r'^\d+-', '', os.path.basename(f)).rsplit('.', 1)[0]
+    return k + '-css' if (k + '-css') in DESC and f.endswith('.css') else k
+rows = []; defs = {}; wraps = {}; bags = {}
+for f in files:
+    s = open(os.path.join(R, f), encoding='utf8').read()
+    rows.append((f, len(s.encode()) // 1024, DESC.get(key(f), '?')))
+    if f.endswith('.js'):
+        iife = re.match(r'\s*(?:/\*[^*]*\*/)?\s*\(\s*(?:function\s*\(\)|\(\)\s*=>)', s)
+        if not iife:  # top-level functions are global; inside an IIFE they are private
+            for m in re.finditer(r'(?m)^\s*(?:async\s+)?function\s+(\w+)\s*\(', s): defs.setdefault(m.group(1), []).append(f)
+        for m in re.finditer(r'(?<![\w.$])(?:window\.)?(\w+)\s*=\s*(?:async\s+)?function\b', s):
+            n = m.group(1)
+            if n in defs or re.search(r'(?:const|let|var)\s+_\w*\s*=\s*(?:window\.)?%s\b' % n, s): wraps.setdefault(n, []).append(f)
+    for b in set(re.findall(r"""['"](b\d{1,2}|bs)['"]""", s)): bags.setdefault(b, []).append(f)
+o = ['# CODE-MAP — حقائب المسافر', '',
+ 'Read this first. Open only the file you need. Load order = order in `index.html` (the number prefix shows it).',
+ 'All files are classic scripts sharing one global scope: a later file may wrap a function of an earlier one (`const _x=x; x=function(){…_x()…}`), so check **Wrapped in** below before editing a function.', '',
+ '## Rules', '',
+ '- `js/data/` = content (bags, cards). `js/core/` = the engine (was one big script, split in order). `js/feat/` = later features/patches, each self-contained. `css/` = styles, same order as before.',
+ '- Release: `python3 tools/release.py N` (sets `sw.js` version and every `?v=N` in index.html, rebuilds the offline list). Without it phones may keep old files.',
+ '- New feature: add `css/NNN-name.css` / `js/feat/NNN-name.js` (next number), link it at the end of `index.html`, add a line to DESC in `tools/map.py`, run `python3 tools/map.py`.',
+ '- A bag\'s content can be changed by several files: see **Bags** below.', '',
+ '## Files', '', '| file | KB | what |', '|---|---:|---|']
+o += ['| `%s` | %d | %s |' % r for r in rows]
+o += ['', '## Bags (files that mention each bag id)', '']
+for b in sorted(bags, key=lambda x: (x != 'bs', int(x[1:]) if x[1:].isdigit() else 0)):
+    o.append('- **%s**: %s' % (b, ', '.join('`%s`' % os.path.basename(x) for x in bags[b])))
+o += ['', '## Global functions that later files wrap or replace (defined in → changed in)', '', 'Other functions: grep `function NAME` in js/core.', '']
+for n in sorted(set(defs) | set(wraps)):
+    d = defs.get(n, []); w = wraps.get(n, [])
+    if not w: continue
+    o.append('- `%s`: %s%s' % (n, ', '.join('`%s`' % os.path.basename(x) for x in d) or '—', (' → ' + ', '.join('`%s`' % os.path.basename(x) for x in w)) if w else ''))
+open(os.path.join(R, 'CODE-MAP.md'), 'w', encoding='utf8').write('\n'.join(o) + '\n')
+miss = [r[0] for r in rows if r[2] == '?']
+print('CODE-MAP.md: %d files, %d wrapped functions%s' % (len(rows), len(wraps), ('; no description: ' + ', '.join(miss)) if miss else ''))

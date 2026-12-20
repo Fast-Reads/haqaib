@@ -1,0 +1,12 @@
+/*THEME-BAG*/
+.home .hd h1.wm .wmb{display:none}
+.home .hd h1.wm{display:inline-flex!important;flex-direction:column;align-items:center}
+.home .hd h1.wm .wmb{width:58px;height:50px;margin:-12px 0 -6px;animation:zbagbob 3.2s ease-in-out infinite}
+html:not([data-hqfl]):not([data-hqmf]):not([data-hqst]) .home .hd h1.wm .wmb-a{display:block}
+html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home .hd h1.wm .wmb-z{display:block}
+html[data-hqmf] .home .hd h1.wm .wmb-r{display:block;width:64px;height:54px}
+html[data-hqst] .home .hd h1.wm .wmb-s{display:block}
+html[data-hqmf] .home .hd h1.wm{background:none;padding:0}
+html[data-hqmf] .home .hd h1.wm .tx{background:linear-gradient(transparent 58%,var(--my) 58%,var(--my) 86%,transparent 86%);padding:0 8px}
+html[data-hqst] .home:before{height:286px}
+@media (prefers-reduced-motion:reduce){.home .hd h1.wm .wmb{animation:none}}

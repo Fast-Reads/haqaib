@@ -1,0 +1,9 @@
+/*WORDMARK*/
+.home .hd h1 .wmb{display:none}
+html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home .hd h1.wm{display:inline-flex;flex-direction:column;align-items:center;background:none;padding:0}
+html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home .hd h1.wm .wmb-z{display:block;width:58px;height:50px;margin:-14px 0 -8px;animation:zbagbob 3.2s ease-in-out infinite}
+html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home .hd h1.wm .tx{position:relative;padding:0 6px}
+html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home .hd h1.wm .tx:after{content:"";position:absolute;left:8%;right:8%;bottom:.18em;height:9px;border-radius:9px;background:#f0643a;z-index:-1;transform:rotate(-1.5deg)}
+html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home:before{height:296px}
+@keyframes zbagbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){html[data-hqfl]:not([data-hqmf]):not([data-hqst]) .home .hd h1.wm .wmb{animation:none}}

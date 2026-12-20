@@ -1,0 +1,8 @@
+/*FLOWERS*/
+html{--fwA:#d9894f;--fwB:#e9b44c;--fwC:#8a9a6b;--fcA:#5a3b26;--fcB:#fff3d6;--fwL:#a7b58a}
+html[data-hqfl]{--fwA:#f0643a;--fwB:#f6c454;--fwC:#2f6fb0;--fcA:#36424e;--fcB:#fff;--fwL:#8fb98a}
+html[data-hqmf]{--fwA:#f4878f;--fwB:#f7c548;--fwC:#9b7fd4;--fcA:#1d1d1f;--fcB:#fff;--fwL:#9cc59a}
+html[data-hqst]{--fwA:#ef5a43;--fwB:#c9a24a;--fwC:#f4f1ea;--fcA:#2e2f31;--fcB:#f4f1ea;--fwL:#7f8f6a}
+.flw{display:inline-block;width:1em;height:1em;vertical-align:-.14em}
+.endc .big .flw{width:1.1em;height:1.1em}
+.mc .mb .flw{width:30px;height:30px;--fwA:#fff7ec;--fcA:#5d4ea0;opacity:.9}

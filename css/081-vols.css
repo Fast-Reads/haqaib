@@ -1,0 +1,11 @@
+/*VOLS*/
+.rwpgs{max-width:420px;margin:-6px auto 16px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.04);text-align:center}
+.rwpgs b{display:block;font:700 15px/1.6 "Amiri",serif;color:var(--k-2a241c)}
+.rwpgs .d{display:flex;justify-content:center;gap:6px;margin:6px 0}
+.rwpgs .d i{width:22px;height:28px;border-radius:2px 5px 5px 2px;border:1.5px solid #c9a457;background:transparent}
+.rwpgs .d i.on{background:#e3c27a}
+.rwpgs small{display:block;font:500 12.5px/1.8 "Noto Naskh Arabic",serif;color:var(--k-7a6e5c)}
+.rwvl{margin:-4px 0 8px;font-size:12.5px;line-height:1.7;opacity:.8}
+html[data-hqfl] .rwpgs{background:#fff;border:2px solid var(--fn,#36424e)}
+html[data-hqfl] .rwpgs .d i{border-color:var(--fn,#36424e)}
+html[data-hqfl] .rwpgs .d i.on{background:var(--fo,#f0643a)}

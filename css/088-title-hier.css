@@ -1,0 +1,6 @@
+/*TITLE-HIER*/
+.hfsu .hfsn{font-size:35px!important;font-weight:800!important;line-height:1.25!important;margin:0 0 4px!important}
+.hfsu .hfsm{font-size:12.5px!important;font-weight:400!important;opacity:.72;margin:0 0 18px!important}
+.ti h3{font-size:20px!important;font-weight:800!important;line-height:1.35!important;margin:0!important}
+.ti p{font-size:12.5px!important;font-weight:400!important;opacity:.8;margin-top:4px!important;line-height:1.6!important}
+html[data-hqfl] .hfsu .hfsn{color:var(--fo,#f0643a)!important}

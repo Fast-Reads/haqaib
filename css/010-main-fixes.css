@@ -1,0 +1,117 @@
+/*NASKH*/
+body{font-family:"Noto Naskh Arabic",serif}
+.hftf{margin:2px 0 10px;text-align:center}
+.hftf summary{list-style:none;display:inline-block;cursor:pointer;font:600 14.5px "Noto Naskh Arabic",serif;color:var(--ac);border-bottom:1px dotted rgba(var(--acr),.6);padding:2px 4px}
+.hftf summary::-webkit-details-marker{display:none}
+.hftf[open] summary{opacity:.7}
+.hftf p{margin:8px 0 2px;padding:10px 14px;border-radius:12px;background:var(--k-fbf7ee);border:1px solid var(--rule);font:400 15.5px/1.95 "Noto Naskh Arabic",serif;color:var(--k-3a3228);text-align:start}
+.hftf small{display:block;font:500 11px "Noto Naskh Arabic",serif;color:var(--k-9a8b70);margin-top:2px}
+/*PUZPAPER*/
+.ti .n.pze{font:700 22px/1 "Amiri",serif;color:var(--ac);background:transparent!important}
+.cn.on{background:var(--ac)!important;color:var(--k-fffaf2)!important}
+.cnok{color:var(--k-2a241c)!important}
+.cnok.c0{background:#ebe0c9}.cnok.c1{background:#dfcfae}.cnok.c2{background:#d0b993}.cnok.c3{background:#c2a47c}
+.cnok span{color:#4a3f30}
+.mc .mb{background:linear-gradient(135deg,#9a6c48,#76502f)!important;color:rgba(255,250,242,.55)!important}
+.mc .mf{color:var(--k-2a241c)!important}
+.mc .mf em{color:var(--k-8b5e3c)!important}
+.mc.p .mf{background:var(--k-f1e6cf)!important}
+.mc.p .mf em{color:#9a6a1c!important}
+.mc.got .mf{box-shadow:0 0 0 2px #6b8f5e inset!important}
+.wleg .y,.wc.y,.wk.y{background:#5f8f5a!important;border-color:#5f8f5a!important;color:var(--k-fffaf2)!important}
+.wleg .m,.wc.m,.wk.m{background:var(--k-c9973f)!important;border-color:var(--k-c9973f)!important;color:var(--k-fffaf2)!important}
+.sz.ok{background:var(--k-f1e6cf)}
+.slz.peek::after{background:rgba(255,250,242,.97)!important;color:var(--k-2a241c)!important;border:1px solid rgba(var(--acr),.3);font-size:21px!important}
+/*TRIPCSS*/
+.hpg{display:block;width:max-content;max-width:100%;margin:12px auto 0;background:none;border:0;padding:4px 2px 0;color:var(--k-7a6e5c);font:500 13px "Noto Naskh Arabic",serif;text-align:center}
+.hpg b{color:var(--ac);font-weight:700}
+.hpg i{display:block;height:2px;margin-top:5px;background:rgba(var(--acr),.18);border-radius:2px;position:relative;overflow:hidden}
+.hpg i::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:var(--p);background:var(--ac)}
+.rv0{margin:-6px auto 14px;text-align:center;font:500 12px "Noto Naskh Arabic",serif;color:var(--k-9a8b70)}
+.abls{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:22px}
+.hlinks{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,5vw,24px);margin-top:12px;flex-wrap:wrap}
+.hlinks .hlk{font-size:clamp(13px,3.9vw,15px)}
+.abls:empty{margin:0}
+.hlinks .hpg{margin:0}
+.hlk{background:none;border:0;padding:4px 2px 0;font:600 15px "Noto Naskh Arabic",serif;color:var(--ac);border-bottom:2px solid rgba(var(--acr),.18);padding-bottom:5px}
+.abls .abl{margin:0}
+.trp .tpbig{text-align:center;margin:6px 0 10px}
+.trp .tpbig b{display:block;font:700 46px/1.1 "Amiri",serif;color:var(--ac)}
+.trp .tpbig span{display:block;font:500 14px "Noto Naskh Arabic",serif;color:var(--k-6b5f4d);margin:4px 0 10px}
+.trp i{display:block;height:3px;border-radius:3px;background:rgba(var(--acr),.15);overflow:hidden}
+.trp i u{display:block;height:100%;width:var(--p);background:var(--ac);text-decoration:none}
+.trp .tphz{text-align:center;font:500 14px "Noto Naskh Arabic",serif;color:var(--k-6b5f4d);margin:10px 0 0}
+.trp .tphz b{color:var(--ac)}
+/*NOSHARE*/.trp .tpex{margin-top:18px}
+.trp .tpl{margin-top:14px}
+.tpr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;width:100%;padding:12px 2px;background:none;border:0;border-bottom:1px solid rgba(var(--acr),.14);text-align:start;color:var(--k-2a241c)}
+.tpr .tpn{font:700 18px "Amiri",serif}
+.tpr .tpc{font:500 12.5px "Noto Naskh Arabic",serif;color:var(--k-8a7c66)}
+.tpr i{grid-column:1/-1}
+.tpset{margin:24px 0 10px;padding:14px 16px;border-radius:14px;border:1px solid rgba(var(--acr),.2);background:var(--k-fbf7ee)}
+.tpset label{display:flex;gap:10px;align-items:center;font:600 14.5px "Noto Naskh Arabic",serif;color:var(--k-2a241c)}
+.tpset input{width:18px;height:18px;accent-color:var(--ac);flex:none}
+.tpset h4{margin:0;font:700 19px "Amiri",serif;color:var(--k-2a241c)}
+.tpset .tprv{margin:10px 0 12px!important}
+.tpset p{margin:6px 0 0;font:400 13px/1.8 "Noto Naskh Arabic",serif;color:var(--k-7a6e5c)}
+.lrn .lrin{text-align:center;font-size:15px!important;color:var(--k-6b5f4d)!important}
+.lrr{display:block;width:100%;padding:12px 2px 14px;background:none;border:0;border-bottom:1px solid rgba(var(--acr),.14);text-align:start}
+.lrr b{display:block;font:700 19px "Amiri",serif;color:var(--ac);margin-bottom:2px}
+.lrr span{display:block;font:400 15px/1.85 "Noto Naskh Arabic",serif;color:var(--k-3a3228)}
+.lrh{font:700 22px "Amiri",serif;color:var(--k-2a241c);text-align:center;margin:28px 0 4px}
+/*EXAMNOTE*/
+.rdn.dn{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--k-fffaf2)!important}
+.rdex{margin:-4px 0 14px;text-align:center;font:500 13.5px/1.8 "Noto Naskh Arabic",serif;color:var(--ac)}
+.rdexe small{display:block;font:500 13px "Noto Naskh Arabic",serif;color:var(--k-8a7c66);margin-top:4px}
+.rdexe{margin:18px 0 30px;text-align:center;font:700 18px "Amiri",serif;color:var(--ac)}
+.tpex{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:4px 0 6px;padding:12px 16px;border-radius:14px;border:1px solid rgba(var(--acr),.3);background:none}
+.tpex b{font:700 18px "Amiri",serif;color:var(--k-2a241c)}
+.tpex span{font:500 12.5px "Noto Naskh Arabic",serif;color:var(--ac)}
+/*NOPCT*//*CARRY*//*TRIPLBL*/
+.hpg span{font:600 15px "Noto Naskh Arabic",serif;color:var(--ac)}
+/*RESET*/
+.tprs{margin:30px 0 20px;text-align:center}
+.tprs [hidden]{display:none!important}
+.tprs .abl{margin:0 auto;color:#9a6a5a!important;border-bottom-color:rgba(154,106,90,.45)}
+.tprc{padding:14px 16px;border-radius:14px;border:1px solid rgba(154,106,90,.35);background:#fbf3ee;text-align:center}
+.tprc p{margin:0 0 12px;font:400 14px/1.9 "Noto Naskh Arabic",serif;color:var(--k-5a4f40)}
+.tprc .cta{background:#8a4f3c!important;margin-bottom:8px}
+/*NOAHSANT*//*AUDIT1*//*MUSFIX*//*HEAVYCSS*/
+.prp .sub{margin-bottom:6px}
+.prh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font:700 21px/1.4 "Amiri",serif;color:var(--ac);margin:22px 0 4px}
+.prh small{font:500 12px "Noto Naskh Arabic",serif;color:var(--k-9a8b70)}
+.prl{display:flex;flex-direction:column}
+.prr{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid rgba(var(--acr),.14);padding:13px 2px 13px 18px;position:relative;color:var(--k-2a241c);font:600 16px/1.75 "Noto Naskh Arabic",serif}
+.prr::after{content:"‹";position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);color:rgba(var(--acr),.55);font-size:18px}
+.prr em{display:inline-block;font:500 11px "Noto Naskh Arabic",serif;font-style:normal;color:var(--ac);border:1px solid rgba(var(--acr),.4);border-radius:99px;padding:0 8px;margin-inline-end:8px;vertical-align:2px}
+.prr>b{display:block;font:700 19px/1.55 "Amiri",serif;color:var(--ac)}
+.prr>b b{font-size:1.12em}
+.prr>span{display:block;font:500 14.5px/1.7 "Noto Naskh Arabic",serif;color:var(--k-5a4f40)}
+.pzs .pp.pd{font-size:clamp(23px,6.6vw,29px)}
+.pzs .pzo .op b{color:var(--ac)}
+/*HEAVY2CSS*/
+.pzc{margin:14px 0 2px}
+.pzc h4{margin:0 0 8px;font:700 18px "Amiri",serif;color:var(--k-2a241c)}
+.pzcr{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;border:1px solid rgba(var(--acr),.3);background:var(--k-fffaf2);color:var(--k-3a3228);font:600 14px "Noto Naskh Arabic",serif}
+.chip i{font-style:normal;font:500 11.5px "Noto Naskh Arabic",serif;color:var(--k-9a8b70)}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--k-fffaf2)}
+.chip.on i{color:rgba(255,250,242,.75)}
+.prres{margin-top:16px}
+@keyframes hfin1{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes hfin0{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes hfnope{25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+.hfbx.hfin1{animation:hfin1 .25s ease-out}.hfbx.hfin0{animation:hfin0 .25s ease-out}.hfbx.hfnope{animation:hfnope .3s}
+
+.pzg{display:flex;gap:10px;margin:26px 0 12px}
+.pzg button{flex:1;padding:12px 8px;border-radius:14px;border:1px solid rgba(var(--acr),.35);background:var(--k-fffaf2);color:var(--k-3a3228);font:700 16px "Noto Naskh Arabic",serif}
+.pzg button.on{background:var(--ac);border-color:var(--ac);color:var(--k-fffaf2)}
+.pzg+.pzcr{margin-bottom:4px}
+.pzin{margin:10px 0 6px;text-align:center}
+.pzin p{margin:0 0 4px;font:500 15.5px/1.9 "Noto Naskh Arabic",serif;color:var(--k-3a3228)}
+.pzin blockquote{margin:10px 0 4px;font:700 22px/1.7 "Amiri",serif;color:var(--ac)}
+.pzin blockquote small{display:block;font:500 11.5px "Noto Naskh Arabic",serif;color:var(--k-9a8b70)}
+.pzhint{margin:22px 0 10px;text-align:center;font:500 13.5px "Noto Naskh Arabic",serif;color:var(--k-9a8b70)}
+@media (max-height:700px){.stx.fin{margin-top:6px;gap:8px}.ste{margin-top:8px;padding:10px 12px 9px}.ste b{margin-bottom:5px;padding:2px 10px;font-size:12px}.ste p{font-size:16.5px;line-height:1.7}.ste small{margin-top:3px}.stf{padding-top:8px;gap:4px;margin-bottom:2px}.stf .ghost{padding:8px 18px}}
+@media (max-height:600px){.stf span{display:none}.stf{padding-top:4px}.ste small{font-size:11px}}
+.big.lvsc{font-weight:700;font-size:46px;line-height:1.1;font-family:inherit;letter-spacing:0;color:var(--ac);display:flex;align-items:baseline;justify-content:center;gap:10px}.big.lvsc small{font-size:20px;font-weight:500;color:var(--mute);}/*NOSTARS*/.ver{margin:22px 0 4px;text-align:center;font:500 12px "Noto Naskh Arabic",serif;color:#a3957d;letter-spacing:.2px}/*APPVER*/

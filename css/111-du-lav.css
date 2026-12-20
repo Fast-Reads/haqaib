@@ -1,0 +1,43 @@
+/*DU-LAV*/
+@font-face{font-family:'HQ Tajawal';font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l4qkHrRpiYlJ.woff2) format('woff2')}
+@font-face{font-family:'HQ Messiri';font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/elmessiri/v25/K2FhfZBRmr9vQ1pHEey6GIGo8_pv3myYjuUXfJ5ijDz-oQ.woff2) format('woff2')}
+/* «فإنّي قريب» بترتيب قالب «لافندر» وبطاقات طمأنينة، ولكلّ باب ألوان قالب: شروق، نعناع، سماء، زيتون، لافندر، ورد جوري */
+html[data-du]{--dl-card:#fff}
+html[data-du=d1]{--dl-bg:#FBEFE2;--dl-ink:#4A2622;--dl-mut:#8A4A3C;--dl-ac:#EE8B5A;--dl-ack:#4A2622;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%23EE8B5A' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%23EE8B5A' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%23EE8B5A' fill-opacity='.22'/%3E%3C/svg%3E")}
+html[data-du=d2]{--dl-bg:#DDF5EA;--dl-ink:#0E4B36;--dl-mut:#2A6A52;--dl-ac:#3DAE7F;--dl-ack:#fff;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%233DAE7F' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%233DAE7F' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%233DAE7F' fill-opacity='.22'/%3E%3C/svg%3E")}
+html[data-du=d3]{--dl-bg:#D9EDFA;--dl-ink:#0D3557;--dl-mut:#24567F;--dl-ac:#2E7BB8;--dl-ack:#fff;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%232E7BB8' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%232E7BB8' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%232E7BB8' fill-opacity='.22'/%3E%3C/svg%3E")}
+html[data-du=d4]{--dl-bg:#F1F2E6;--dl-ink:#2F3B1E;--dl-mut:#56643C;--dl-ac:#7C8C4A;--dl-ack:#fff;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%237C8C4A' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%237C8C4A' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%237C8C4A' fill-opacity='.22'/%3E%3C/svg%3E")}
+html[data-du=d5]{--dl-bg:#EEEAFB;--dl-ink:#3B2B72;--dl-mut:#5B4C94;--dl-ac:#9B87E0;--dl-ack:#3B2B72;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%239B87E0' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%239B87E0' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%239B87E0' fill-opacity='.22'/%3E%3C/svg%3E")}
+html[data-du=d6]{--dl-bg:#FBE9EC;--dl-ink:#6A1E33;--dl-mut:#8E3C55;--dl-ac:#E07A93;--dl-ack:#fff;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%23E07A93' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%23E07A93' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%23E07A93' fill-opacity='.22'/%3E%3C/svg%3E")}
+html[data-du] #feed .sl:is([data-t="dua"],[data-i="end"]){background:var(--dl-bg)!important;color:var(--dl-ink)!important}
+html[data-du] #feed .sl:is([data-t="dua"],[data-i="end"]) .bgx{background:var(--dl-c1) right top/100% auto no-repeat,var(--dl-c2) left bottom/100% auto no-repeat,var(--dl-bg)!important;opacity:1!important;filter:none!important;animation:none!important}
+html[data-du] #feed .sl:is([data-t="dua"],[data-i="end"]) .bgx::before,html[data-du] #feed .sl:is([data-t="dua"],[data-i="end"]) .bgx::after,html[data-du] #feed .sl[data-t="dua"] .swipe{display:none!important}
+html[data-du] #feed .sl[data-t="dua"] .in{zoom:1!important}
+html[data-du] #app>.top .ttl{visibility:hidden}
+.dlin{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;width:100%;text-align:center;color:var(--dl-ink)}
+.dl-top{display:flex;align-items:center;justify-content:center;gap:7px;font:700 13.5px/1.4 'HQ Tajawal','Tajawal',"Noto Naskh Arabic",sans-serif;color:var(--dl-mut)}
+.dl-top svg{width:20px;height:20px;flex:0 0 auto;color:var(--dl-ac)}
+.dl-title{margin:2px 0 0;font:700 clamp(30px,9vw,40px)/1.3 'HQ Messiri','El Messiri',"Noto Naskh Arabic",serif;color:var(--dl-ink);text-shadow:none}
+.dl-card{position:relative;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:stretch;background:var(--dl-card);border-radius:26px;padding:28px 18px 16px;margin-top:24px;box-shadow:0 10px 30px rgba(59,43,114,.07)}
+.dl-q{position:absolute;top:-21px;left:50%;margin-left:-21px;width:42px;height:42px;border-radius:50%;background:var(--dl-ac);display:grid;place-items:center;box-shadow:0 0 0 5px var(--dl-bg)}
+.dl-q svg{width:20px;height:20px;fill:var(--dl-ack)}
+.dl-h{font:700 13px 'HQ Tajawal','Tajawal',sans-serif;color:var(--dl-mut);margin:0}
+html[data-du] #feed .sl[data-t="dua"] .dlin .dux{flex:1 1 0;min-height:0;margin:6px 0 0;display:flex;flex-direction:column;justify-content:center;font-family:"Noto Naskh Arabic",serif!important;font-weight:700!important;line-height:1.95!important;color:var(--dl-ink)!important;text-align:center;text-wrap:wrap;overflow:hidden}
+html[data-du] #feed .sl[data-t="dua"].dlj .dlin .dux{text-align:justify;text-align-last:center}
+html[data-du] #feed .sl[data-t="dua"] .dlin .duw{display:block}
+html[data-du] #feed .sl[data-t="dua"] .dlin .gw{border-bottom-color:var(--dl-ac)!important}
+.dl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.dl-n,.dl-s{display:inline-flex;align-items:center;border-radius:999px;padding:5px 14px;font:700 12.5px/1.5 'HQ Tajawal','Tajawal',"Noto Naskh Arabic",sans-serif}
+.dl-n{background:var(--dl-ac);color:var(--dl-ack)}
+.dl-s{background:var(--dl-bg);color:var(--dl-mut)}
+.dl-sh{align-self:center;margin-top:8px;background:none;border:0;padding:6px 10px;min-height:36px;font:700 13px 'HQ Tajawal','Tajawal',sans-serif;color:var(--dl-mut);cursor:pointer}
+.dl-foot{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:12px;font:700 13px 'HQ Tajawal','Tajawal',sans-serif;color:var(--dl-mut)}
+.dl-foot b{color:var(--dl-ink);font-weight:700}
+.dl-nx{background:none;border:0;padding:4px 8px;min-height:34px;font:700 14px 'HQ Tajawal','Tajawal',sans-serif;color:var(--dl-ink);cursor:pointer}
+.sl.dl1 .dl-top{display:none}.sl.dl1 .dl-title{font-size:26px!important}.sl.dl1 .dl-card{margin-top:18px;padding:22px 12px 10px;border-radius:20px}.sl.dl1 .dl-q{width:32px;height:32px;top:-16px;margin-left:-16px}.sl.dl1 .dl-q svg{width:15px;height:15px}.sl.dl1 .dl-chips{margin-top:8px;gap:6px}.sl.dl1 .dl-n,.sl.dl1 .dl-s{padding:3px 11px;font-size:12px}.sl.dl1 .dl-sh{margin-top:2px;min-height:30px}.sl.dl1 .dl-foot{margin-top:6px}
+.sl.dl2 .dl-title,.sl.dl2 .dl-h{display:none}.sl.dl2 .dl-sh{display:none}
+/* بطاقة النهاية */
+html[data-du] #feed .sl[data-i="end"] .rvh{font:700 40px/1.3 'HQ Messiri','El Messiri',serif!important;color:var(--dl-ink)!important}
+html[data-du] #feed .sl[data-i="end"] .endc p{font:700 15px/1.7 'HQ Tajawal','Tajawal',sans-serif!important;color:var(--dl-mut)!important}
+html[data-du] #feed .sl[data-i="end"] .cta{background:var(--dl-ink)!important;color:#fff!important;border:0!important;box-shadow:none!important;font-family:'HQ Tajawal','Tajawal',sans-serif!important;font-weight:700!important;border-radius:999px!important}
+html[data-du] #feed .sl[data-i="end"] .ghost{background:#fff!important;color:var(--dl-ink)!important;border:0!important;box-shadow:0 4px 14px rgba(59,43,114,.06)!important;font-family:'HQ Tajawal','Tajawal',sans-serif!important;font-weight:700!important;border-radius:999px!important}

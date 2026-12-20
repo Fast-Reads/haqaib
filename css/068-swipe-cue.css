@@ -1,0 +1,9 @@
+/*SWIPE-CUE*/
+.swcue{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(var(--k-inkr),.86);color:#fff8ea;font:600 14px "Noto Naskh Arabic",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);pointer-events:none;animation:swin .4s both;white-space:nowrap}
+.swcue b{display:inline-block;font:700 20px/1 sans-serif;animation:swgo 1.3s ease-in-out infinite}
+.swcue i{font-style:normal;font-size:20px;display:inline-block;animation:swhand 1.3s ease-in-out infinite}
+.swcue.out{animation:swout .3s both}
+@keyframes swin{from{opacity:0;transform:translate(-50%,12px)}}
+@keyframes swout{to{opacity:0;transform:translate(-50%,12px)}}
+@keyframes swgo{0%,100%{transform:translateX(-4px);opacity:.5}50%{transform:translateX(6px);opacity:1}}
+@keyframes swhand{0%{transform:translateX(-14px)}60%{transform:translateX(14px)}100%{transform:translateX(-14px)}}

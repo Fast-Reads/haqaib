@@ -1,0 +1,1 @@
+/*OPT-DESIGNS*/document.documentElement.dataset.od='c';/* خيارات الأسئلة: ملصقات مرسومة */

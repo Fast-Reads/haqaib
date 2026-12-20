@@ -1,0 +1,13 @@
+
+:root{--bg:#0e5a60;--deep:#0a4449;--card:#fffaf1;--ink:#16262a;--mute:#6a7773;--gold:#f2b544;--ok:#2f9a5a;--bad:#d9533c;--rose:#c4486f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:18px/1.7 "Noto Naskh Arabic",Tahoma,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",sans-serif;font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.scr{min-height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom))}
+.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+

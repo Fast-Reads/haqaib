@@ -1,0 +1,5 @@
+/*NX-DIR*/
+.zt-nx .ztar::after{content:"↓"}
+.feed.zkh .zt-nx .ztar::after{content:"←"}
+.zt-foot{flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:4px;text-align:center}
+.feed.zkh .tlnx span{display:inline-block;transform:rotate(90deg)}

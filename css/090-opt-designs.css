@@ -1,0 +1,32 @@
+/*OPT-DESIGNS*/
+@counter-style hqabjad{system:fixed;symbols:"أ" "ب" "ج" "د" "هـ" "و" "ز" "ح";suffix:""}
+html{--o1:#e9b44c;--o2:#7fa98b;--o3:#c98a6b;--o4:#8b9cc4;--opp:#fffaf2;--oin:#2a241c;--olk:#2a241c;--ogd:#3f9a5e;--obd:#d4573f;--o1t:#2a241c;--o2t:#fff;--o3t:#fff;--o4t:#fff}
+html[data-hqfl]{--o1:#f0643a;--o2:#74cfdd;--o3:#f6c454;--o4:#9b8ad6;--opp:#fff;--oin:#36424e;--olk:#36424e;--o1t:#fff;--o2t:#1f3a44;--o3t:#36424e;--o4t:#fff}
+html[data-hqmf]{--o1:#f4878f;--o2:#5fc4dc;--o3:#f7c548;--o4:#b9a3e3;--opp:#fff;--oin:#1d1d1f;--olk:#1d1d1f;--o1t:#1d1d1f;--o2t:#1d1d1f;--o3t:#1d1d1f;--o4t:#1d1d1f}
+html[data-hqst]{--o1:#ef5a43;--o2:#c9a24a;--o3:#5f8f3e;--o4:#8fb3c9;--opp:#38393b;--oin:#f4f1ea;--olk:#f4f1ea;--ogd:#6fbf6a;--obd:#ff6b55;--o1t:#fff;--o2t:#2e2f31;--o3t:#fff;--o4t:#2e2f31}
+html[data-od] .opts{counter-reset:hqo}
+html[data-od] .op{counter-increment:hqo;position:relative;-webkit-tap-highlight-color:transparent}
+html[data-od] .op.ok,html[data-od] .op.bad{animation:none}
+@keyframes odpop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes odshk{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-1deg)}40%{transform:translateX(6px) rotate(1deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes odin{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes odstamp{0%{opacity:0;transform:translateY(-50%) scale(2.2) rotate(-18deg)}60%{opacity:1;transform:translateY(-50%) scale(.9) rotate(-10deg)}100%{opacity:1;transform:translateY(-50%) scale(1) rotate(-10deg)}}
+html[data-od] .sl .opts .op{animation:odin .45s cubic-bezier(.2,.8,.3,1.2) backwards}
+html[data-od] .sl .opts .op:nth-child(2){animation-delay:.07s}html[data-od] .sl .opts .op:nth-child(3){animation-delay:.14s}html[data-od] .sl .opts .op:nth-child(4){animation-delay:.21s}
+
+
+
+/* ===== ج: ملصقات مرسومة ===== */
+html[data-od=c] .op{min-height:58px;border-radius:14px!important;background:var(--opp)!important;border:2.5px solid var(--olk)!important;color:var(--oin)!important;font-weight:600!important;box-shadow:5px 5px 0 var(--o1);transform:rotate(-.8deg);transition:transform .15s,box-shadow .15s;padding:10px 46px 10px 16px!important}
+html[data-od=c] .op:nth-child(even){transform:rotate(.8deg);box-shadow:-5px 5px 0 var(--o2)}
+html[data-od=c] .op:nth-child(3){box-shadow:5px 5px 0 var(--o3)}html[data-od=c] .op:nth-child(4){box-shadow:-5px 5px 0 var(--o4)}
+html[data-od=c] .op::before{content:counter(hqo,hqabjad);position:absolute;inset-inline-start:-6px;top:50%;margin-top:-17px;width:34px;height:34px;display:grid;place-items:center;font:700 17px "Noto Naskh Arabic",sans-serif;color:var(--oin);background:var(--o3);border:2px solid var(--olk);border-radius:10px;transform:rotate(-8deg)}
+html[data-od=c] .op:nth-child(even)::before{transform:rotate(7deg);background:var(--o2)}
+html[data-od=c] .opts.tf .op{padding-inline:16px!important}html[data-od=c] .opts.tf .op::before{content:none}
+html[data-od=c] .op:active{transform:translate(3px,3px) rotate(0);box-shadow:1px 1px 0 var(--o1)}
+html[data-od=c] .op.pick{background:var(--o3)!important;color:#1d1d1f!important}
+html[data-od=c] .op.ok{background:color-mix(in srgb,var(--ogd) 16%,var(--opp))!important;border-color:var(--ogd)!important;color:var(--oin)!important;box-shadow:5px 5px 0 var(--ogd)!important;transform:rotate(0)}
+html[data-od=c] .op.ok::after{content:"صح ✓";position:absolute;inset-inline-end:8px;top:50%;padding:2px 10px;border:2.5px solid var(--ogd);border-radius:8px;color:var(--ogd);font:800 15px "Noto Naskh Arabic",sans-serif;background:var(--opp);animation:odstamp .45s both}
+html[data-od=c] .op.bad{border-color:var(--obd)!important;box-shadow:5px 5px 0 var(--obd)!important;animation:odshk .45s!important;text-decoration:line-through 3px var(--obd);background:color-mix(in srgb,var(--obd) 14%,var(--opp))!important}
+html[data-od=c] .op.dim{opacity:.4;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){html[data-od] .op,html[data-od] .op::before,html[data-od] .op::after{animation:none!important}}

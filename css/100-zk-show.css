@@ -1,0 +1,18 @@
+/*ZK-SHOW*/
+.sl[data-t="zk"] .in>.kind{display:none}
+.sl[data-t="zk"] .frm{display:none}
+.sl[data-t="zk"] .zprog{margin-top:0}
+.sl[data-t="zk"] .zh{font-size:19px!important;line-height:1.4;margin-top:4px}
+.sl[data-t="zk"] .zx{line-height:1.85;margin-top:6px;overflow:hidden!important;-webkit-mask-image:none!important;mask-image:none!important;padding-bottom:4px!important}
+.sl[data-t="zk"] .zx.zq{line-height:2.05}
+.sl[data-t="zk"] .zf{font-size:13.5px;line-height:1.6;margin-top:4px}
+.sl[data-t="zk"] .zs{font-size:12px;margin-top:2px}
+.sl[data-t="zk"] .znx2,.sl[data-t="zk"] .znx{font-size:13px;margin-top:4px}
+.sl[data-t="zk"] .zb{margin-top:6px}
+.sl[data-t="zk"] .zc{width:74px!important;height:74px!important}
+.sl.ztight .zh{font-size:16.5px!important;margin-top:2px}.sl.ztight .zf{font-size:12px;line-height:1.5;margin-top:2px}.sl.ztight .zs{font-size:11px;margin-top:1px}.sl.ztight .znx2,.sl.ztight .znx{font-size:12px;margin-top:2px}.sl.ztight .zc{width:66px!important;height:66px!important;font-size:15px!important}.sl.ztight .zc small{font-size:10.5px}.sl.ztight .zb{margin-top:4px}
+.zdseg{display:flex;gap:6px;margin:4px auto 14px;padding:4px;border-radius:999px;background:rgba(var(--k-inkr),.06);width:max-content;max-width:100%}
+.zdseg button{display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 14px;font:600 14px "Noto Naskh Arabic",sans-serif;background:none;color:rgba(var(--k-inkr),.75)}
+.zdseg button svg{width:18px;height:18px}
+.zdseg button.on{background:var(--ac,#e8572e);color:#fff}
+.zdlbl{text-align:center;font:500 13px "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),.65);margin:0}
