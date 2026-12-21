@@ -85,7 +85,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/068-swipe-cue.css` | 0 | swipe hint in stories |
 | `js/feat/069-swipe-cue.js` | 1 | swipe hint in stories |
 | `js/feat/070-theme-ui.js` | 45 | page «ألوان التطبيق» (palettes, backgrounds, own colours) |
-| `js/feat/071-hqnav.js` | 10 | scroll hint + first-open guide sheet per bag (steps()) |
+| `js/feat/071-hqnav.js` | 11 | scroll hint + first-open guide sheet per bag (steps()) |
 | `js/feat/072-seerah-gloss.js` | 80 | seerah stories: arrows + word meanings |
 | `js/feat/073-nabi-merge.js` | 6 | home: one bag «مع النبي ﷺ» (bs, b1, b6) |
 | `js/feat/074-sura-merge.js` | 6 | home: one bag «١١٤» (b4, b15, b11, b12) |
@@ -114,8 +114,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/097-nx-dir.css` | 0 | next arrow direction |
 | `css/098-zk-dir.css` | 0 | adhkar: vertical/horizontal swipe |
 | `js/feat/099-zk-dir.js` | 2 | adhkar: vertical/horizontal swipe |
-| `css/100-zk-show.css` | 1 | طمأنينة: text always shown, fit to card, view switch |
-| `js/feat/101-zk-show.js` | 4 | طمأنينة: text always shown, fit to card, view switch |
+| `css/100-zk-show.css` | 2 | طمأنينة: text always shown, fit to card; settings sheet behind the bag icon (view + sahih/all) |
+| `js/feat/101-zk-show.js` | 6 | طمأنينة: text always shown, fit to card; settings sheet behind the bag icon (view + sahih/all) |
 | `css/102-long-read.css` | 1 | long texts in Naskh |
 | `css/103-dua-tash.css` | 0 | b5 duas vowelled + word meanings |
 | `js/feat/104-dua-tash.js` | 1 | b5 duas vowelled + word meanings |

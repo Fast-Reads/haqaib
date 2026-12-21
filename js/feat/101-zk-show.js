@@ -22,7 +22,18 @@ function seg2(){const all=localStorage.getItem('hqZkAll')==='1';return `<p class
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-zkall]');if(!b)return;e.stopPropagation();localStorage.setItem('hqZkAll',b.dataset.zkall);
  b.parentNode.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
  if(typeof toast==='function')toast(b.dataset.zkall==='1'?'سيظهر المختلف فيه بعد الصحيح':'سيظهر الصحيح فقط')},true);
-function scan(){const bi=typeof BAGS!=='undefined'?BAGS.findIndex(b=>b.id==='b7'):-1;if(bi<0)return;const sc=document.querySelector('#app .scr.open');if(!sc||sc.querySelector('.zdseg')||!sc.querySelector(`[data-play^="${bi}."]`))return;const sub=sc.querySelector('.sub');if(sub)sub.insertAdjacentHTML('afterend',seg()+seg2())}
+/* الإعدادات خلف أيقونة الحقيبة في أعلى صفحة طمأنينة: طريقة العرض، والصحيح أو الصحيح + المختلف فيه */
+const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+function zsClose(){document.querySelectorAll('.zkset').forEach(x=>x.remove())}
+function zsOpen(){zsClose();const el=document.createElement('div');el.className='zkset';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','إعدادات الأذكار');
+ el.innerHTML=`<div class="zkset-c"><div class="zkset-h"><b>إعدادات الأذكار</b><button class="zkset-x" data-zksetx aria-label="إغلاق">✕</button></div>${seg()}${seg2()}</div>`;
+ document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'))}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ if(t.closest('.hic.zkset-btn')){e.stopPropagation();zsOpen();return}
+ const p=t.closest('.zkset');if(p&&(t.closest('[data-zksetx]')||!t.closest('.zkset-c'))){e.stopPropagation();zsClose()}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')zsClose();if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('zkset-btn')){e.preventDefault();zsOpen()}});
+function scan(){const bi=typeof BAGS!=='undefined'?BAGS.findIndex(b=>b.id==='b7'):-1;if(bi<0)return;const sc=document.querySelector('#app .scr.open');if(!sc){zsClose();return}if(!sc.querySelector(`[data-play^="${bi}."]`)){zsClose();return}
+ const h=sc.querySelector('.bar .hic');if(!h||h.classList.contains('zkset-btn'))return;h.classList.add('zkset-btn');h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-label','إعدادات الأذكار');h.insertAdjacentHTML('beforeend','<i class="zkset-g" aria-hidden="true">'+GEAR+'</i>')}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-zdset]');if(!b)return;e.stopPropagation();localStorage.setItem(K,b.dataset.zdset);
  const g=b.parentNode;g.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})},true);
 const app=document.getElementById('app');if(app)new MutationObserver(scan).observe(app,{childList:true});scan();
