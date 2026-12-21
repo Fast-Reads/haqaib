@@ -1,0 +1,3 @@
+/*N114*/
+/* «١١٤» تبقى بالأرقام العربيّة، بخطّ «Reem Kufi» حتى تظهر الأرقام واضحة (خطّ العناوين يرسمها كـ «II٤») */
+html body #app .bagc[data-sura] .bn,html body #app .sbs h2.bn{font-family:"Reem Kufi",sans-serif!important;font-weight:700!important;letter-spacing:.04em}

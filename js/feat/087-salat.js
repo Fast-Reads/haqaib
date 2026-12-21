@@ -18,6 +18,8 @@ const CITIES=[
 const B64='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_',ALL=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
 const NM={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'},PR=['fajr','dhuhr','asr','maghrib','isha'];
 const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+/* الساعة والأوقات بالأرقام الإنكليزيّة (طلب إسماعيل)، والتاريخ وعدد الأيّام بالعربيّة */
+const E=n=>String(n).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 /* جداول بيروت الثلاثة في موضع واحد؛ و«أوائل» يختار جدول المشاريع لوسط بيروت */
 const DEF=0,BEY=['1416647','1416782','2798114'],FAR=80;
 const val=(s,i)=>B64.indexOf(s[2*i])*64+B64.indexOf(s[2*i+1]);
@@ -35,13 +37,13 @@ function me(){try{const o=JSON.parse(localStorage.getItem(MEK)||'null');if(o&&is
 function day(dt,p){const c=CITIES[p.i],m=dt.getMonth(),d=dt.getDate(),u=Date.UTC(dt.getFullYear(),m,d),o={};
  const n=Math.round((Date.UTC(c[4],m,d)-Date.UTC(c[4],0,1))/864e5);
  ALL.forEach((k,j)=>{o[k]=new Date(u+(val(c[5],n*6+j)-120)*60000)});return o}
-const hm=t=>{if(!t)return'—';let h=t.getHours()%12||12;return A(h+':'+String(t.getMinutes()).padStart(2,'0'))};
+const hm=t=>{if(!t)return'—';let h=t.getHours()%12||12;return E(h+':'+String(t.getMinutes()).padStart(2,'0'))};
 function next(p){const now=new Date(),t=day(now,p);for(const k of PR)if(t[k]&&t[k]>now)return{k,t:t[k],today:t};const tm=new Date(now);tm.setDate(tm.getDate()+1);return{k:'fajr',t:day(tm,p).fajr,today:t,tmr:1}}
 /* الليل من المغرب إلى فجر اليوم التالي، كما في «أوائل»: المنتصف والثلث الأخير يُعدّان من الفجر رجوعًا بدقائق كاملة */
 function night(p,now){const t=day(now,p),o=new Date(now);let m,f;
  if(now<t.fajr){o.setDate(o.getDate()-1);m=day(o,p).maghrib;f=t.fajr}else{o.setDate(o.getDate()+1);m=t.maghrib;f=day(o,p).fajr}
  const n=Math.round((f-m)/6e4),at=k=>new Date(f-Math.floor(n/k)*6e4);return{mid:at(2),third:at(3)}}
-function left(t){const m=Math.max(0,Math.ceil((t-new Date())/60000)),h=Math.floor(m/60),mm=m%60;return h?A(h+':'+String(mm).padStart(2,'0')):A(mm)+' د'}
+function left(t){const m=Math.max(0,Math.ceil((t-new Date())/60000)),h=Math.floor(m/60),mm=m%60;return h?E(h+':'+String(mm).padStart(2,'0')):E(mm)+' د'}
 const ICO='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 27V17c0-5 4.5-7.5 10-11 5.5 3.5 10 6 10 11v10z"/><path d="M3 27h26M13 27v-5a3 3 0 0 1 6 0v5M16 6V3"/></svg>';
 function bar(){const p=place(),n=next(p);if(!n.t)return'';return`<button class="slb" data-salat><span class="sli">${ICO}</span><span class="t"><small>الصلاة القادمة · ${p.n}</small><b>${NM[n.k]} <em>${hm(n.t)}</em></b></span><span class="cd">${left(n.t)}<i>متبقٍّ</i></span></button>`}
 function paint(){const h=document.querySelector('#app .home');if(!h)return;const old=h.querySelector('.slb'),html=bar();
@@ -52,8 +54,8 @@ const SVS={sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
  hz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 17a5.5 5.5 0 0 1 11 0M2.5 20.5h19M12 6.5v2.2M4.7 10.7l1.6 1.4M19.3 10.7l-1.6 1.4"/></svg>',
  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg>'};
 const RIC={fajr:'hz',sunrise:'sun',dhuhr:'sun',asr:'sun',maghrib:'hz',isha:'moon'};
-const hms=ms=>{const t=Math.max(0,Math.floor(ms/1000));return A(String(Math.floor(t/3600)).padStart(2,'0')+':'+String(Math.floor(t/60)%60).padStart(2,'0')+':'+String(t%60).padStart(2,'0'))};
-const clk=d=>{let h=d.getHours(),ap=h<12?'ص':'م';h=h%12||12;return A(h+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'))+' '+ap};
+const hms=ms=>{const t=Math.max(0,Math.floor(ms/1000));return E(String(Math.floor(t/3600)).padStart(2,'0')+':'+String(Math.floor(t/60)%60).padStart(2,'0')+':'+String(t%60).padStart(2,'0'))};
+const clk=d=>{let h=d.getHours(),ap=h<12?'ص':'م';h=h%12||12;return E(h+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'))+' '+ap};
 const pn=(k,t)=>k==='dhuhr'&&t&&t.getDay()===5?'الجمعة':NM[k];
 /* ليلة يومٍ معيّن: من مغربه إلى فجر اليوم التالي، بطريقة night() نفسها */
 function nightOf(dt,p){const t=day(dt,p),o=new Date(dt);o.setDate(o.getDate()+1);const m=t.maghrib,f=day(o,p).fajr,n=Math.round((f-m)/6e4),at=k=>new Date(f-Math.floor(n/k)*6e4);return{mid:at(2),third:at(3)}}
@@ -83,7 +85,7 @@ function page(msg){const p=place(),now=new Date(),dt=new Date(now);dt.setDate(dt
  ${PK||(msg&&(msg.t||msg.busy))?`<div class="s2pk">${msg&&msg.t?`<p class="slmg">${msg.t}</p>`:''}<div class="slc">${(m=>m?`<button data-slme class="${p.gps?'on':''}">موقعي المحفوظ</button>`:'')(me())}<button class="gps" data-slgps>${msg&&msg.busy?'جارٍ تحديد موقعك…':me()?'حدّث موقعي':'حسب موقعي'}</button>${CITIES.map((c,i)=>`<button data-slc="${i}" class="${!p.gps&&p.i===i?'on':''}">${c[1]}</button>`).join('')}</div></div>`:''}
  ${sp?`<div class="s2c"><div class="s2t">${dial()}<div class="s2n"><small>${pn(sp.b.k,sp.b.t)} بعد</small><b class="s2cd">${hms(sp.b.t-now)}</b><small>الساعة الآن <span class="s2now">${clk(now)}</span></small></div></div>
  <div class="s2pg"><span>${pn(sp.a.k,sp.a.t)} ${hm(sp.a.t)}</span><i><u></u></i><span>${pn(sp.b.k,sp.b.t)} ${hm(sp.b.t)}</span></div>
- <p class="s2iq">إقامة ${pn(sp.b.k,sp.b.t)} بعد الأذان بـ${A(IQ[sp.b.k])} دقيقة: <b>${hm(iq)}</b></p></div>`:''}
+ <p class="s2iq">إقامة ${pn(sp.b.k,sp.b.t)} بعد الأذان بـ${E(IQ[sp.b.k])} دقيقة: <b>${hm(iq)}</b></p></div>`:''}
  <div class="s2d"><button data-sld="-1" aria-label="اليوم السابق">${CHV('M9 6l6 6-6 6')}</button><b>${dl}</b><button data-sld="1" aria-label="اليوم التالي">${CHV('M15 6l-6 6 6 6')}</button></div>
  <ul class="s2l">${rows}</ul>
  <div class="s2f"><span><i>${SVS.moon}</i>منتصف الليل<b>${hm(ng.mid)}</b></span><span><i>${SVS.moon}</i>الثلث الأخير<b>${hm(ng.third)}</b></span></div>

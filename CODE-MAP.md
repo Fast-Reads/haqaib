@@ -133,6 +133,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/116-du-flow.js` | 2 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
 | `css/117-sura-read.css` | 2 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
 | `css/120-quran-one.css` | 0 | one Quran font (Amiri Quran) everywhere: overrides LONG-READ and the طمأنينة theme for .qa/.mub |
+| `css/121-n114.css` | 0 | «١١٤» title (home tile + hub) in Reem Kufi, Arabic digits kept |
+| `css/122-time-digits.css` | 1 | clock and prayer times in English digits (IBM Plex digits only); dates stay Arabic |
 | `js/feat/118-sura-read.js` | 2 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
 | `js/feat/119-hifz-b7.js` | 2 | b15 «آياتٌ في الصدور» opens from a last row inside طمأنينة (b7); its back goes to طمأنينة |
 

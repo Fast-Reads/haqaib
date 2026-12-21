@@ -1,0 +1,7 @@
+/*TIME-DIGITS*/
+/* أرقام الساعة ومواقيت الصلاة بالإنكليزيّة، بخطّ «IBM Plex Sans» للأرقام فقط (unicode-range)؛ الحروف العربيّة حولها تبقى بخطّها */
+@font-face{font-family:'HQ Num';font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_-CUXMQ.woff2) format('woff2');unicode-range:U+0030-003A}
+@font-face{font-family:'HQ Num';font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-OCUXMQ.woff2) format('woff2');unicode-range:U+0030-003A}
+@font-face{font-family:'HQ Num';font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCUXMQ.woff2) format('woff2');unicode-range:U+0030-003A}
+html body #app .slb .cd,html body #app .sl2 .s2cd,html body #app .sl2 .s2now,html body #app .sl2 .s2pg span,html body #app .sl2 .s2iq,html body #app .sl2 .s2iq b,html body #app .sl2 .s2l li b,html body #app .sl2 .s2f span b{font-family:'HQ Num',"Noto Naskh Arabic",serif!important}
+html body #app .slb .t em{font-family:'HQ Num',"Amiri",serif!important}
