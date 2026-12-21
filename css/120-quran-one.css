@@ -1,0 +1,5 @@
+/*QURAN-ONE*/
+/* خطّ واحد للقرآن في كلّ التطبيق: «Amiri Quran».
+   قواعد أقوى من «LONG-READ» ومن ثيم طمأنينة، فلا تأخذ آيةٌ خطَّ النصّ العاديّ أينما ظهرت. */
+html body #app .qa,html body #app .mub,html body #app .zt-rx.qa{font-family:"Amiri Quran",serif!important;font-weight:400!important}
+html body #app .ln.qa,html body #app .slev q.qa,html body #app .zt-rx.qa{line-height:2.1!important}

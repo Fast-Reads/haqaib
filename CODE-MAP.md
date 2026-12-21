@@ -132,6 +132,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/115-du-flow.css` | 1 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
 | `js/feat/116-du-flow.js` | 2 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
 | `css/117-sura-read.css` | 2 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
+| `css/120-quran-one.css` | 0 | one Quran font (Amiri Quran) everywhere: overrides LONG-READ and the طمأنينة theme for .qa/.mub |
 | `js/feat/118-sura-read.js` | 2 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
 | `js/feat/119-hifz-b7.js` | 2 | b15 «آياتٌ في الصدور» opens from a last row inside طمأنينة (b7); its back goes to طمأنينة |
 

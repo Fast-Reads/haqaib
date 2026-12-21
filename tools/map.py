@@ -38,7 +38,7 @@ DESC = {
  'wordmark':'home title wordmark per theme','theme-bag':'home bag icon per theme','read-designs-css':'reading designs CSS','pzh-big':'puzzle header look',
  'salat':'prayer times page «مواقيت الصلاة»','title-hier':'title sizes on bag pages','lib-link':'«مكتبتي» link on home','opt-designs':'answer options look (stickers)',
  'quran-font':'verses in ﴿﴾ get the Quran font','rihlat-big':'«رحلات» / b17 big card designs','rihlat-hub':'home bag «رحلات» (level 2 bags)',
- 'bag-order':'order of bags on home (ORD)','nx-dir':'next arrow direction','zk-dir':'adhkar: vertical/horizontal swipe','zk-show':'طمأنينة: text always shown, fit to card; settings sheet behind the bag icon (view + sahih/all)',
+ 'bag-order':'order of bags on home (ORD)','nx-dir':'next arrow direction','zk-dir':'adhkar: vertical/horizontal swipe','quran-one':'one Quran font (Amiri Quran) everywhere: overrides LONG-READ and the طمأنينة theme for .qa/.mub','zk-show':'طمأنينة: text always shown, fit to card; settings sheet behind the bag icon (view + sahih/all)',
  'long-read':'long texts in Naskh','dua-tash':'b5 duas vowelled + word meanings','sl-tash':'«سننُ يومك» vowelled + meanings','zk-theme':'طمأنينة card design (ورد اليوم, Ruqaa title…)',
  'zk-split':'طمأنينة: الإخلاص والمعوّذتان each on its own card','zk-basmala':'طمأنينة: basmala on its own line','du-lav':'b5 «فإنّي قريب» design, colour per title d1–d6',
  'b8-garden':'b8 design «ربيع», colour per title','du-flow':'b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card',
