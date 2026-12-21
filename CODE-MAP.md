@@ -120,8 +120,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/103-dua-tash.css` | 0 | b5 duas vowelled + word meanings |
 | `js/feat/104-dua-tash.js` | 1 | b5 duas vowelled + word meanings |
 | `js/feat/105-sl-tash.js` | 4 | «سننُ يومك» vowelled + meanings |
-| `css/106-zk-theme.css` | 11 | طمأنينة card design (ورد اليوم, Ruqaa title…) |
-| `js/feat/107-zk-theme.js` | 6 | طمأنينة card design (ورد اليوم, Ruqaa title…) |
+| `css/106-zk-theme.css` | 14 | طمأنينة card design (ورد اليوم, Ruqaa title…) |
+| `js/feat/107-zk-theme.js` | 9 | طمأنينة card design (ورد اليوم, Ruqaa title…) |
 | `js/feat/108-zk-split.js` | 1 | طمأنينة: الإخلاص والمعوّذتان each on its own card |
 | `css/109-zk-basmala.css` | 0 | طمأنينة: basmala on its own line |
 | `js/feat/110-zk-basmala.js` | 0 | طمأنينة: basmala on its own line |

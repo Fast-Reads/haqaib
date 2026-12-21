@@ -66,3 +66,31 @@ html[data-zt] #feed .sl[data-i="end"] .cta{background:var(--zt-chip)!important;c
 html[data-zt] #feed .sl[data-i="end"] .ghost{background:var(--zt-card)!important;color:var(--zt-ink)!important;border:1px solid var(--zt-line)!important;box-shadow:0 4px 14px rgba(0,0,0,.05)!important;border-radius:999px!important;font-family:"Noto Naskh Arabic",sans-serif!important;font-weight:700!important}
 .zt-s.zt-sq{display:block;border-radius:16px;line-height:1.8;padding:6px 14px}
 html[data-zt] #feed .sl[data-t="zk"] .zx.ztc>.zxi{text-align:center;text-justify:auto}
+/* العدّ بخطّ رفيع، والمصدر خلف أيقونة كتاب، والضغط في أيّ مكان على البطاقة */
+html[data-zt] #feed .sl[data-t="zk"]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zt-meta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.zt-src{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:0;padding:0;background:var(--zt-src);color:var(--zt-srck);cursor:pointer}
+.zt-src svg{width:18px;height:18px}
+.zt-meta .zt-g{margin:0;font:600 13px "Noto Naskh Arabic",sans-serif}
+.zt-pr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px auto 0;width:min(240px,70%)}
+.zt-line{position:relative;width:100%;height:4px;border-radius:99px;background:var(--zt-line);overflow:hidden}
+html[data-zt=m] .zt-line,html[data-zt=r] .zt-line{background:rgba(0,0,0,.09)}
+html[data-zt=e] .zt-line,html[data-zt=n] .zt-line{background:rgba(255,255,255,.14)}
+.zt-line i{position:absolute;inset:0 0 0 auto;width:0;border-radius:inherit;background:var(--zt-ac);transition:width .25s ease}
+.zt-cnt{font:600 12.5px "Noto Naskh Arabic",sans-serif;color:var(--zt-mut)}
+.zt-pr.bump .zt-cnt{animation:ztbump .25s ease}
+.zt-pr.done .zt-cnt{color:var(--zt-ac);font-weight:700}
+@keyframes ztbump{50%{transform:scale(1.12)}}
+.sl.ztight .zt-pr{margin-top:8px}.sl.zt2 .zt-meta{margin-top:6px}.sl.zt2 .zt-src{width:30px;height:30px}
+.ztsp{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;padding:16px 14px calc(16px + env(safe-area-inset-bottom));background:rgba(10,8,20,.35);opacity:0;transition:opacity .2s}
+.ztsp.on{opacity:1}
+.ztsp-c{width:100%;max-width:440px;background:var(--zt-card,#fff);color:var(--zt-ink,#222);border-radius:22px;padding:16px 18px 14px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.25);transform:translateY(16px);transition:transform .25s}
+.ztsp.on .ztsp-c{transform:none}
+.ztsp-k{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 6px;font:700 13px "Noto Naskh Arabic",sans-serif;color:var(--zt-ac,#888)}
+.ztsp-k svg{width:18px;height:18px}
+.ztsp-s{margin:0;font:600 15px/1.8 "Noto Naskh Arabic",sans-serif}
+.ztsp-s b.ok{color:#3f8f5b}.ztsp-s b.mx{color:#b7791f}
+html[data-zt=e] .ztsp-s b.ok,html[data-zt=n] .ztsp-s b.ok{color:#8fd6a6}
+.ztsp-f{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--zt-line,#eee);font:500 14px/1.8 "Noto Naskh Arabic",sans-serif;color:var(--zt-mut,#666)}
+.ztsp-x{margin-top:12px;border:0;border-radius:999px;padding:9px 26px;background:var(--zt-chip,#333);color:var(--zt-chipk,#fff);font:700 14px "Noto Naskh Arabic",sans-serif}
+.ztin .zc[hidden]{display:none!important}

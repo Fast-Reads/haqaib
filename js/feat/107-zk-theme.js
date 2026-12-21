@@ -5,6 +5,8 @@ const ICON={m:'<svg viewBox="0 0 24 24" fill="none" stroke="#ee8a55" stroke-widt
 e:'<svg viewBox="0 0 24 24"><path d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2z" fill="#e9c46a"/></svg>',
 n:'<svg viewBox="0 0 24 24"><path d="M14.5 3.5A8.5 8.5 0 1 0 20.5 15 6.8 6.8 0 0 1 14.5 3.5z" fill="#e9c46a"/><path d="M19 3.6l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" fill="#c9b6ff"/></svg>'};
 ICON.r='<svg viewBox="0 0 24 24"><path d="M12 3.2c3.4 3.6 5.6 6.8 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.8 2.2-6 5.6-9.6z" fill="#3f9c88"/><path d="M9.6 13.4a2.6 2.6 0 0 0 2.4 2.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+const BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7M9 11h5"/></svg>';
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const QUOTE='<svg viewBox="0 0 24 24"><path d="M10 6.5C6.6 7.6 4.5 10.3 4.5 13.9v3.6h5.2v-5.2H7.3c.2-1.9 1.4-3.3 3.3-3.9zm9.5 0c-3.4 1.1-5.5 3.8-5.5 7.4v3.6h5.2v-5.2h-2.4c.2-1.9 1.4-3.3 3.3-3.9z"/></svg>';
 const W={1:'مرّة واحدة',2:'مرّتان',3:'ثلاث مرّات',4:'أربع مرّات',5:'خمس مرّات',6:'ستّ مرّات',7:'سبع مرّات',8:'ثماني مرّات',9:'تسع مرّات',10:'عشر مرّات',100:'مئة مرّة'};
 const times=n=>W[n]||(ar(n)+(n<=10?' مرّات':' مرّة'));
@@ -12,17 +14,32 @@ const th=()=>G&&G.t&&TH[G.t.id];
 const _h=zkHTML;
 zkHTML=function(c,i){const k=th();if(!k)return _h.apply(this,arguments);
  const L=zkList(G.t),p=L.findIndex(x=>x.c===c),q=!!c.q;
- const dots=c.n>1&&c.n<=7?`<span class="zt-dots">${'<i></i>'.repeat(c.n)}</span>`:'';
+ const src=/﴿/.test(c.s)||ref(c.s)||/^سورة /.test(c.s)?c.s:'رواه '+c.s,ok=c.g==='صحيح'&&!c.ng;
+ const lbl=c.rd?`الجولة ${ar(c.rd)} من ${ar(c.rdN)}`:times(c.n);
  return `<div class="ztin"><p class="zt-top">${ICON[k]}<span>وِرد اليوم</span></p>
  <h2 class="zt-title">${G.t.name}</h2>
  <div class="zt-card"><span class="zt-q">${QUOTE}</span><p class="zt-h">${c.h}</p>
  <div class="zx${q?' zq':''}${c.x.split(/\s+/).length<=7?' ztc':''}">${c.x}</div>
- <div class="zt-chips"><span class="zt-n">${c.rd?`الجولة ${ar(c.rd)} من ${ar(c.rdN)}`:times(c.n)}${dots}</span><span class="zt-s${/﴿/.test(c.s)?' zt-sq':''}">${/﴿/.test(c.s)||ref(c.s)||/^سورة /.test(c.s)?c.s:'رواه '+c.s}${c.g==='صحيح'&&!c.ng?'<b class="zt-g">صحيح</b>':''}</span></div>
- ${c.f?`<p class="zt-f">${c.f}</p>`:''}${c.f2?`<p class="zt-f">${c.f2}</p>`:''}</div>
- <div class="zb"><button class="zc" data-zc="${i}"><span class="z0">اضغط</span><small>من ${ar(c.n)}</small></button></div>
+ <div class="zt-meta"><button class="zt-src" data-ztsrc="${i}" aria-label="المصدر${c.f||c.f2?' والفائدة':''}">${BOOK}</button>${ok?'<b class="zt-g">صحيح</b>':''}</div></div>
+ <div class="zt-pr" data-zl="${esc(lbl)}" data-zh="${p===0?'1':''}"><div class="zt-line"><i></i></div><span class="zt-cnt">${lbl}${p===0?' · اضغط على البطاقة':''}</span></div>
+ <button class="zc" data-zc="${i}" hidden><span class="z0">اضغط</span><small>من ${ar(c.n)}</small></button>
  <div class="zt-foot"><span class="zt-pg"><span>${G.t.name}</span><b>${ar(p+1)} من ${ar(L.length)}</b></span><button class="zt-nx" data-ztnx>${p+1<L.length?'يتبع <span class="ztar" aria-hidden="true"></span>':'تمّ ✓'}</button></div></div>`};
 const _t=zkTap;
-zkTap=function(i){const r=_t.apply(this,arguments);try{const sl=document.querySelector(`#feed .sl[data-i="${i}"]`),n=(G.zk||{})[i]||0;if(sl)sl.querySelectorAll('.zt-dots i').forEach((d,j)=>d.classList.toggle('on',j<n))}catch(e){}return r};
+/* العدّ: خطّ رفيع يمتلئ مع كلّ ضغطة، وبعد آخر مرّة ينتقل وحده إلى الذكر التالي (zkTap الأصلي يفعل ذلك) */
+zkTap=function(i){S.hz=S.hz||{};/* كان ينقصها فيتوقّف الانتقال بعد آخر مرّة */const r=_t.apply(this,arguments);try{const sl=document.querySelector(`#feed .sl[data-i="${i}"]`),c=G.t.cards[i],n=(G.zk||{})[i]||0;if(sl&&c){const pr=sl.querySelector('.zt-pr');if(pr){pr.querySelector('.zt-line i').style.width=Math.min(100,n/c.n*100)+'%';const t=pr.querySelector('.zt-cnt');t.textContent=n>=c.n?'✓':c.n>1?`${ar(n)} من ${ar(c.n)}`:pr.dataset.zl;pr.classList.toggle('done',n>=c.n);pr.classList.remove('bump');void pr.offsetWidth;pr.classList.add('bump')}}}catch(e){}return r};
+/* الضغط في أيّ مكان على بطاقة الذكر يُعدّ */
+document.addEventListener('click',e=>{if(!th())return;const t=e.target;if(!t.closest)return;const sl=t.closest('#feed .sl[data-t="zk"]');if(!sl)return;
+ if(t.closest('button,a,input,textarea,.gw,[role="button"],#gwp,.ztsp'))return;if(String(window.getSelection&&getSelection()||'').length>1)return;
+ const i=+sl.dataset.i;if(!isNaN(i))zkTap(i)});
+/* المصدر والفائدة خلف أيقونة الكتاب */
+function srcPop(i){const c=G.t.cards[i];if(!c)return;close();const src=/﴿/.test(c.s)||ref(c.s)||/^سورة /.test(c.s)?c.s:'رواه '+c.s;
+ const el=document.createElement('div');el.className='ztsp';el.setAttribute('role','dialog');el.setAttribute('aria-label','المصدر');
+ el.innerHTML=`<div class="ztsp-c"><p class="ztsp-k">${BOOK}<span>المصدر</span></p><p class="ztsp-s">${src}${c.g?` · <b class="${c.g==='صحيح'?'ok':'mx'}">${c.g}</b>`:''}</p>${c.f?`<p class="ztsp-f">${c.f}</p>`:''}${c.f2?`<p class="ztsp-f">${c.f2}</p>`:''}<button class="ztsp-x" data-ztspx>حسنًا</button></div>`;
+ document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'))}
+function close(){document.querySelectorAll('.ztsp').forEach(x=>x.remove())}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('[data-ztsrc]');if(b){e.stopPropagation();srcPop(+b.dataset.ztsrc);return}
+ const p=t.closest('.ztsp');if(p&&(t.closest('[data-ztspx]')||!t.closest('.ztsp-c'))){e.stopPropagation();close()}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const need=(sl,lim=19)=>{const z=sl.querySelector('.zx'),inn=sl.querySelector('.in');if(!z||!inn)return false;return parseFloat(z.style.fontSize||'99')<lim||z.scrollHeight>z.clientHeight+1||inn.getBoundingClientRect().bottom>sl.getBoundingClientRect().bottom+1};
 const _fa=fitAll;fitAll=function(){if(!th())return _fa.apply(this,arguments);const S=[...document.querySelectorAll('#feed .sl[data-t="zk"]')];S.forEach(sl=>sl.classList.remove('zt2','zt3'));let r=_fa.apply(this,arguments);let again=false;S.forEach(sl=>{if(need(sl)){sl.classList.add('zt2');again=true}});if(again){r=_fa.apply(this,arguments);again=false;S.forEach(sl=>{if(sl.classList.contains('zt2')&&need(sl,15)){sl.classList.add('zt3');again=true}});if(again)r=_fa.apply(this,arguments)}return r};
 /* بطاقات المقاطع (من آداب النوم، إذا أعجبك شيء) بنفس تصميم بطاقة الذكر */
