@@ -26,7 +26,12 @@ function zkWords(c,m){const toks=c.x.split(/\s+/),hid=[];
 // ---- حصنك: map + sequence
 function zkList(t){return t.cards.map((c,i)=>({c,i})).filter(x=>x.c.t==='zk')}
 /* طمأنينة بلا أسئلة: كان يُضاف هنا سؤال «رتّب» في آخر كلّ باب أذكار، وأُزيل */
-function zkPrep(t){return{...t,cards:[...t.cards]}}
+/* أذكار الصباح والمساء: خياران يُحفظان على الجهاز (hqZkAll): «الصحيح» (الافتراضي)، أو «الصحيح + المختلف فيه» والمختلف فيه بعد الصحيح ببطاقة فاصلة */
+const zkAll=()=>{try{return localStorage.getItem('hqZkAll')==='1'}catch(e){return false}};
+function zkPrep(t){const mx=c=>c.t==='zk'&&c.g==='مختلف فيه';if(!t.cards.some(mx))return{...t,cards:[...t.cards]};
+ if(!zkAll())return{...t,cards:t.cards.filter(c=>!mx(c))};
+ const ok=t.cards.filter(c=>!mx(c)),no=t.cards.filter(mx);
+ return{...t,cards:[...ok,{t:'reel',k:'المختلف فيه',bg:'night',l:['أذكارٌ اختلف أهل الحديث في صحّة أحاديثها.',{sm:'جعلناها بعد الصحيح، لمن أراد أن يزيد.'}]},...no]}}
 function zmapHTML(i){const L=zkList(G.t);let sep=false;
  return `<span class="kind">الخريطة</span><p class="zmt">${G.t.name}</p><div class="zmap">${L.map((x,k)=>{const m=zkM(x.c.id),mx=x.c.g!=='صحيح'&&!sep?(sep=true,'<div class="zsep">ومما اختُلف في صحّته</div>'):'';
   return `${mx}<button class="znode${x.c.g!=='صحيح'?' mx':''}" data-zj="${x.i}"><span class="zdot" style="--p:${m*25}%">${ar(k+1)}</span><span class="znm">${x.c.h}</span><span class="zct">${x.c.n>1?'×'+ar(x.c.n):''}</span></button>`}).join('')}</div>

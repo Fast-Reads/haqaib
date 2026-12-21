@@ -20,7 +20,7 @@ zkHTML=function(c,i){const k=th();if(!k)return _h.apply(this,arguments);
  <h2 class="zt-title">${G.t.name}</h2>
  <div class="zt-card"><span class="zt-q">${QUOTE}</span><p class="zt-h">${c.h}</p>
  <div class="zx${q?' zq':''}${c.x.split(/\s+/).length<=7?' ztc':''}">${c.x}</div>
- <div class="zt-meta"><button class="zt-src" data-ztsrc="${i}" aria-label="المصدر${c.f||c.f2?' والفائدة':''}">${BOOK}</button>${ok?'<b class="zt-g">صحيح</b>':''}</div></div>
+ <div class="zt-meta"><button class="zt-src" data-ztsrc="${i}" aria-label="المصدر${c.f||c.f2?' والفائدة':''}">${BOOK}</button>${ok?'<b class="zt-g">صحيح</b>':c.g==='مختلف فيه'?'<b class="zt-g zt-mx">مختلف فيه</b>':''}</div></div>
  <div class="zt-pr" data-zl="${esc(lbl)}" data-zh="${p===0?'1':''}"><div class="zt-line"><i></i></div><span class="zt-cnt">${lbl}${p===0?' · اضغط على البطاقة':''}</span></div>
  <button class="zc" data-zc="${i}" hidden><span class="z0">اضغط</span><small>من ${ar(c.n)}</small></button>
  <div class="zt-foot"><span class="zt-pg"><span>${G.t.name}</span><b>${ar(p+1)} من ${ar(L.length)}</b></span><button class="zt-nx" data-ztnx>${p+1<L.length?'يتبع <span class="ztar" aria-hidden="true"></span>':'تمّ ✓'}</button></div></div>`};

@@ -94,3 +94,4 @@ html[data-zt=e] .ztsp-s b.ok,html[data-zt=n] .ztsp-s b.ok{color:#8fd6a6}
 .ztsp-f{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--zt-line,#eee);font:500 14px/1.8 "Noto Naskh Arabic",sans-serif;color:var(--zt-mut,#666)}
 .ztsp-x{margin-top:12px;border:0;border-radius:999px;padding:9px 26px;background:var(--zt-chip,#333);color:var(--zt-chipk,#fff);font:700 14px "Noto Naskh Arabic",sans-serif}
 .ztin .zc[hidden]{display:none!important}
+.zt-g.zt-mx{color:#b7791f}html[data-zt=e] .zt-g.zt-mx,html[data-zt=n] .zt-g.zt-mx{color:#e9c46a}

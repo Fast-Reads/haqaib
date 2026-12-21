@@ -37,13 +37,13 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/data/020-b5-fainni-qarib.js` | 29 | DATA b5 «فإنّي قريب» (6 dua titles d1–d6) |
 | `js/data/021-sunan-list.js` | 37 | DATA SL «سننُ يومك» list |
 | `js/data/022-b6-sunna.js` | 15 | DATA b6 «سنّةٌ تعود» |
-| `js/data/023-b7-tamaneena.js` | 23 | DATA b7 «طمأنينة»: أذكار الصباح h0 + المساء h1 |
+| `js/data/023-b7-tamaneena.js` | 25 | DATA b7 «طمأنينة»: أذكار الصباح h0 + المساء h1 |
 | `js/data/024-b8-jannah.js` | 10 | DATA b8 «فيها ما تشتهي الأنفس» |
 | `js/data/025-b9-qif-huna.js` | 11 | DATA b9 «قِف هنا» (random verse) |
 | `js/core/026-state.js` | 10 | ENGINE: storage S/save, helpers (ar, shuffle, isQ…), progress, trip, learn sheet |
 | `js/core/027-home-bag.js` | 16 | ENGINE: home(), mix picker, bag() page |
 | `js/core/028-prizes.js` | 5 | ENGINE: hijri date, today's prizes, prize drawing (prizes() itself is in prizes-2) |
-| `js/core/029-adhkar.js` | 5 | ENGINE: today(), tasbih, adhkar cards zk* (zkHTML, zkTap, zkPrep) |
+| `js/core/029-adhkar.js` | 6 | ENGINE: today(), tasbih, adhkar cards zk* (zkHTML, zkTap, zkPrep) |
 | `js/core/030-cards.js` | 14 | ENGINE: story/chat/match/spot/challenge cards, slideHTML (card type → html), drawCard, levels |
 | `js/core/031-review.js` | 2 | ENGINE: order cards, spaced review (srs*), withReview |
 | `js/data/032-b10-puzzle.js` | 3 | DATA: PATHS, PZL + b10 «استراحة المسافر» (puzzles) |
@@ -115,7 +115,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/098-zk-dir.css` | 0 | adhkar: vertical/horizontal swipe |
 | `js/feat/099-zk-dir.js` | 2 | adhkar: vertical/horizontal swipe |
 | `css/100-zk-show.css` | 1 | طمأنينة: text always shown, fit to card, view switch |
-| `js/feat/101-zk-show.js` | 3 | طمأنينة: text always shown, fit to card, view switch |
+| `js/feat/101-zk-show.js` | 4 | طمأنينة: text always shown, fit to card, view switch |
 | `css/102-long-read.css` | 1 | long texts in Naskh |
 | `css/103-dua-tash.css` | 0 | b5 duas vowelled + word meanings |
 | `js/feat/104-dua-tash.js` | 1 | b5 duas vowelled + word meanings |
