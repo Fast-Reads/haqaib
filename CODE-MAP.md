@@ -131,6 +131,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/114-b8-garden.js` | 3 | b8 design «ربيع», colour per title |
 | `css/115-du-flow.css` | 1 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
 | `js/feat/116-du-flow.js` | 2 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
+| `css/117-sura-read.css` | 1 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
+| `js/feat/118-sura-read.js` | 0 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
 
 ## Bags (files that mention each bag id)
 
@@ -163,6 +165,7 @@ Other functions: grep `function NAME` in js/core.
 - `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`
 - `home`: `027-home-bag.js` → `049-hifz.js`, `062-rewards.js`, `070-theme-ui.js`, `087-salat.js`, `089-lib-link.js`
 - `learn`: `026-state.js` → `062-rewards.js`
+- `musHTML`: `039-levels-cards.js` → `118-sura-read.js`
 - `road`: `040-road-sunan-about.js` → `062-rewards.js`
 - `roadAt`: `040-road-sunan-about.js` → `062-rewards.js`
 - `run`: `042-flow.js` → `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`

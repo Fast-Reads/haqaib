@@ -1,0 +1,28 @@
+/*SURA-READ*/
+/* «آياتٌ في الصدور»: صفحة هادئة بلون واحد، بلا بقع ولا رسوم فوق الآيات */
+html #feed .sl[data-t=mus]{background:var(--k-f5efe3)!important}
+html #feed .sl[data-t=mus] .bgx{background:var(--k-f5efe3)!important}
+html #feed .sl[data-t=mus] .bgx::before,html #feed .sl[data-t=mus] .bgx::after{display:none!important}
+html #feed .sl[data-t=mus] .in>*{animation:none!important}
+/* الورقة */
+html #feed .sl[data-t=mus] .mus.sr{gap:.3em;justify-content:center}
+html #feed .sl[data-t=mus] .mus.sr .mup{background:var(--k-fffaf2)!important;border:1px solid rgba(var(--k-inkr),.08)!important;outline:0!important;border-radius:18px!important;padding:.55em .75em .65em!important;box-shadow:0 1px 2px rgba(var(--k-inkr),.05),0 6px 18px rgba(var(--k-inkr),.05)}
+/* الآيات: سطور أقرب، بلا فراغات كبيرة بين الكلمات، ولون حبر واضح */
+html #feed .sl[data-t=mus] .mus.sr .muv{line-height:1.9!important;text-align:start!important;text-align-last:start!important;color:var(--k-2a241c)!important;word-spacing:.05em}
+html #feed .sl[data-t=mus] .mus.sr .mub{line-height:1.8!important;font-size:.9em;margin-bottom:.1em}
+html #feed .sl[data-t=mus] .mus.sr .mn{font-size:.74em;color:var(--ac)!important;opacity:.9;padding-inline-start:.1em}
+/* الكلمات التي لها معنى: خطّ نقاط خفيف لا يشوّش */
+html #feed .sl[data-t=mus] .mus.sr .gw{border-bottom:1px dotted rgba(var(--acr),.45)!important;padding-bottom:0}
+/* العناوين أصغر حتّى يبقى المكان للآيات */
+html #feed .sl[data-t=mus] .mus.sr .mut{font-size:1.15em}
+html #feed .sl[data-t=mus] .mus.sr .muh{font-size:.68em;line-height:1.4}
+html #feed .sl[data-t=mus] .mus.sr .muh small{font-size:11.5px;margin-top:2px}
+html #feed .sl[data-t=mus] .mus.sr .gwh{margin-top:.2em}
+/* عرضٌ أكبر للسطر: هوامش جانبيّة أضيق في صفحات القراءة فقط */
+html #feed .sl[data-t=mus] .in{padding-inline:14px!important}
+html #feed .sl[data-t=mus] .mus.sr .mup{padding:.45em .6em .55em!important}
+html #feed .sl[data-t=mus] .kind{margin-bottom:0}
+/* زرّ «تتمّة الآيات ↓» يكفي، فيُخفى سهم السحب في أسفل الصفحة ويأخذ النصّ مكانه */
+html #feed .sl[data-t=mus] .swipe{display:none!important}
+html #feed .sl[data-t=mus] .in{padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}
+html #feed .sl[data-t=mus] .tlnx{margin-top:.2em}
