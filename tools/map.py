@@ -32,7 +32,7 @@ DESC = {
  'keepsakes':'story keepsakes in «رحلتي»','road-off':'flag: travellers\' road hidden (HQ_ROAD_OFF)','rewards':'rewards: books on the shelf, library «مكتبتي», cups, challenges, «بقي سؤال…» end messages (big IIFE)',
  'install':'«add to home screen» banner','stats':'goatcounter events','seerah-bag':'adds bag «على خُطاه ﷺ» (bs)','swipe-cue':'swipe hint in stories',
  'theme-ui':'page «ألوان التطبيق» (palettes, backgrounds, own colours)','hqnav':'scroll hint + first-open guide sheet per bag (steps())',
- 'seerah-gloss':'seerah stories: arrows + word meanings','nabi-merge':'home: one bag «مع النبي ﷺ» (bs, b1, b6)','sura-merge':'home: one bag «١١٤» (b4, b15, b11, b12)',
+ 'seerah-gloss':'seerah stories: arrows + word meanings','nabi-merge':'home: one bag «مع النبي ﷺ» (bs, b1, b6)','sura-merge':'home: one bag «١١٤» (b4, b11, b12); also hides b15 tile (b15 lives in طمأنينة, see hifz-b7)',
  'last-merge':'home: one bag «المحطّة الأخيرة» (b3, b8)','seerah-play':'seerah stories more interactive (questions for adults)','fit-text':'«اختر نهايتك» text fit',
  'zahi-motion':'theme «زاهي»: card entry motion','zahi-font':'theme «زاهي»: Baloo font','card-ux':'card text sizes','vols':'library volumes look',
  'wordmark':'home title wordmark per theme','theme-bag':'home bag icon per theme','read-designs-css':'reading designs CSS','pzh-big':'puzzle header look',
@@ -43,6 +43,7 @@ DESC = {
  'zk-split':'طمأنينة: الإخلاص والمعوّذتان each on its own card','zk-basmala':'طمأنينة: basmala on its own line','du-lav':'b5 «فإنّي قريب» design, colour per title d1–d6',
  'b8-garden':'b8 design «ربيع», colour per title','du-flow':'b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card',
  'sura-read':'b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title',
+ 'hifz-b7':'b15 «آياتٌ في الصدور» opens from a last row inside طمأنينة (b7); its back goes to طمأنينة',
 }
 h = open(os.path.join(R, 'index.html'), encoding='utf8').read()
 files = [f.split('?')[0] for f in re.findall(r'(?:href|src)="((?:css|js)/[^"]+)"', h)]

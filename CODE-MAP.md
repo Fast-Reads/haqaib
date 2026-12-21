@@ -88,7 +88,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/071-hqnav.js` | 11 | scroll hint + first-open guide sheet per bag (steps()) |
 | `js/feat/072-seerah-gloss.js` | 80 | seerah stories: arrows + word meanings |
 | `js/feat/073-nabi-merge.js` | 6 | home: one bag «مع النبي ﷺ» (bs, b1, b6) |
-| `js/feat/074-sura-merge.js` | 6 | home: one bag «١١٤» (b4, b15, b11, b12) |
+| `js/feat/074-sura-merge.js` | 5 | home: one bag «١١٤» (b4, b11, b12); also hides b15 tile (b15 lives in طمأنينة, see hifz-b7) |
 | `js/feat/075-last-merge.js` | 4 | home: one bag «المحطّة الأخيرة» (b3, b8) |
 | `js/feat/076-seerah-play.js` | 15 | seerah stories more interactive (questions for adults) |
 | `js/feat/077-fit-text.js` | 0 | «اختر نهايتك» text fit |
@@ -131,8 +131,9 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/114-b8-garden.js` | 3 | b8 design «ربيع», colour per title |
 | `css/115-du-flow.css` | 1 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
 | `js/feat/116-du-flow.js` | 2 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
-| `css/117-sura-read.css` | 1 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
-| `js/feat/118-sura-read.js` | 0 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
+| `css/117-sura-read.css` | 2 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
+| `js/feat/118-sura-read.js` | 2 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
+| `js/feat/119-hifz-b7.js` | 2 | b15 «آياتٌ في الصدور» opens from a last row inside طمأنينة (b7); its back goes to طمأنينة |
 
 ## Bags (files that mention each bag id)
 
@@ -143,7 +144,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - **b4**: `019-b4-114.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `074-sura-merge.js`
 - **b5**: `020-b5-fainni-qarib.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `096-bag-order.js`, `112-du-lav.js`, `116-du-flow.js`
 - **b6**: `022-b6-sunna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `073-nabi-merge.js`
-- **b7**: `023-b7-tamaneena.js`, `026-state.js`, `034-puzzles.js`, `044-fixes-1.js`, `045-b7-nawm-ruqya.js`, `062-rewards.js`, `071-hqnav.js`, `096-bag-order.js`, `101-zk-show.js`, `108-zk-split.js`
+- **b7**: `023-b7-tamaneena.js`, `026-state.js`, `034-puzzles.js`, `044-fixes-1.js`, `045-b7-nawm-ruqya.js`, `062-rewards.js`, `071-hqnav.js`, `096-bag-order.js`, `101-zk-show.js`, `108-zk-split.js`, `119-hifz-b7.js`
 - **b8**: `024-b8-jannah.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `075-last-merge.js`, `114-b8-garden.js`
 - **b9**: `025-b9-qif-huna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `096-bag-order.js`
 - **b10**: `026-state.js`, `032-b10-puzzle.js`, `044-fixes-1.js`, `096-bag-order.js`
@@ -151,7 +152,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - **b12**: `026-state.js`, `035-b12-nahnu-naqus.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `050-story-yusuf.js`, `062-rewards.js`, `074-sura-merge.js`
 - **b13**: `026-state.js`, `036-b13-mudgha.js`, `038-b14-illa-ma-saa.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `096-bag-order.js`
 - **b14**: `026-state.js`, `038-b14-illa-ma-saa.js`, `039-levels-cards.js`, `044-fixes-1.js`, `096-bag-order.js`
-- **b15**: `011-suwar.js`, `026-state.js`, `044-fixes-1.js`, `062-rewards.js`, `071-hqnav.js`, `074-sura-merge.js`
+- **b15**: `011-suwar.js`, `026-state.js`, `044-fixes-1.js`, `062-rewards.js`, `071-hqnav.js`, `074-sura-merge.js`, `119-hifz-b7.js`
 - **b16**: `026-state.js`, `044-fixes-1.js`, `096-bag-order.js`
 - **b17**: `026-state.js`, `033-b17-bayna-daffatayn.js`, `044-fixes-1.js`, `095-rihlat-hub.js`
 
@@ -168,7 +169,7 @@ Other functions: grep `function NAME` in js/core.
 - `musHTML`: `039-levels-cards.js` → `118-sura-read.js`
 - `road`: `040-road-sunan-about.js` → `062-rewards.js`
 - `roadAt`: `040-road-sunan-about.js` → `062-rewards.js`
-- `run`: `042-flow.js` → `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`
+- `run`: `042-flow.js` → `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`, `118-sura-read.js`
 - `slideHTML`: `030-cards.js` → `107-zk-theme.js`
 - `sunList`: `040-road-sunan-about.js` → `105-sl-tash.js`
 - `taleHTML`: `039-levels-cards.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `114-b8-garden.js`
