@@ -48,7 +48,7 @@ const _sh=slideHTML;
 slideHTML=function(c,i){const h=_sh.apply(this,arguments);const k=th();if(!k||!c||c.t!=='reel')return h;
  try{const w=document.createElement('div');w.innerHTML=h;const inn=w.querySelector('.in');if(!inn)return h;
   const last=i===G.t.cards.length-1;
-  const L=c.l.map(l=>typeof l==='string'?`<div class="zt-rq"><p class="zt-rx">${l}</p></div>`:l.q?`<div class="zt-rq"><p class="zt-rx">${l.q}</p>${l.s?`<span class="zt-s">${ref(l.s)?l.s:'رواه '+l.s}</span>`:''}</div>`:`<p class="zt-f">${l.sm}</p>`).join('');
+  const L=c.l.map(l=>typeof l==='string'?`<div class="zt-rq"><p class="zt-rx">${l}</p></div>`:l.q?`<div class="zt-rq"><p class="zt-rx${/:\s*[٠-٩]/.test(l.s||'')&&!/رواه|عليه|حديث/.test(l.s||'')?' qa':''}">${l.q}</p>${l.s?`<span class="zt-s">${ref(l.s)?l.s:'رواه '+l.s}</span>`:''}</div>`:`<p class="zt-f">${l.sm}</p>`).join('');
   inn.innerHTML=`<div class="ztin ztrl"><p class="zt-top">${ICON[k]}<span>${G.t.name}</span></p><h2 class="zt-title">${c.k}</h2>
   <div class="zt-card"><span class="zt-q">${QUOTE}</span><div class="zt-rls">${L}</div></div>
   <div class="zt-foot"><span class="zt-pg"><span>${G.t.name}</span></span><button class="zt-nx" data-ztnx>${last?'تمّ ✓':'يتبع <span class="ztar" aria-hidden="true"></span>'}</button></div></div>`;

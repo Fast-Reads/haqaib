@@ -130,6 +130,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/113-b8-garden.css` | 11 | b8 design «ربيع», colour per title |
 | `js/feat/114-b8-garden.js` | 3 | b8 design «ربيع», colour per title |
 | `css/115-du-flow.css` | 1 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
+| `css/117-quran-one.css` | 0 | one Quran font (Amiri Quran) everywhere: overrides LONG-READ and the طمأنينة theme for .qa/.mub |
 | `js/feat/116-du-flow.js` | 2 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
 
 ## Bags (files that mention each bag id)
