@@ -137,6 +137,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/122-time-digits.css` | 1 | clock and prayer times in English digits (IBM Plex digits only); dates stay Arabic |
 | `js/feat/118-sura-read.js` | 2 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
 | `js/feat/119-hifz-b7.js` | 2 | b15 «آياتٌ في الصدور» opens from a last row inside طمأنينة (b7); its back goes to طمأنينة |
+| `css/124-zk-order.css` | 4 | أذكار الصباح والمساء: user order from «إعدادات الأذكار» (drag/arrows, reset), saved hqZkOrd_h0/h1, applied in zkPrep |
+| `js/feat/125-zk-order.js` | 10 | أذكار الصباح والمساء: user order from «إعدادات الأذكار» (drag/arrows, reset), saved hqZkOrd_h0/h1, applied in zkPrep |
 | `css/123-sura-bag-font.css` | 0 | b15 «آياتٌ في الصدور» bag page (surah list, read/hifz rows) in Noto Naskh |
 
 ## Bags (files that mention each bag id)
@@ -148,7 +150,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - **b4**: `019-b4-114.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `074-sura-merge.js`
 - **b5**: `020-b5-fainni-qarib.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `096-bag-order.js`, `112-du-lav.js`, `116-du-flow.js`
 - **b6**: `022-b6-sunna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `073-nabi-merge.js`
-- **b7**: `023-b7-tamaneena.js`, `026-state.js`, `034-puzzles.js`, `044-fixes-1.js`, `045-b7-nawm-ruqya.js`, `062-rewards.js`, `071-hqnav.js`, `096-bag-order.js`, `101-zk-show.js`, `108-zk-split.js`, `119-hifz-b7.js`
+- **b7**: `023-b7-tamaneena.js`, `026-state.js`, `034-puzzles.js`, `044-fixes-1.js`, `045-b7-nawm-ruqya.js`, `062-rewards.js`, `071-hqnav.js`, `096-bag-order.js`, `101-zk-show.js`, `108-zk-split.js`, `119-hifz-b7.js`, `125-zk-order.js`
 - **b8**: `024-b8-jannah.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `075-last-merge.js`, `114-b8-garden.js`
 - **b9**: `025-b9-qif-huna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `096-bag-order.js`
 - **b10**: `026-state.js`, `032-b10-puzzle.js`, `044-fixes-1.js`, `096-bag-order.js`
@@ -180,4 +182,5 @@ Other functions: grep `function NAME` in js/core.
 - `trip`: `026-state.js` → `060-keepsakes.js`, `062-rewards.js`
 - `zkHTML`: `029-adhkar.js` → `045-b7-nawm-ruqya.js`, `107-zk-theme.js`, `110-zk-basmala.js`
 - `zkM`: `029-adhkar.js` → `045-b7-nawm-ruqya.js`, `101-zk-show.js`
+- `zkPrep`: `029-adhkar.js` → `125-zk-order.js`
 - `zkTap`: `029-adhkar.js` → `107-zk-theme.js`
