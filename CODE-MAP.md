@@ -10,7 +10,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - Test locally: open `src.html` (loads the files one by one, no build needed) or `index.html` after release.py.
 - New feature: add `css/NNN-name.css` / `js/feat/NNN-name.js` (next number), link it at the end of `src.html`, add a line to DESC in `tools/map.py`, run `python3 tools/map.py`.
 - A bag's content can be changed by several files: see **Bags** below.
-- Switched off for now: «زاد اليوم» (daily feed) via `HQ_DAILY_OFF=true` in `js/core/048-boot.js` (set false to bring it back); travellers' road via `HQ_ROAD_OFF` in `js/feat/061-road-off.js`.
+- Switched off for now: «زاد اليوم» (daily feed) via `HQ_DAILY_OFF=true` in `js/core/048-boot.js` (set false to bring it back); travellers' road via `HQ_ROAD_OFF` and library «مكتبتي» via `HQ_LIB_OFF` (saved progress kept; «رحلتي» comes back for review/hifz/restart), both in `js/feat/061-road-off.js`.
 
 ## Files
 
@@ -76,7 +76,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/058-seerah-hudaybiya.js` | 72 | seerah story «الحديبية» |
 | `js/feat/059-seerah-makka.js` | 92 | seerah story «فتح مكّة» |
 | `js/feat/060-keepsakes.js` | 4 | story keepsakes in «رحلتي» |
-| `js/feat/061-road-off.js` | 0 | flag: travellers' road hidden (HQ_ROAD_OFF) |
+| `js/feat/061-road-off.js` | 0 | flags: travellers' road hidden (HQ_ROAD_OFF), library «مكتبتي» hidden (HQ_LIB_OFF) |
 | `js/feat/062-rewards.js` | 171 | rewards: books on the shelf, library «مكتبتي», cups, challenges, «بقي سؤال…» end messages (big IIFE) |
 | `css/063-install.css` | 1 | «add to home screen» banner |
 | `js/feat/064-install.js` | 3 | «add to home screen» banner |

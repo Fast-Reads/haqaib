@@ -2800,4 +2800,6 @@ window.KEEPSAKES={page};
 ;
 /* ==== js/feat/061-road-off.js ==== */
 window.HQ_ROAD_OFF=true;/* طريق المسافر مخفيّ مؤقّتًا: اجعلها false لإعادته */
+window.HQ_LIB_OFF=true;/* «مكتبتي» مخفيّة مؤقّتًا مع كلّ ما يتعلّق بها، وتقدّم الناس محفوظ: اجعلها false لإعادتها */
+
 ;
