@@ -29,7 +29,7 @@ DESC = {
  'hifz':'memorisation mode for b15 surahs','story-yusuf':'story «يوسف» player','sysback':'phone back button = on-screen back',
  'sw-register':'registers sw.js','seerah-hijra':'seerah story «الهجرة» (data+player)','seerah-madina':'seerah story «المدينة»','seerah-badr':'seerah story «بدر»',
  'seerah-uhud':'seerah story «أحد»','seerah-ahzab':'seerah story «الأحزاب»','seerah-hudaybiya':'seerah story «الحديبية»','seerah-makka':'seerah story «فتح مكّة»',
- 'keepsakes':'story keepsakes in «رحلتي»','road-off':'flag: travellers\' road hidden (HQ_ROAD_OFF)','rewards':'rewards: books on the shelf, library «مكتبتي», cups, challenges, «بقي سؤال…» end messages (big IIFE)',
+ 'keepsakes':'story keepsakes in «رحلتي»','road-off':'flags: travellers\' road hidden (HQ_ROAD_OFF), library «مكتبتي» hidden (HQ_LIB_OFF)','rewards':'rewards: books on the shelf, library «مكتبتي», cups, challenges, «بقي سؤال…» end messages (big IIFE)',
  'install':'«add to home screen» banner','stats':'goatcounter events','seerah-bag':'adds bag «على خُطاه ﷺ» (bs)','swipe-cue':'swipe hint in stories',
  'theme-ui':'page «ألوان التطبيق» (palettes, backgrounds, own colours)','hqnav':'scroll hint + first-open guide sheet per bag (steps())',
  'seerah-gloss':'seerah stories: arrows + word meanings','nabi-merge':'home: one bag «مع النبي ﷺ» (bs, b1, b6)','sura-merge':'home: one bag «١١٤» (b4, b11, b12); also hides b15 tile (b15 lives in طمأنينة, see hifz-b7)',
@@ -73,7 +73,7 @@ o = ['# CODE-MAP — حقائب المسافر', '',
  '- Test locally: open `src.html` (loads the files one by one, no build needed) or `index.html` after release.py.',
  '- New feature: add `css/NNN-name.css` / `js/feat/NNN-name.js` (next number), link it at the end of `src.html`, add a line to DESC in `tools/map.py`, run `python3 tools/map.py`.',
  '- A bag\'s content can be changed by several files: see **Bags** below.',
- '- Switched off for now: «زاد اليوم» (daily feed) via `HQ_DAILY_OFF=true` in `js/core/048-boot.js` (set false to bring it back); travellers\' road via `HQ_ROAD_OFF` in `js/feat/061-road-off.js`.', '',
+ '- Switched off for now: «زاد اليوم» (daily feed) via `HQ_DAILY_OFF=true` in `js/core/048-boot.js` (set false to bring it back); travellers\' road via `HQ_ROAD_OFF` and library «مكتبتي» via `HQ_LIB_OFF` (saved progress kept; «رحلتي» comes back for review/hifz/restart), both in `js/feat/061-road-off.js`.', '',
  '## Files', '', '| file | KB | what |', '|---|---:|---|']
 o += ['| `%s` | %d | %s |' % r for r in rows]
 o += ['', '## Bags (files that mention each bag id)', '']
