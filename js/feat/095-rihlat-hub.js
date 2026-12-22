@@ -42,7 +42,7 @@ const RX={pts:x=>`<ol class="rpts">${x.pts.map(p=>`<li><span>${Array.isArray(p)?
  tiles:x=>`<div class="rtiles">${x.tiles.map(p=>`<span>${p}</span>`).join('<i></i>')}</div>`,
  stat:x=>`<div class="rstat">${x.stat.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div>`,
  flow:x=>`<div class="rflow">${x.flow.map(p=>`<span>${p}</span>`).join('<i>←</i>')}</div>`,
- ex:x=>`<div class="rex"><b>بعبارةٍ أبسط</b><span>${x.ex}</span></div>`};
+ ex:x=>`<div class="rex"><b>${x.k||'بعبارةٍ أبسط'}</b><span>${x.ex}</span></div>`};
 const RK=['pts','cmp','chips','rows','tiles','stat','flow','ex'];
 const rk=x=>x&&typeof x==='object'?(RK.find(k=>x[k])||''):'';
 const BK='عن كتاب «المفيد في علوم الكتاب المجيد»';
