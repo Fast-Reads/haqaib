@@ -425,7 +425,7 @@ const rec=id=>S[id]||(S[id]={best:0,last:0,miss:[],m:null,likes:{}});
 const isDue=id=>{const r=S[id];return r&&r.last&&Date.now()-r.last>DAY};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
-const isQ=c=>c.t==='game'||c.t==='order';
+const isQ=c=>(c.t==='game'||c.t==='order')&&!c.tz;/* tz: سؤال «خمّن أوّلًا» لا يُحسب */
 const nGames=t=>t.cards.filter(isQ).length;
 const starOf=(sc,n)=>sc>=n?3:sc>=n-2?2:sc>0?1:0;
 const txt=l=>typeof l==='string'?l:(l.q||l.sm)+(l.s?' ('+l.s+')':'');

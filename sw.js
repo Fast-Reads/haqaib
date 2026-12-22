@@ -1,5 +1,5 @@
-const V='haqaib-v101';
-const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/logo.svg','./css/001-tokens.css?v=3d443718ba','./js/feat/002-theme-engine.js?v=f78df6b32b','./css/003-hqbg.css?v=b7e1358c8e','./dist/head1.css?v=f2a175563d','./js/feat/011-suwar.js?v=fb80697451','./dist/head2.css?v=8ecec0b0d3','./dist/body.css?v=83894ed9dd','./dist/app1.js?v=d58f24d2af','./dist/app2.js?v=e0cb4c6486','./dist/app3.js?v=f399409413','./dist/app4.js?v=b6fa9f615d'];
+const V='haqaib-v102';
+const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/logo.svg','./css/001-tokens.css?v=3d443718ba','./js/feat/002-theme-engine.js?v=f78df6b32b','./css/003-hqbg.css?v=b7e1358c8e','./dist/head1.css?v=f2a175563d','./js/feat/011-suwar.js?v=fb80697451','./dist/head2.css?v=8ecec0b0d3','./dist/body.css?v=83894ed9dd','./dist/app1.js?v=4e34ea2449','./dist/app2.js?v=d54f17a6bb','./dist/app3.js?v=f399409413','./dist/app4.js?v=371c1ec118'];
 // خطوط Google في مخزن ثابت لا يُمسح مع كلّ نسخة
 const F='haqaib-fonts';
 const NAV=['./','./index.html'];
