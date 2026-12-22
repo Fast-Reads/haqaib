@@ -1,5 +1,5 @@
 /*SURA-READ*/
-/* «الصُّحُف المكرّمة»: صفحة هادئة بلون واحد، بلا بقع ولا رسوم فوق الآيات */
+/* «السور»: صفحة هادئة بلون واحد، بلا بقع ولا رسوم فوق الآيات */
 html #feed .sl[data-t=mus]{background:var(--k-f5efe3)!important}
 html #feed .sl[data-t=mus] .bgx{background:var(--k-f5efe3)!important}
 html #feed .sl[data-t=mus] .bgx::before,html #feed .sl[data-t=mus] .bgx::after{display:none!important}
