@@ -934,3 +934,58 @@ body.zko-dragging{user-select:none;-webkit-user-select:none}
 #app>section:has(.hfsu) .ti p{font-size:13.5px!important;line-height:1.6}
 #app>section:has(.hfsu) .hfsm{font-size:13px!important}
 
+/* ==== css/126-zk-calm.css ==== */
+/* طمأنينة: تصميم «هادئ» يُختار من «إعدادات الأذكار» (hqZkSkin=calm): صفحة بيضاء ونقشٌ خفيف في الزوايا، عنوان خمريّ بخطّ النسخ بين زخرفتين، نصّ أسود عريض، والمصدر بالأزرق. مستوحى من شكل كتب الأدعية المطبوعة، برسومٍ وألوانٍ من عندنا */
+html[data-zs=calm][data-zt]{--zt-bg:#fffdf8;--zt-ink:#1e1915;--zt-mut:rgba(30,25,21,.6);--zt-card:transparent;--zt-line:rgba(138,30,36,.22);--zt-ac:#e8642c;--zt-chip:#8a1e24;--zt-chipk:#fff;--zt-src:#edf1fb;--zt-srck:#2b4c9b;--zt-btn:#fff;--zc-red:#8a1e24;--zc-blue:#2b4c9b;--zc-cyan:#1c9fd4}
+html[data-zs=calm][data-zt] #feed .sl:is([data-t="zk"],[data-t="reel"],[data-i="end"]) .bgx{background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%238a1e24' stroke-width='1.2' opacity='.09'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Ccircle cx='100' cy='100' r='70'/%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3Cg id='p'%3E%3Cellipse cx='100' cy='48' rx='14' ry='28'/%3E%3Cellipse cx='100' cy='152' rx='14' ry='28'/%3E%3Cellipse cx='48' cy='100' rx='28' ry='14'/%3E%3Cellipse cx='152' cy='100' rx='28' ry='14'/%3E%3C/g%3E%3Cuse href='%23p' transform='rotate(45 100 100)'/%3E%3C/g%3E%3C/svg%3E") left -90px top -90px/240px 240px no-repeat,
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%232b4c9b' stroke-width='1.2' opacity='.08'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Ccircle cx='100' cy='100' r='70'/%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3Cg id='p'%3E%3Cellipse cx='100' cy='48' rx='14' ry='28'/%3E%3Cellipse cx='100' cy='152' rx='14' ry='28'/%3E%3Cellipse cx='48' cy='100' rx='28' ry='14'/%3E%3Cellipse cx='152' cy='100' rx='28' ry='14'/%3E%3C/g%3E%3Cuse href='%23p' transform='rotate(45 100 100)'/%3E%3C/g%3E%3C/svg%3E") right -110px bottom -110px/280px 280px no-repeat,
+ var(--zt-bg)!important}
+/* الرأس: اسم القسم بالأزرق، وخطّ رفيع، ووردة صغيرة */
+html[data-zs=calm] .ztin .zt-top{justify-content:flex-start;gap:8px;color:var(--zc-blue);font-size:13px}
+html[data-zs=calm] .ztin .zt-top svg{display:none}
+html[data-zs=calm] .ztin .zt-top::after{content:'';order:2;flex:1;height:1px;background:var(--zc-red);opacity:.55}
+html[data-zs=calm] .ztin .zt-top::before{content:'';order:3;width:20px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23e8642c'%3E%3Ccircle cx='20' cy='20' r='5'/%3E%3C/g%3E%3Cg fill='none' stroke='%238a1e24' stroke-width='1.6'%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3Cpath d='M20 2v7M20 31v7M2 20h7M31 20h7M7 7l5 5M28 28l5 5M7 33l5-5M28 12l5-5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+html[data-zs=calm] .ztin .zt-top span{order:1}
+/* العنوان: خطّ نسخ عريض خمريّ بين زخرفتين زرقاوين */
+html[data-zs=calm] .ztin .zt-title{display:flex;align-items:center;justify-content:center;gap:10px;font:700 clamp(28px,8.4vw,36px)/1.3 'HQ Naskh','Amiri',serif;color:var(--zc-red);margin:6px 0 2px}
+html[data-zs=calm] .ztin .zt-title::before,html[data-zs=calm] .ztin .zt-title::after{content:'';flex:none;width:26px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 34'%3E%3Cg fill='none' stroke='%231c9fd4' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 2c-6 2-6 8-2 11-5 1-7 3-10 4 3 1 5 3 10 4-4 3-4 9 2 11'/%3E%3C/g%3E%3Ccircle cx='4' cy='17' r='2.4' fill='%231c9fd4'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-zs=calm] .ztin .zt-title::after{transform:scaleX(-1)}
+/* البطاقة: بلا إطار ولا ظلّ، كصفحة كتاب */
+html[data-zs=calm] .ztin .zt-card{background:transparent;border:0;box-shadow:none;border-radius:0;padding:10px 4px 6px;margin-top:8px}
+html[data-zs=calm] .ztin .zt-q{display:none}
+html[data-zs=calm] .ztin .zt-h{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--zc-red);font-weight:700;font-size:13.5px}
+html[data-zs=calm] .ztin .zt-h::before{content:'❊';color:var(--zc-cyan);font-size:14px}
+html[data-zs=calm][data-zt] #feed .sl[data-t="zk"] .ztin .zx{color:var(--zt-ink);font-weight:700}
+html[data-zs=calm][data-zt] #feed .sl[data-t="zk"] .ztin .zx.zq{color:var(--zc-red)}
+html[data-zs=calm] .ztin .zt-meta{border-top:1px solid var(--zt-line);padding-top:8px;margin-top:8px}
+html[data-zs=calm] .ztin .zt-meta .zt-g{color:var(--zc-blue)}
+html[data-zs=calm] .ztin .zt-meta .zt-g.zt-mx{color:#b0522a}
+/* العدّ: خطّ برتقاليّ رفيع */
+html[data-zs=calm] .ztin .zt-pr{margin-top:10px}
+html[data-zs=calm] .ztin .zt-cnt{color:var(--zc-blue)}
+/* الأسفل: خطّ خمريّ، ورقم الصفحة في معيّن، وشريطٌ برتقاليّ صغير */
+html[data-zs=calm] .ztin .zt-foot{padding-top:12px;margin-top:8px}
+html[data-zs=calm] .ztin .zt-foot::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--zc-red);opacity:.5}
+html[data-zs=calm] .ztin .zt-foot::after{content:'';position:absolute;top:-4px;left:0;width:56px;height:8px;border-radius:99px;background:var(--zt-ac)}
+html[data-zs=calm] .ztin .zt-pg b{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;margin-inline-start:6px;border:1.5px solid var(--zc-red);border-radius:6px;transform:skewX(-12deg);color:var(--zc-red);font-weight:700}
+html[data-zs=calm] .ztin .zt-nx{color:var(--zc-red)}
+/* بطاقات المقاطع والنهاية */
+html[data-zs=calm] .ztrl .zt-rx{color:var(--zt-ink)}
+html[data-zs=calm][data-zt] #feed .sl[data-i="end"] .rvh{font-family:'HQ Naskh','Amiri',serif!important;color:var(--zc-red)!important}
+html[data-zs=calm] .ztsp-c{background:#fffdf8;color:#1e1915}
+html[data-zs=calm] .ztsp-k{color:var(--zc-blue)}
+/* شكل الخيار في الإعدادات */
+.zkskin .zsk{width:22px;height:22px;border-radius:7px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.zkskin .zsk.c1{background:linear-gradient(135deg,#fbefe3 50%,#1b1d3d 50%)}
+.zkskin .zsk.c2{background:#fffdf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M4 8h14' stroke='%238a1e24' stroke-width='2'/%3E%3Cpath d='M4 12h14M4 15h10' stroke='%231e1915' stroke-width='1.4'/%3E%3C/svg%3E") center/100% no-repeat}
+
+/* ==== css/128-du-yad.css ==== */
+/* «فإنّي قريب»: ألوان العناوين الجديدة d7–d21 (أبواب «من يدعوني؟») تعيد ألوان d1–d6 بالتناوب */
+html[data-du=d7],html[data-du=d13],html[data-du=d19]{--dl-bg:#FBEFE2;--dl-ink:#4A2622;--dl-mut:#8A4A3C;--dl-ac:#EE8B5A;--dl-ack:#4A2622;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%23EE8B5A' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%23EE8B5A' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%23EE8B5A' fill-opacity='.22'/%3E%3C/svg%3E")}
+html[data-du=d8],html[data-du=d14],html[data-du=d20]{--dl-bg:#DDF5EA;--dl-ink:#0E4B36;--dl-mut:#2A6A52;--dl-ac:#3DAE7F;--dl-ack:#fff;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%233DAE7F' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%233DAE7F' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%233DAE7F' fill-opacity='.22'/%3E%3C/svg%3E")}
+html[data-du=d9],html[data-du=d15],html[data-du=d21]{--dl-bg:#D9EDFA;--dl-ink:#0D3557;--dl-mut:#24567F;--dl-ac:#2E7BB8;--dl-ack:#fff;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%232E7BB8' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%232E7BB8' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%232E7BB8' fill-opacity='.22'/%3E%3C/svg%3E")}
+html[data-du=d10],html[data-du=d16]{--dl-bg:#F1F2E6;--dl-ink:#2F3B1E;--dl-mut:#56643C;--dl-ac:#7C8C4A;--dl-ack:#fff;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%237C8C4A' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%237C8C4A' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%237C8C4A' fill-opacity='.22'/%3E%3C/svg%3E")}
+html[data-du=d11],html[data-du=d17]{--dl-bg:#EEEAFB;--dl-ink:#3B2B72;--dl-mut:#5B4C94;--dl-ac:#9B87E0;--dl-ack:#3B2B72;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%239B87E0' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%239B87E0' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%239B87E0' fill-opacity='.22'/%3E%3C/svg%3E")}
+html[data-du=d12],html[data-du=d18]{--dl-bg:#FBE9EC;--dl-ink:#6A1E33;--dl-mut:#8E3C55;--dl-ac:#E07A93;--dl-ack:#fff;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%23E07A93' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%23E07A93' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%23E07A93' fill-opacity='.22'/%3E%3C/svg%3E")}
+

@@ -38,7 +38,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/data/020-b5-fainni-qarib.js` | 29 | DATA b5 «فإنّي قريب» (6 dua titles d1–d6) |
 | `js/data/021-sunan-list.js` | 37 | DATA SL «سننُ يومك» list |
 | `js/data/022-b6-sunna.js` | 15 | DATA b6 «سنّةٌ تعود» |
-| `js/data/023-b7-tamaneena.js` | 25 | DATA b7 «طمأنينة»: أذكار الصباح h0 + المساء h1 |
+| `js/data/023-b7-tamaneena.js` | 27 | DATA b7 «طمأنينة»: أذكار الصباح h0 + المساء h1 |
 | `js/data/024-b8-jannah.js` | 10 | DATA b8 «فيها ما تشتهي الأنفس» |
 | `js/data/025-b9-qif-huna.js` | 11 | DATA b9 «قِف هنا» (random verse) |
 | `js/core/026-state.js` | 10 | ENGINE: storage S/save, helpers (ar, shuffle, isQ…), progress, trip, learn sheet |
@@ -141,6 +141,10 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/124-zk-order.css` | 4 | أذكار الصباح والمساء: user order from «إعدادات الأذكار» (drag/arrows, reset), saved hqZkOrd_h0/h1, applied in zkPrep |
 | `js/feat/125-zk-order.js` | 11 | أذكار الصباح والمساء: user order from «إعدادات الأذكار» (drag/arrows, reset), saved hqZkOrd_h0/h1, applied in zkPrep |
 | `css/123-sura-bag-font.css` | 0 | b15 «السور» bag page (surah list, read/hifz rows) in Noto Naskh |
+| `css/126-zk-calm.css` | 6 | طمأنينة: «تصميم البطاقات» ملوّن/هادئ (white book-like page) in «إعدادات الأذكار», hqZkSkin, html[data-zs=calm] |
+| `js/feat/127-zk-calm.js` | 1 | طمأنينة: «تصميم البطاقات» ملوّن/هادئ (white book-like page) in «إعدادات الأذكار», hqZkSkin, html[data-zs=calm] |
+| `css/128-du-yad.css` | 3 | b5 «فإنّي قريب»: titles d7–d21 from the book «من يدعوني؟» (no duplicates), colours reuse d1–d6 |
+| `js/feat/129-du-yad.js` | 82 | b5 «فإنّي قريب»: titles d7–d21 from the book «من يدعوني؟» (no duplicates), colours reuse d1–d6 |
 
 ## Bags (files that mention each bag id)
 
@@ -149,7 +153,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - **b2**: `017-b2-prizes.js`, `026-state.js`, `043-events.js`, `044-fixes-1.js`, `046-fixes-2.js`, `096-bag-order.js`
 - **b3**: `018-b3-iqtarabat.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `075-last-merge.js`
 - **b4**: `019-b4-114.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `074-sura-merge.js`
-- **b5**: `020-b5-fainni-qarib.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `096-bag-order.js`, `112-du-lav.js`, `116-du-flow.js`
+- **b5**: `020-b5-fainni-qarib.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `096-bag-order.js`, `112-du-lav.js`, `116-du-flow.js`, `129-du-yad.js`
 - **b6**: `022-b6-sunna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `073-nabi-merge.js`
 - **b7**: `023-b7-tamaneena.js`, `026-state.js`, `034-puzzles.js`, `044-fixes-1.js`, `045-b7-nawm-ruqya.js`, `062-rewards.js`, `071-hqnav.js`, `096-bag-order.js`, `101-zk-show.js`, `108-zk-split.js`, `119-hifz-b7.js`, `125-zk-order.js`
 - **b8**: `024-b8-jannah.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `075-last-merge.js`, `114-b8-garden.js`
