@@ -1,0 +1,46 @@
+/* أذكار الصباح والمساء: ترتيب المستخدم (من «إعدادات الأذكار») */
+.zko-open{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 2px;padding:10px 12px;border:0;border-radius:16px;background:rgba(var(--k-inkr),.06);color:rgba(var(--k-inkr),.9);text-align:start;font:inherit;cursor:pointer}
+.zko-oi{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--ac,#e8572e);color:#fff}
+.zko-oi svg{width:20px;height:20px}
+.zko-ot{flex:1;display:flex;flex-direction:column;gap:1px}
+.zko-ot b{font:700 15px "Noto Naskh Arabic",sans-serif}
+.zko-ot small{font:500 12.5px "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),.6)}
+.zko-oc{flex:none;width:20px;height:20px;color:rgba(var(--k-inkr),.45)}
+.zko-oc svg{width:20px;height:20px}
+
+.zko{position:fixed;inset:0;z-index:121;display:flex;align-items:flex-end;justify-content:center;padding:12px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(20,14,6,.35);opacity:0;transition:opacity .2s}
+.zko.on{opacity:1}
+.zko-c{width:100%;max-width:460px;height:min(88vh,760px);height:min(88dvh,760px);display:flex;flex-direction:column;background:var(--k-fffaf2,#fffaf2);border-radius:22px;padding:12px 12px 12px;box-shadow:0 16px 40px rgba(0,0,0,.25);transform:translateY(16px);transition:transform .25s}
+.zko.on .zko-c{transform:none}
+.zko-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font:700 16px "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),.9)}
+.zko-bk{border:0;background:none;width:34px;height:34px;display:grid;place-items:center;color:rgba(var(--k-inkr),.6)}
+.zko-bk svg{width:22px;height:22px}
+.zko .zko-tabs{margin:0 auto 6px}
+.zko-hint{margin:0 0 8px;text-align:center;font:500 12.5px/1.5 "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),.6)}
+.zko-gi{display:inline-block;width:14px;height:14px;vertical-align:-2px;color:rgba(var(--k-inkr),.55)}
+.zko-gi svg{width:14px;height:14px}
+.zko-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 2px 6px;margin:0 -2px}
+.zko-ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.zko-ol.off .zko-r{opacity:.6}
+.zko-r{position:relative;display:flex;align-items:center;gap:6px;min-height:52px;padding:6px 6px 6px 4px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid rgba(var(--k-inkr),.07);touch-action:pan-y}
+.zko-r.drag{z-index:3;box-shadow:0 10px 26px rgba(0,0,0,.2);transition:none;background:#fff;scale:1.02}
+.zko-r.fl{animation:zkofl 1s ease}
+@keyframes zkofl{0%{background:color-mix(in srgb,var(--ac,#e8572e) 22%,#fff)}100%{background:#fff}}
+.zko-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px "Noto Naskh Arabic",sans-serif;background:color-mix(in srgb,var(--ac,#e8572e) 16%,transparent);color:color-mix(in srgb,var(--ac,#e8572e) 70%,#000)}
+.zko-t{flex:1;min-width:0;font:600 15px/1.45 "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),.92)}
+.zko-t small{margin-inline-start:6px;font:600 12px "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),.5);white-space:nowrap}
+.zko-m{flex:none;width:34px;height:34px;border:0;border-radius:10px;display:grid;place-items:center;background:rgba(var(--k-inkr),.06);color:rgba(var(--k-inkr),.75);padding:0}
+.zko-m svg{width:18px;height:18px}
+.zko-m:disabled{opacity:.28}
+.zko-g{flex:none;width:34px;height:44px;display:grid;place-items:center;color:rgba(var(--k-inkr),.4);touch-action:none;cursor:grab}
+.zko-g svg{width:20px;height:20px}
+.zko-sep{margin:14px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;font:700 14px "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),.75)}
+.zko-sep small{font:500 12px "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),.55)}
+.zko-f{display:flex;gap:8px;padding-top:10px}
+.zko-f button{flex:1;border:0;border-radius:999px;padding:11px 10px;font:700 14.5px "Noto Naskh Arabic",sans-serif}
+.zko-rs{background:rgba(var(--k-inkr),.07);color:rgba(var(--k-inkr),.8)}
+.zko-rs:disabled{opacity:.4}
+.zko-rs[data-sure]{background:#c84b31;color:#fff}
+.zko-ok{background:var(--ac,#e8572e);color:#fff}
+body.zko-dragging{user-select:none;-webkit-user-select:none}
+@media (max-height:680px){.zko-c{height:94vh;height:94dvh}.zko-r{min-height:46px;padding-block:4px}.zko-hint{margin-bottom:6px}}
