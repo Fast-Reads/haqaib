@@ -146,11 +146,13 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/128-du-yad.css` | 3 | b5 «فإنّي قريب»: titles d7–d21 from the book «من يدعوني؟» (no duplicates), colours reuse d1–d6 |
 | `js/feat/129-du-yad.js` | 83 | b5 «فإنّي قريب»: titles d7–d21 from the book «من يدعوني؟» (no duplicates), colours reuse d1–d6 |
 | `css/130-suwar-madina.css` | 0 | b15 «السُّوَر» verses (reading pages + hifz) in the Madinah mushaf font DigitalKhatt (fonts/) |
+| `css/131-b1-design.css` | 12 | b1 «كأنّك معه ﷺ» design «نعناع» (header box + footer on every card), colour per title hub/g1–g9 |
+| `js/feat/132-b1-design.js` | 2 | b1 «كأنّك معه ﷺ» design «نعناع» (header box + footer on every card), colour per title hub/g1–g9 |
 
 ## Bags (files that mention each bag id)
 
 - **bs**: `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `067-seerah-bag.js`, `071-hqnav.js`, `073-nabi-merge.js`
-- **b1**: `016-bags-b1.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `067-seerah-bag.js`, `073-nabi-merge.js`
+- **b1**: `016-bags-b1.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `067-seerah-bag.js`, `073-nabi-merge.js`, `132-b1-design.js`
 - **b2**: `017-b2-prizes.js`, `026-state.js`, `043-events.js`, `044-fixes-1.js`, `046-fixes-2.js`, `096-bag-order.js`
 - **b3**: `018-b3-iqtarabat.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `075-last-merge.js`
 - **b4**: `019-b4-114.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `074-sura-merge.js`
@@ -172,7 +174,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 
 Other functions: grep `function NAME` in js/core.
 
-- `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`
+- `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`, `132-b1-design.js`
 - `duaHTML`: `039-levels-cards.js` → `104-dua-tash.js`, `112-du-lav.js`, `129-du-yad.js`
 - `end`: `042-flow.js` → `062-rewards.js`, `107-zk-theme.js`, `116-du-flow.js`
 - `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`
@@ -181,7 +183,7 @@ Other functions: grep `function NAME` in js/core.
 - `musHTML`: `039-levels-cards.js` → `118-sura-read.js`
 - `road`: `040-road-sunan-about.js` → `062-rewards.js`
 - `roadAt`: `040-road-sunan-about.js` → `062-rewards.js`
-- `run`: `042-flow.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`, `118-sura-read.js`
+- `run`: `042-flow.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`, `118-sura-read.js`, `132-b1-design.js`
 - `slideHTML`: `030-cards.js` → `107-zk-theme.js`
 - `sunList`: `040-road-sunan-about.js` → `105-sl-tash.js`
 - `taleHTML`: `039-levels-cards.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `114-b8-garden.js`
