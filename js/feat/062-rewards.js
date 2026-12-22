@@ -7,6 +7,8 @@
 if(typeof BAGS==='undefined'||typeof trip!=='function'||typeof home!=='function')return;
 const MK='hqRwMode',RK='hqRw',DEF=window.RW_DEFAULT||0;
 const m=()=>2;
+/* «مكتبتي» مخفيّة حين HQ_LIB_OFF (في 061-road-off.js): لا رابط ولا كتب ولا رسائل عنها، والتقدّم المحفوظ يبقى كما هو */
+const OFF=()=>!!window.HQ_LIB_OFF;
 const R=()=>{try{return JSON.parse(localStorage.getItem(RK))||{}}catch(e){return {}}};
 const RS=o=>{try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}};
 const lj=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
@@ -823,7 +825,7 @@ function strip(){const M=m();if(!M)return '';const B=bags(),n=learned(B),T=total
   :`<svg viewBox="0 0 100 100" aria-hidden="true" style="fill:none;stroke:#e3c27a;stroke-width:2.2"><path d="${kh(50,50,36)}"/><circle cx="50" cy="50" r="20" stroke-width="1.4" stroke-opacity=".6"/><path d="${kh(50,50,11)}" fill="#e3c27a" stroke="none"/></svg>`;
  return `<button class="rwh ${['','sky','lib','cab'][M]}" data-rwpg><span class="rwi">${ic}</span><span class="t"><b>${M===1?(n?`${ar(n)} نجمة في سمائك`:`سماؤك تنتظر أوّل نجمة`):M===2?(nVols(B)?`${pl(nVols(B),'كتابٌ واحد','كتابان','كتب','كتابًا')} على رفّك`:`رفّك ينتظر أوّل كتاب`):`خزانتي`} <em>· ${RANKS[k][1]}</em></b><small>${goal}</small><span class="rwbar"><i style="width:${T?Math.round(n/T*100):0}%"></i></span></span></button>`}
 /* الاحتفال حين يتمّ عنوانٌ أو قصّة */
-function celebrate(newK){const M=m();if(!M||!newK.length)return;let title2='',sub2='';if(M===2&&!DEMO())PUT(newK);const B=bags();const x=B.find(z=>z.it.some(t=>t.k===newK[0]));if(!x)return;const t=x.it.find(z=>z.k===newK[0]);
+function celebrate(newK){const M=m();if(OFF()||!M||!newK.length)return;let title2='',sub2='';if(M===2&&!DEMO())PUT(newK);const B=bags();const x=B.find(z=>z.it.some(t=>t.k===newK[0]));if(!x)return;const t=x.it.find(z=>z.k===newK[0]);
  const n=learned(B),before=n-newK.length,rk=rank(n)>rank(before);
  const T0=total(B),oj=M===2&&!x.full&&ornN(n,T0)>ornN(before,T0)?ornN(n,T0)-1:-1;
  const title=x.full?(M===1?`اكتملت كوكبة «${x.name}»!`:M===2?`اكتمل رفّ «${x.name}»!`:`نلتَ تذكار «${x.name}»!`):oj>=0?'تحفةٌ جديدة في مكتبتك':rk?`صرتَ «${RANKS[rank(n)][1]}»`:(M===1?'نجمةٌ جديدة في سمائك':M===2?'كتابٌ جديد على رفّك':'خطوةٌ نحو تذكار الحقيبة');
@@ -848,7 +850,7 @@ function roadHead(){const B=bags(),n=learned(B),T=total(B),k=ornN(n,T),O=ordBook
  return `<button class="rwrh" data-rwpg><span class="sh"><svg viewBox="0 0 ${Math.max(x+4,60)} 38" aria-hidden="true">${g}<rect x="0" y="34" width="${Math.max(x+4,60)}" height="4" rx="1" fill="#6b4626"/></svg></span><span class="t"><b>${O.length?`مكتبتك: ${pl(O.length,'كتابٌ واحد','كتابان','كتب','كتابًا')}`:'مكتبتك تنتظر أوّل كتاب'}</b><small>كلّ خمسة عناوين تُتمّها تصير كتابًا على رفّك</small></span><i>←</i></button>`}
 /* في المعاينة بعد تقدّمٍ كبير: الطريق متقدّمٌ أيضًا */
 if(typeof roadAt==='function'){const _ra=roadAt;roadAt=function(){return DEMO()?(FULL()?roadList().length:Math.min(40,roadList().length)):_ra()}}
-if(typeof road==='function'){const _road=road;road=function(){const r=_road.apply(this,arguments);if(m()!==2)return r;
+if(typeof road==='function'){const _road=road;road=function(){const r=_road.apply(this,arguments);if(m()!==2||OFF())return r;
  const B=bags(),col={},dn=new Set();B.forEach(x=>{col[x.id]=x.color;x.it.forEach(t=>{if(t.d)dn.add(t.k)})});
  const L=roadList(),at=roadAt();
  document.querySelectorAll('.rdp .rdr').forEach((row,k)=>{const s=L[k];if(!s)return;const b=s.k==='t'?BAGS[s.bi]:null,btn=row.querySelector('.rdn');
@@ -858,17 +860,17 @@ if(typeof road==='function'){const _road=road;road=function(){const r=_road.appl
  const en=document.querySelector('.rdp .rdexe');if(en)en.insertAdjacentHTML('afterend','<button class="rwrl end" data-rwpg><span class="t"><b>ومكتبتك</b><small>حيث تجتمع كتب الطريق كلّها، وشهادات حقائبه</small></span><i>←</i></button>');
  requestAnimationFrame(()=>{if(typeof roadLines==='function')roadLines()});return r}}
 /* ===== الربط بالتطبيق ===== */
-const _home=home;home=function(){const r=_home.apply(this,arguments);const s=strip();if(s){const at=document.querySelector('.home .dly');if(at)at.insertAdjacentHTML('beforebegin',s);pairRoad()}sw();return r};
+const _home=home;home=function(){const r=_home.apply(this,arguments);if(OFF())return r;const s=strip();if(s){const at=document.querySelector('.home .dly');if(at)at.insertAdjacentHTML('beforebegin',s);pairRoad()}sw();return r};
 /* الطريق حدّ المكتبة في الصفحة الرئيسيّة */
 function pairRoad(){if(m()!==2)return;document.querySelectorAll('.home [data-trip]').forEach(e=>e.remove());const h=document.querySelector('.home .rwh'),d=document.querySelector('.home .rdb');if(!h||!d||h.parentNode.classList.contains('rwpair'))return;const w=document.createElement('div');w.className='rwpair';h.before(w);w.append(h,d);const hb=h.querySelector('b');if(hb)hb.textContent='مكتبتي';const db=d.querySelector('b');if(db)db.textContent='طريق المسافر';
  if(!d.querySelector('.rwi'))d.insertAdjacentHTML('afterbegin','<span class="rwi"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M6 34C18 34 16 20 30 20S42 6 54 6" fill="none" stroke="#c9a457" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="6" cy="34" r="3.6" fill="#e3c27a"/><circle cx="30" cy="20" r="3.6" fill="#e3c27a"/><circle cx="54" cy="6" r="3.6" fill="none" stroke="#e3c27a" stroke-width="1.8"/></svg></span>')}
 if(typeof bag==='function'){const _bag=bag;bag=function(){const r=_bag.apply(this,arguments);const M=m();if(M===1||M===2)document.querySelectorAll('.hjban small,.mdban small,.bdban small,.uhban small').forEach(e=>{e.textContent=e.textContent.replace(/\s*·\s*في حقيبتك.*$/,'')});return r}}
-if(document.querySelector('.home .dly')&&!document.querySelector('.rwh'))home();
-if(typeof learn==='function'&&typeof HOW!=='undefined'){const _learn=learn;learn=function(){if(m()!==2)return _learn.apply(this,arguments);const keep=HOW.map(h=>h.slice());
+if(!OFF()&&document.querySelector('.home .dly')&&!document.querySelector('.rwh'))home();
+if(typeof learn==='function'&&typeof HOW!=='undefined'){const _learn=learn;learn=function(){if(m()!==2||OFF())return _learn.apply(this,arguments);const keep=HOW.map(h=>h.slice());
  HOW.forEach(h=>{if(h[0]==='المراجعة')h[1]='ما أخطأت فيه يعود إليك بعد أيّام، قبل أن تنساه. تجدها في آخر «مكتبتي»، ولك أن تُظهرها في الصفحة الرئيسيّة.';if(h[0]==='رحلتي'){h[0]='مكتبتي';h[1]='كلّ عنوانٍ تُتمّه كتابٌ على رفّك، وفيها رفّ المراجعة، وشهادة كلّ حقيبةٍ تُتمّها.'}});
  try{return _learn.apply(this,arguments)}finally{HOW.splice(0,HOW.length,...keep)}}}
 const _trip=trip;trip=function(){const r=_trip.apply(this,arguments);sw();return r};
-if(typeof end==='function'){const _end=end;end=function(){const t=G&&G.t,rvx=t&&t.id==='_rv',ch=t&&t.id&&String(t.id).indexOf('_ch.')===0,b0=m()?doneKeys():null;const r=_end.apply(this,arguments);
+if(typeof end==='function'){const _end=end;end=function(){if(OFF())return _end.apply(this,arguments);const t=G&&G.t,rvx=t&&t.id==='_rv',ch=t&&t.id&&String(t.id).indexOf('_ch.')===0,b0=m()?doneKeys():null;const r=_end.apply(this,arguments);
  if(ch){const id=t.id.slice(4),n=t.cards.filter(c=>c.t==='game').length,ok=G.sc>=Math.min(n,4);const o=R();o.ch=o.ch||{};const p=o.ch[id]||{};o.ch[id]={b:Math.max(p.b||0,G.sc),n,p:!!(p.p||ok)};RS(o);
   setTimeout(()=>{const e=document.querySelector('#endin .endc');if(e)e.insertAdjacentHTML('afterbegin',`<p class="rwdone" style="color:var(--ac,var(--k-8b5e3c));text-align:center;margin:0 0 8px">${ok?FLW+' نجحتَ في التحدّي':'تحتاج '+ar(Math.min(n,4))+' إجابات صحيحة… جرّبه مرّةً أخرى'}</p><button class="ghost" data-rwpg style="margin:0 0 10px">${TT[m()]||'رحلتي'}</button>`)},0)}
  else if(rvx){const n=t.cards.filter(c=>c.t==='game'||c.t==='order').length;setTimeout(()=>{const e=document.querySelector('#endin .endc');if(e)e.insertAdjacentHTML('afterbegin',`<p class="rwdone" style="color:var(--ac,var(--k-8b5e3c));text-align:center;margin:0 0 8px">${n?`أصبتَ في ${ar(G.sc)} من ${ar(n)} أسئلة اختيارٍ وترتيب`:'أتممتَ امتحان رفّ المراجعة'}</p><button class="ghost" data-rwpg style="margin:0 0 10px">مكتبتي</button>`)},0)}
@@ -876,7 +878,7 @@ if(typeof end==='function'){const _end=end;end=function(){const t=G&&G.t,rvx=t&&
   else if(t&&t.cards&&!G.rev&&!G.daily&&String(t.id)[0]!=='_'&&typeof RB!=='undefined'&&RB&&RB!=='b17'&&!a.has(RB+'/'+t.id)&&bookWhy(t,G.ans)){const w=bookWhy(t,G.ans);const msg=w.open?(w.open===1?'بقي سؤالٌ لم تُجب عنه بعد. ارجع إليه وأجب عنه ليصلك كتاب هذا العنوان':w.open===2?'بقي سؤالان لم تُجب عنهما بعد. ارجع إليهما ليصلك كتاب هذا العنوان':`بقيت ${ar(w.open)} أسئلة لم تُجب عنها بعد. ارجع إليها ليصلك كتاب هذا العنوان`):`أصبتَ في ${ar(w.ok)} من ${ar(w.n)}. أصِب في ${ar(w.need)} على الأقلّ ليصلك كتاب هذا العنوان`;setTimeout(()=>{const e=document.querySelector('#endin .endc');if(e&&!e.querySelector('.rwneed'))e.insertAdjacentHTML('afterbegin',`<p class="rwdone rwneed" style="color:var(--ac,var(--k-8b5e3c));text-align:center;margin:0 0 8px">${msg}</p>`)},0)}}
  return r}}
 /* القصص الطويلة: تُستدعى من نهاية رسم كلّ بطاقة */
-function seen(k,kind,was){if(!m()||kind!=='e'||was)return;setTimeout(()=>celebrate(['long/'+k]),700)}
+function seen(k,kind,was){if(OFF()||!m()||kind!=='e'||was)return;setTimeout(()=>celebrate(['long/'+k]),700)}
 /* تذكار القصّة داخل البطاقة: الخيار ٣ قالبٌ مع صفّ أماكن القصّة؛ ١ و٢ لا شيء */
 function gift(k,ids){const M=m();if(M!==3||!ids.length)return '';const x=SEER().find(z=>z[0]===k);if(!x)return '';const O=x[4],g=sgot(x[2],O),ks=Object.keys(O.G);
  const had=new Set(g);ids.forEach(i=>had.add(i));const n=ks.filter(z=>had.has(z)).length;
@@ -912,7 +914,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(document.querySelector('.rwpg')&&m())page();else home();
  if(typeof toast==='function'&&b.dataset.rwm!=null)toast(['الشكل القديم','الخيار ١: سمائي','الخيار ٢: مكتبتي','الخيار ٣: خزانتي'][m()])});
 /* بطاقة «رحلتي» بدل كتلة التذكارات القديمة */
-function tripBlock(){const M=m();if(!M)return null;const B=bags(),n=learned(B);
+function tripBlock(){const M=m();if(!M)return null;if(OFF())return '';const B=bags(),n=learned(B);
  return `<div class="tpset"><h4>${TT[M]}</h4><p>${M===1?`أضأتَ ${ar(n)} نجمة من ${ar(total(B))}.`:M===2?`على رفّك ${pl(nVols(B),'كتابٌ واحد','كتابان','كتب','كتابًا')}، من ${ar(n)} عنوانًا أتممتَها.`:'تذكارات القصص والحقائب، في أماكنها.'}</p><button class="rvp tprv" data-rwpg>افتح ${TT[M]}</button></div>`}
 /* ===== الكتاب الجديد يضعه القارئ بيده على رفّه ===== */
 const PUTK='hqRwPut';
