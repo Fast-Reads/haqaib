@@ -154,6 +154,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/134-b1-looks.js` | 0 | b1 «كأنّك معه ﷺ» look «فسيفساء» (Tpl-15): diamond rows, coloured title box per title, white cards with navy border; sits on 131 b1-design |
 | `css/137-b1-read.css` | 1 | b1 «كأنّك معه ﷺ» reading font like «بين الدفّتين» (Noto Naskh / Scheherazade), no text shrinking |
 | `js/feat/138-b1-read.js` | 0 | b1 «كأنّك معه ﷺ» reading font like «بين الدفّتين» (Noto Naskh / Scheherazade), no text shrinking |
+| `css/139-b1-center.css` | 3 | b1 «كأنّك معه ﷺ» centered text, smaller decoration, bigger text on normal phones |
 
 ## Bags (files that mention each bag id)
 
