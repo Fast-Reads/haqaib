@@ -63,8 +63,8 @@ function answer(btn){
  const i=+btn.dataset.i,c=G.t.cards[i],ok=+btn.dataset.o===c.a,sl=btn.closest('.sl');
  if(i in G.ans)return;G.ans[i]=ok;
  sl.querySelectorAll('.op').forEach(b=>{b.disabled=true;if(+b.dataset.o===c.a)b.classList.add('ok');else if(b!==btn)b.classList.add('dim')});
- if(!ok)btn.classList.add('bad');else G.sc++;
- srsMark(c,ok);
+ if(!ok)btn.classList.add('bad');else if(!c.tz)G.sc++;
+ if(!c.tz)srsMark(c,ok);
  
  sl.querySelector('.rv').innerHTML=`<div class="rev pop${ok?'':' no'}"><b>${ok?'صحيح!':'الجواب الصحيح:'}</b><p${c.qf?' class="qr"':''}>${c.r}</p><small>${c.s}</small></div>`;
  sl.classList.add('fin');
