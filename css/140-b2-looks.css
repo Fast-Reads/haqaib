@@ -1,0 +1,76 @@
+/* «حقيبةٌ ثقيلة» (b2): ٣ أشكال من لوحة القوالب: ذهب (٩)، عسل (٢٤)، تيراكوتا (١٨). الكلام بالوسط وبخطّ «بين الدفّتين». */
+@font-face{font-family:'HQ Rakkas';font-display:swap;src:url(https://fonts.gstatic.com/s/rakkas/v22/Qw3cZQlNHiblL3jPlNFOCeM.woff2) format('woff2')}
+@font-face{font-family:'HQ Marhey';font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/marhey/v8/x3d8ck7Laq-T7wl7mqfVrEe9sDvtBSx3C2UdiVev.woff2) format('woff2')}
+html[data-bk=b2]{--z-bg:#111;--z-ink:#F5E6C4;--z-mut:#C9B58A;--z-ac:#C9A24A;--z-card:#1A1A1A;--z-line:rgba(201,162,74,.4);--z-hd:'Amiri',serif;--z-btn:#111}
+html[data-bk=b2][data-pzv=honey]{--z-bg:#FFF6DA;--z-ink:#4D3200;--z-mut:#7A5410;--z-ac:#E0A21B;--z-card:#fff;--z-line:#F3D58A;--z-hd:'HQ Marhey','Scheherazade New',serif;--z-btn:#4D3200}
+html[data-bk=b2][data-pzv=terra]{--z-bg:#B4552F;--z-ink:#6A2A14;--z-mut:#9A4426;--z-ac:#9A4426;--z-card:#FFF6EC;--z-line:#FBE2CF;--z-hd:'HQ Rakkas','Scheherazade New',serif;--z-btn:#fff}
+/* الخلفيّة */
+html[data-bk=b2] body,html[data-bk=b2] #ov,html[data-bk=b2] #ov .sl,html[data-bk=b2] #ov .bgx,html[data-bk=b2] .prp{background:var(--z-bg)!important;background-image:none!important}
+html[data-bk=b2][data-pzv=honey] :is(#ov .bgx,.prp){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23E0A21B' stroke-width='2' opacity='.55'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17z'/%3E%3Cpath d='M86 32l26 15v30L86 92 60 77V47z'/%3E%3Cpath d='M86-28l26 15v30L86 32 60 17v-30z'/%3E%3C/g%3E%3C/svg%3E") top left/120px 104px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23E0A21B' stroke-width='2' opacity='.55'%3E%3Cpath d='M30 42l26 15v30L30 102 4 87V57z'/%3E%3Cpath d='M86 12l26 15v30L86 72 60 57V27z'/%3E%3C/g%3E%3C/svg%3E") bottom right/120px 104px no-repeat,#FFF6DA!important}
+html[data-bk=b2][data-pzv=terra] :is(#ov .bgx,.prp){background:repeating-radial-gradient(circle at 0 0,transparent 0 26px,rgba(255,230,210,.16) 26px 28px) top left/170px 170px no-repeat,repeating-radial-gradient(circle at 100% 100%,transparent 0 26px,rgba(255,230,210,.16) 26px 28px) bottom right/170px 170px no-repeat,#B4552F!important}
+html[data-bk=b2] #ov .bgx{position:absolute;inset:0}
+html[data-bk=b2] :is(#ov .pzs,.prp){color:var(--z-ink)}
+/* ===== صفحة الجائزة ===== */
+html[data-bk=b2] #ov .pzs .in{text-align:center;padding-inline:20px!important}
+html[data-bk=b2] #ov .pzs .kr{justify-content:space-between}
+html[data-bk=b2] #ov .pzs .kind{background:transparent!important;border:1px solid var(--z-ac)!important;color:var(--z-ac)!important}
+html[data-bk=b2][data-pzv=terra] #ov .pzs :is(.kind,.cnt){color:#FFF6EC!important;border-color:#FBE2CF!important}
+html[data-bk=b2] #ov .pzs .cnt{color:var(--z-mut)!important}
+html[data-bk=b2] #ov .b2c{margin:14px 0 16px;border-radius:22px;overflow:hidden;background:var(--z-card);border:1px solid var(--z-line);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+html[data-bk=b2] #ov .b2c>i{display:block;height:0;border-top:2px dashed var(--z-line);margin:0 18px;position:relative}
+html[data-bk=b2] #ov .b2c>i::before,html[data-bk=b2] #ov .b2c>i::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--z-bg)}
+html[data-bk=b2] #ov .b2c>i::before{right:-30px}html[data-bk=b2] #ov .b2c>i::after{left:-30px}
+html[data-bk=b2] #ov .b2t{padding:18px 18px 16px}
+html[data-bk=b2] #ov .b2w{padding:16px 18px 20px;background:color-mix(in srgb,var(--z-ac) 10%,var(--z-card))}
+html[data-bk=b2] #ov :is(.b2t,.b2w) .lab{display:inline-block;font:700 13px/1 'HQ Tajawal','Tajawal',sans-serif!important;letter-spacing:.3px;padding:6px 12px;border-radius:99px;background:transparent!important;border:1px solid var(--z-ac)!important;color:var(--z-ac)!important;margin:0 auto 10px}
+html[data-bk=b2] #ov .b2w .lab{background:var(--z-ac)!important;color:var(--z-card)!important}
+html[data-bk=b2] #ov .b2t .dd{font:500 22px/1.75 "Noto Naskh Arabic",serif!important;color:var(--z-ink)!important;margin:0!important;text-align:center!important}
+html[data-bk=b2] #ov .b2w .pp{display:block!important;font:700 clamp(26px,8vw,34px)/1.45 var(--z-hd)!important;color:var(--z-ink)!important;margin:0!important;text-align:center!important}
+html[data-bk=b2] #ov .b2w .pp :is(b,i,em,span){color:var(--z-ac)!important}
+html[data-bk=b2][data-pzv=gold] #ov .b2w .pp{color:var(--z-ac)!important}
+html[data-bk=b2] #ov .b2t .tb{margin:14px auto 0}
+html[data-bk=b2] #ov .rev{background:transparent!important;border:0!important;border-top:1px solid var(--z-line)!important;border-bottom:1px solid var(--z-line)!important;border-radius:0!important;padding:14px 4px!important;margin:4px 0 16px!important;box-shadow:none!important}
+html[data-bk=b2][data-pzv=terra] #ov .rev{background:#FBE2CF!important;border:0!important;border-radius:18px!important;padding:16px!important}
+html[data-bk=b2] #ov .rev p{font:500 19px/1.9 "Noto Naskh Arabic",serif!important;color:var(--z-ink)!important;text-align:center!important}
+html[data-bk=b2][data-pzv=terra] #ov .rev p{color:#6A2A14!important}
+html[data-bk=b2] #ov .rev small{color:var(--z-mut)!important;font-size:13px!important}
+html[data-bk=b2][data-pzv=terra] #ov .rev small{color:#9A4426!important}
+html[data-bk=b2] #ov :is(.cta,.pzsv){background:var(--z-ac)!important;color:var(--z-btn)!important;border:0!important;box-shadow:none!important;font-family:'HQ Tajawal','Tajawal',sans-serif!important;font-weight:700!important}
+html[data-bk=b2][data-pzv=terra] #ov :is(.cta,.pzsv){background:#6A2A14!important;color:#FFF6EC!important}
+html[data-bk=b2][data-pzv=honey] #ov :is(.cta,.pzsv){color:#4D3200!important}
+html[data-bk=b2] #ov .ghost{background:transparent!important;border:1px solid var(--z-line)!important;color:var(--z-mut)!important}
+html[data-bk=b2][data-pzv=terra] #ov .ghost{color:#FFF6EC!important;border-color:#FBE2CF!important}
+html[data-bk=b2] .ovx{background:var(--z-card)!important;color:var(--z-ink)!important}
+html[data-bk=b2][data-pzv=gold] #ov .in::before{content:"";position:absolute;inset:66px 12px 12px;border:1px solid rgba(201,162,74,.55);border-radius:160px 160px 14px 14px;pointer-events:none}
+html[data-bk=b2][data-pzv=gold] #ov .in{position:relative}
+/* ===== صفحة الحقيبة ===== */
+html[data-bk=b2] .prp{min-height:100dvh;text-align:center}
+html[data-bk=b2] .prp .bn{font:700 40px/1.4 var(--z-hd)!important;color:var(--z-ac)!important;text-align:center}
+html[data-bk=b2][data-pzv=honey] .prp .bn{color:#4D3200!important}
+html[data-bk=b2][data-pzv=terra] .prp .bn{color:#FFF6EC!important}
+html[data-bk=b2] .prp .sub{color:var(--z-mut)!important;font:500 16px/1.6 "Noto Naskh Arabic",serif!important;text-align:center}
+html[data-bk=b2][data-pzv=terra] .prp :is(.sub,.prh,.prh small){color:#FBE2CF!important}
+html[data-bk=b2] .prp .pzin{background:var(--z-card)!important;border:1px solid var(--z-line)!important;border-radius:20px!important;padding:14px 16px!important;color:var(--z-ink)!important}
+html[data-bk=b2] .prp .pzin p{font:500 17px/1.7 "Noto Naskh Arabic",serif!important;color:var(--z-ink)!important}
+html[data-bk=b2] .prp .pzin blockquote{color:var(--z-ac)!important;border:0!important}
+html[data-bk=b2] .prp .prh{color:var(--z-ac)!important;font:700 24px/1.4 var(--z-hd)!important;text-align:center;justify-content:center}
+html[data-bk=b2][data-pzv=honey] .prp .prh{color:#4D3200!important}
+html[data-bk=b2] .prp .prl{display:grid;gap:12px}
+html[data-bk=b2] .prp .prr{display:flex!important;flex-direction:column;align-items:center;gap:6px;text-align:center!important;background:var(--z-card)!important;border:1px solid var(--z-line)!important;border-radius:18px!important;padding:14px 16px!important;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+html[data-bk=b2] .prp .prr::after{display:none!important}
+html[data-bk=b2] .prp .prr span{order:1;font:500 15.5px/1.6 "Noto Naskh Arabic",serif!important;color:var(--z-mut)!important}
+html[data-bk=b2] .prp .prr b{order:2;font:700 22px/1.45 var(--z-hd)!important;color:var(--z-ink)!important}
+html[data-bk=b2][data-pzv=gold] .prp .prr b{color:var(--z-ac)!important}
+html[data-bk=b2] .prp .prr em{order:0;font:700 12px/1 'HQ Tajawal',sans-serif!important;color:var(--z-ac)!important;background:transparent!important;border:1px solid var(--z-ac)!important;border-radius:99px;padding:5px 10px}
+html[data-bk=b2] .prp :is(.pzg button,.chip){background:var(--z-card)!important;border:1px solid var(--z-line)!important;color:var(--z-ink)!important;border-radius:99px!important}
+html[data-bk=b2] .prp :is(.pzg button,.chip).on{background:var(--z-ac)!important;color:var(--z-btn)!important;border-color:var(--z-ac)!important}
+html[data-bk=b2][data-pzv=terra] .prp :is(.pzg button,.chip).on{background:#6A2A14!important;color:#FFF6EC!important}
+html[data-bk=b2] .prp .bar .x{background:var(--z-card)!important;color:var(--z-ink)!important}
+html[data-bk=b2] body::before,html[data-bk=b2] body::after,html[data-bk=b2] #ov .rw2{display:none!important}
+html[data-bk=b2] #ov :is(.sl,.in)::after,html[data-bk=b2] #ov .sl::before{background:none!important;box-shadow:none!important}
+html[data-bk=b2] #ov .tbb{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--z-ac) 22%,var(--z-card)),color-mix(in srgb,var(--z-ac) 8%,var(--z-card)))!important;box-shadow:0 0 0 2px var(--z-line) inset!important;color:var(--z-ink)!important}
+html[data-bk=b2] #ov .tbb *{color:var(--z-ink)!important}
+html[data-bk=b2][data-pzv=gold] #ov .tbb *{color:var(--z-ac)!important}
+html[data-bk=b2][data-pzv=gold] #ov .in::before{inset:66px 6px 8px}
+html[data-bk=b2] #ov .bgx::before,html[data-bk=b2] #ov .bgx::after,html[data-bk=b2] .prp .bgx::before,html[data-bk=b2] .prp .bgx::after{display:none!important}
+@media (max-height:720px){html[data-bk=b2] #ov .tbb{width:150px!important;height:150px!important}html[data-bk=b2] #ov .b2t{padding:14px 14px 12px}html[data-bk=b2] #ov .b2t .dd{font-size:20px!important}}
