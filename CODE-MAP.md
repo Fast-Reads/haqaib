@@ -154,6 +154,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/134-b1-looks.js` | 0 | b1 «كأنّك معه ﷺ» look «فسيفساء» (Tpl-15): diamond rows, coloured title box per title, white cards with navy border; sits on 131 b1-design |
 | `css/137-b1-read.css` | 1 | b1 «كأنّك معه ﷺ» reading font like «بين الدفّتين» (Noto Naskh / Scheherazade), no text shrinking |
 | `js/feat/138-b1-read.js` | 0 | b1 «كأنّك معه ﷺ» reading font like «بين الدفّتين» (Noto Naskh / Scheherazade), no text shrinking |
+| `js/feat/140-zk-align.js` | 1 | adhkar text: justify unless it leaves gaps wider than .6em, then center (.zta) |
 | `css/139-b1-center.css` | 3 | b1 «كأنّك معه ﷺ» centered text, smaller decoration, bigger text on normal phones |
 
 ## Bags (files that mention each bag id)
@@ -184,7 +185,7 @@ Other functions: grep `function NAME` in js/core.
 - `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`, `132-b1-design.js`
 - `duaHTML`: `039-levels-cards.js` → `104-dua-tash.js`, `112-du-lav.js`, `129-du-yad.js`
 - `end`: `042-flow.js` → `062-rewards.js`, `107-zk-theme.js`, `116-du-flow.js`
-- `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `138-b1-read.js`
+- `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `138-b1-read.js`, `140-zk-align.js`
 - `home`: `027-home-bag.js` → `049-hifz.js`, `062-rewards.js`, `070-theme-ui.js`, `087-salat.js`, `089-lib-link.js`
 - `learn`: `026-state.js` → `062-rewards.js`, `133-learn-fresh.js`
 - `musHTML`: `039-levels-cards.js` → `118-sura-read.js`
