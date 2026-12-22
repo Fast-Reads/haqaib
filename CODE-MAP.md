@@ -150,6 +150,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/132-b1-design.js` | 2 | b1 «كأنّك معه ﷺ» design «نعناع» (header box + footer on every card), colour per title hub/g1–g9 |
 | `js/feat/133-learn-fresh.js` | 4 | «ماذا في الحقائب؟» in home order with grouped bags and their doors, updated texts, hides زاد اليوم when off |
 | `css/134-learn-fresh.css` | 0 | styles for grouped rows in «ماذا في الحقائب؟» |
+| `css/133-b1-looks.css` | 6 | b1 «كأنّك معه ﷺ» look «فسيفساء» (Tpl-15): diamond rows, coloured title box per title, white cards with navy border; sits on 131 b1-design |
+| `js/feat/134-b1-looks.js` | 0 | b1 «كأنّك معه ﷺ» look «فسيفساء» (Tpl-15): diamond rows, coloured title box per title, white cards with navy border; sits on 131 b1-design |
 
 ## Bags (files that mention each bag id)
 

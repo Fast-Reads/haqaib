@@ -1091,3 +1091,48 @@ html[data-bk=b1] #feed .sl[data-i="end"] .ghost{background:#fff!important;color:
 .lrn .lrd .lrdr b{font-size:17px}
 .lrn .lrd .lrdr span{font-size:14.5px}
 
+/* ==== css/133-b1-looks.css ==== */
+/* «كأنّك معه ﷺ» بشكل «فسيفساء» (القالب ١٥): أرضيّة كريميّة، صفّا مثلّثات ملوّنة فوق وتحت، مربّع عنوان ملوّن بالخطّ الكوفي، أجوبة بيضاء بإطار كحليّ وظلّ. لون مربّع العنوان لكلّ باب. */
+@font-face{font-family:'HQ Kufi';font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/reemkufi/v28/2sDPZGJLip7W2J7v7wQZZE1I0yCmYzzQtgFgIGOV35Gu.woff2) format('woff2')}
+html[data-bk=b1][data-b1v=mosaic][data-b1=hub]{--m-box:#E26D3D}
+html[data-bk=b1][data-b1v=mosaic][data-b1=g1]{--m-box:#2F9C8F}
+html[data-bk=b1][data-b1v=mosaic][data-b1=g9]{--m-box:#F2C14E}
+html[data-bk=b1][data-b1v=mosaic][data-b1=g2]{--m-box:#E26D3D}
+html[data-bk=b1][data-b1v=mosaic][data-b1=g3]{--m-box:#2F9C8F}
+html[data-bk=b1][data-b1v=mosaic][data-b1=g4]{--m-box:#9B87E0}
+html[data-bk=b1][data-b1v=mosaic][data-b1=g5]{--m-box:#F2C14E}
+html[data-bk=b1][data-b1v=mosaic][data-b1=g6]{--m-box:#2F9C8F}
+html[data-bk=b1][data-b1v=mosaic][data-b1=g7]{--m-box:#E26D3D}
+html[data-bk=b1][data-b1v=mosaic][data-b1=g8]{--m-box:#6FA8DC}
+
+/* ===== فسيفساء ===== */
+html[data-bk=b1][data-b1v=mosaic] #feed .sl{background:#FFFDF7!important;color:#1E3A5F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl .bgx{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 16'%3E%3Cpath d='M0 0 L8 8 L16 0Z' fill='%231E3A5F'/%3E%3Cpath d='M16 0 L24 8 L32 0Z' fill='%23E26D3D'/%3E%3Cpath d='M32 0 L40 8 L48 0Z' fill='%232F9C8F'/%3E%3Cpath d='M48 0 L56 8 L64 0Z' fill='%23F2C14E'/%3E%3C/svg%3E") 0 0/64px 16px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 16'%3E%3Cpath d='M0 16 L8 8 L16 16Z' fill='%23F2C14E'/%3E%3Cpath d='M16 16 L24 8 L32 16Z' fill='%231E3A5F'/%3E%3Cpath d='M32 16 L40 8 L48 16Z' fill='%23E26D3D'/%3E%3Cpath d='M48 16 L56 8 L64 16Z' fill='%232F9C8F'/%3E%3C/svg%3E") 0 100%/64px 16px repeat-x,#FFFDF7!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .b1h{background:var(--m-box);border-radius:20px}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .b1h small{color:#1E3A5F;opacity:1}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .b1h b{font:700 clamp(24px,7.6vw,31px)/1.4 'HQ Kufi','Reem Kufi',sans-serif!important;color:#1E3A5F}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .kind{background:#1E3A5F!important;color:#FFFDF7!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) :is(.gq,.sph){font:700 22px/1.8 'HQ Naskh','Amiri',serif!important;color:#1E3A5F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) :is(.op,.oc){background:#fff!important;color:#1E3A5F!important;box-shadow:3px 3px 0 #1E3A5F!important;border:2px solid #1E3A5F!important;border-radius:14px!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) :is(.opts,.stc) .op::before{background:var(--m-box)!important;color:#1E3A5F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) :is(.op,.oc).ok{background:#dff2ea!important;color:#1f5a36!important}html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) :is(.op,.oc).bad{background:#fbe4dc!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) :is(.op,.oc).pick{background:color-mix(in srgb,var(--m-box) 25%,#fff)!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .oc b{background:#FFFDF7!important;border-color:#1E3A5F!important;color:#1E3A5F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) :is(.tale,.spx,.rsc){background:#fff!important;border:2px solid #1E3A5F!important;border-radius:16px!important;box-shadow:4px 4px 0 var(--m-box)!important;color:#1E3A5F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) :is(.tlh,.tlp,.stx p,.lines .ln,.spw,.rv){color:#1E3A5F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .tlh{font-family:'HQ Kufi','Reem Kufi',sans-serif!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .tlq{background:#FFF6E5!important;color:#1E3A5F!important}html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .tlq small,html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .rsrc,html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .lines .ln.sm,html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .cm.n span,html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .cm i{color:#3E5A7F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .cm.p span{background:var(--m-box)!important;color:#1E3A5F!important}html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .cm.a span{background:#fff!important;border:1.5px solid #1E3A5F;color:#1E3A5F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) :is(.chn,.cta){background:#1E3A5F!important;color:#FFFDF7!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .b1f{color:#3E5A7F}html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .b1f button{color:#E26D3D}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .gw{border-bottom-color:#E26D3D!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl[data-i="end"] .rvh{font-family:'HQ Kufi','Reem Kufi',sans-serif!important;color:#1E3A5F!important}html[data-bk=b1][data-b1v=mosaic] #feed .sl[data-i="end"] .endc p{color:#3E5A7F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl[data-i="end"] .cta{background:#1E3A5F!important;color:#FFFDF7!important}html[data-bk=b1][data-b1v=mosaic] #feed .sl[data-i="end"] .ghost{background:#fff!important;color:#1E3A5F!important;border:2px solid #1E3A5F!important;box-shadow:3px 3px 0 #1E3A5F!important}
+
+/* وصّل: البطاقات بيضاء بإطار كحليّ مثل الأجوبة */
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mtc{margin-top:auto!important;padding-top:14px}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mi{background:#fff!important;color:#1E3A5F!important;border:2px solid #1E3A5F!important;border-radius:12px!important;box-shadow:2px 2px 0 #1E3A5F!important;transform:none!important;rotate:none!important;font-family:'HQ Tajawal','Tajawal',"Noto Naskh Arabic",sans-serif!important;font-weight:700!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mcol.r .mi{background:color-mix(in srgb,var(--m-box) 18%,#fff)!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mi.sel{background:var(--m-box)!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mi.ok,html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mi.done{background:#dff2ea!important;color:#1f5a36!important}
+
