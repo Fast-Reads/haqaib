@@ -996,3 +996,12 @@ html[data-du=d10],html[data-du=d16]{--dl-bg:#F1F2E6;--dl-ink:#2F3B1E;--dl-mut:#5
 html[data-du=d11],html[data-du=d17]{--dl-bg:#EEEAFB;--dl-ink:#3B2B72;--dl-mut:#5B4C94;--dl-ac:#9B87E0;--dl-ack:#3B2B72;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%239B87E0' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%239B87E0' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%239B87E0' fill-opacity='.22'/%3E%3C/svg%3E")}
 html[data-du=d12],html[data-du=d18]{--dl-bg:#FBE9EC;--dl-ink:#6A1E33;--dl-mut:#8E3C55;--dl-ac:#E07A93;--dl-ack:#fff;--dl-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='363' cy='44' r='96' fill='%23E07A93' fill-opacity='.25'/%3E%3Ccircle cx='59' cy='81' r='26' fill='%23E07A93' fill-opacity='.18'/%3E%3C/svg%3E");--dl-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='22' cy='378' r='118' fill='%23E07A93' fill-opacity='.22'/%3E%3C/svg%3E")}
 
+/* ==== css/130-suwar-madina.css ==== */
+/*SUWAR-MADINA*/
+/* حقيبة «السُّوَر» (b15): الآيات بخطّ مصحف المدينة (DigitalKhatt Madina، الملفّ في fonts/ مع رخصته).
+   في صفحات القراءة وشاشات الحفظ فقط؛ الآيات في باقي التطبيق تبقى على «Amiri Quran». */
+@font-face{font-family:"HQ Madina";src:url(../fonts/digitalkhatt-madina.otf) format("opentype");font-display:swap}
+html body #app #feed .sl[data-t=mus] .muv,html body #app #feed .sl[data-t=mus] .mub{font-family:"HQ Madina","Amiri Quran",serif!important;font-weight:400!important}
+html body #app #feed .sl[data-t=mus] .muv{word-spacing:.14em}
+html body #app .hfa,html body #app .hfo{font-family:"HQ Madina","Amiri Quran",serif!important;font-weight:400!important;word-spacing:.12em}
+

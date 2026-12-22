@@ -48,7 +48,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/core/030-cards.js` | 14 | ENGINE: story/chat/match/spot/challenge cards, slideHTML (card type → html), drawCard, levels |
 | `js/core/031-review.js` | 2 | ENGINE: order cards, spaced review (srs*), withReview |
 | `js/data/032-b10-puzzle.js` | 3 | DATA: PATHS, PZL + b10 «استراحة المسافر» (puzzles) |
-| `js/data/033-b17-bayna-daffatayn.js` | 134 | DATA b17 «بينَ الدفّتين» |
+| `js/data/033-b17-bayna-daffatayn.js` | 139 | DATA b17 «بينَ الدفّتين» |
 | `js/core/034-puzzles.js` | 25 | ENGINE: puzzle games (gs, slz, mm, ph, wd, cn, tl), cnt() |
 | `js/data/035-b12-nahnu-naqus.js` | 165 | DATA b12 «نحن نقصُّ عليك» (prophets' stories) |
 | `js/data/036-b13-mudgha.js` | 19 | DATA b13 «المُضغة» |
@@ -110,7 +110,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/092-quran-font.css` | 0 | verses in ﴿﴾ get the Quran font |
 | `js/feat/093-quran-font.js` | 2 | verses in ﴿﴾ get the Quran font |
 | `css/094-rihlat-big.css` | 60 | «رحلات» / b17 big card designs |
-| `js/feat/095-rihlat-hub.js` | 7 | home bag «رحلات» (level 2 bags) |
+| `js/feat/095-rihlat-hub.js` | 8 | home bag «رحلات» (level 2 bags) |
 | `js/feat/096-bag-order.js` | 1 | order of bags on home (ORD) |
 | `css/097-nx-dir.css` | 0 | next arrow direction |
 | `css/098-zk-dir.css` | 0 | adhkar: vertical/horizontal swipe |
@@ -144,7 +144,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/126-zk-calm.css` | 6 | طمأنينة: «تصميم البطاقات» ملوّن/هادئ (white book-like page) in «إعدادات الأذكار», hqZkSkin, html[data-zs=calm] |
 | `js/feat/127-zk-calm.js` | 1 | طمأنينة: «تصميم البطاقات» ملوّن/هادئ (white book-like page) in «إعدادات الأذكار», hqZkSkin, html[data-zs=calm] |
 | `css/128-du-yad.css` | 3 | b5 «فإنّي قريب»: titles d7–d21 from the book «من يدعوني؟» (no duplicates), colours reuse d1–d6 |
-| `js/feat/129-du-yad.js` | 82 | b5 «فإنّي قريب»: titles d7–d21 from the book «من يدعوني؟» (no duplicates), colours reuse d1–d6 |
+| `js/feat/129-du-yad.js` | 83 | b5 «فإنّي قريب»: titles d7–d21 from the book «من يدعوني؟» (no duplicates), colours reuse d1–d6 |
+| `css/130-suwar-madina.css` | 0 | b15 «السُّوَر» verses (reading pages + hifz) in the Madinah mushaf font DigitalKhatt (fonts/) |
 
 ## Bags (files that mention each bag id)
 
@@ -172,7 +173,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 Other functions: grep `function NAME` in js/core.
 
 - `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`
-- `duaHTML`: `039-levels-cards.js` → `104-dua-tash.js`, `112-du-lav.js`
+- `duaHTML`: `039-levels-cards.js` → `104-dua-tash.js`, `112-du-lav.js`, `129-du-yad.js`
 - `end`: `042-flow.js` → `062-rewards.js`, `107-zk-theme.js`, `116-du-flow.js`
 - `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`
 - `home`: `027-home-bag.js` → `049-hifz.js`, `062-rewards.js`, `070-theme-ui.js`, `087-salat.js`, `089-lib-link.js`
@@ -180,7 +181,7 @@ Other functions: grep `function NAME` in js/core.
 - `musHTML`: `039-levels-cards.js` → `118-sura-read.js`
 - `road`: `040-road-sunan-about.js` → `062-rewards.js`
 - `roadAt`: `040-road-sunan-about.js` → `062-rewards.js`
-- `run`: `042-flow.js` → `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`, `118-sura-read.js`
+- `run`: `042-flow.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`, `118-sura-read.js`
 - `slideHTML`: `030-cards.js` → `107-zk-theme.js`
 - `sunList`: `040-road-sunan-about.js` → `105-sl-tash.js`
 - `taleHTML`: `039-levels-cards.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `114-b8-garden.js`

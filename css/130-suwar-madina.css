@@ -1,0 +1,7 @@
+/*SUWAR-MADINA*/
+/* حقيبة «السُّوَر» (b15): الآيات بخطّ مصحف المدينة (DigitalKhatt Madina، الملفّ في fonts/ مع رخصته).
+   في صفحات القراءة وشاشات الحفظ فقط؛ الآيات في باقي التطبيق تبقى على «Amiri Quran». */
+@font-face{font-family:"HQ Madina";src:url(../fonts/digitalkhatt-madina.otf) format("opentype");font-display:swap}
+html body #app #feed .sl[data-t=mus] .muv,html body #app #feed .sl[data-t=mus] .mub{font-family:"HQ Madina","Amiri Quran",serif!important;font-weight:400!important}
+html body #app #feed .sl[data-t=mus] .muv{word-spacing:.14em}
+html body #app .hfa,html body #app .hfo{font-family:"HQ Madina","Amiri Quran",serif!important;font-weight:400!important;word-spacing:.12em}
