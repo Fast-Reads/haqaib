@@ -12,7 +12,7 @@ function merge(def,saved){if(!saved)return def.slice();const set=new Set(def),ou
  def.forEach((x,k)=>{if(out.includes(x))return;let p=k-1;while(p>=0&&!out.includes(def[p]))p--;out.splice(p<0?0:out.indexOf(def[p])+1,0,x)});return out}
 function cur(id){const L=zks(id),def=L.map(c=>c.id),o=merge(def,load(id)),by={};L.forEach(c=>by[c.id]=c);
  /* الصحيح أوّلًا ثمّ المختلف فيه، كلٌّ بترتيبه */
- const cs=o.map(x=>by[x]);return [...cs.filter(c=>!mx(c)),...cs.filter(mx)].map(c=>c.id)}
+ const cs=o.map(x=>by[x]);if(ttl(id).mix)return o;/* mix: قائمة واحدة، المختلف فيه في مكانه */return [...cs.filter(c=>!mx(c)),...cs.filter(mx)].map(c=>c.id)}
 function isDef(id,o){const d=zks(id).map(c=>c.id);return o.length===d.length&&o.every((x,k)=>x===d[k])}
 function store(id,o){try{if(isDef(id,o))localStorage.removeItem(KEY(id));else localStorage.setItem(KEY(id),JSON.stringify(o))}catch(e){}}
 window.zkOrder={cur,load,merge};
@@ -46,12 +46,12 @@ function open(){close();document.querySelectorAll('.zkset').forEach(x=>x.remove(
   <div class="zko-l" id="zkol"></div>
   <div class="zko-f"><button class="zko-rs" data-zkors>الترتيب الأصلي</button><button class="zko-ok" data-zkox>تمّ</button></div></div>`;
  document.body.appendChild(el);draw();requestAnimationFrame(()=>el.classList.add('on'))}
-function rows(o,by,grp){return o.map((x,k)=>{const c=by[x];return `<li class="zko-r" data-id="${x}"><span class="zko-n">${A(k+1)}</span><span class="zko-t">${c.h}${c.n>1?`<small>×${A(c.n)}</small>`:''}</span>
+function rows(o,by,off){return o.map((x,k)=>{const c=by[x],d=mx(c);return `<li class="zko-r${d?' mx':''}${d&&off?' off':''}" data-id="${x}"><span class="zko-n">${A(k+1)}</span><span class="zko-t">${c.h}${c.n>1?`<small>×${A(c.n)}</small>`:''}${d&&ttl(tab).mix?'<em class="zko-mx">مختلف فيه</em>':''}</span>
   <button class="zko-m" data-zkomv="-1" aria-label="ارفع «${c.h}»" ${k?'':'disabled'}>${I.up}</button><button class="zko-m" data-zkomv="1" aria-label="أنزل «${c.h}»" ${k<o.length-1?'':'disabled'}>${I.dn}</button>
   <span class="zko-g" data-zkog aria-hidden="true">${I.grip}</span></li>`}).join('')}
 function draw(flash){const box=document.getElementById('zkol');if(!box)return;const st=box.scrollTop,L=zks(tab),by={};L.forEach(c=>by[c.id]=c);
  const o=cur(tab),ok=o.filter(x=>!mx(by[x])),no=o.filter(x=>mx(by[x])),all=localStorage.getItem('hqZkAll')==='1';
- box.innerHTML=`<ol class="zko-ol" data-grp="ok">${rows(ok,by)}</ol>${no.length?`<p class="zko-sep">المختلف فيه<small>${all?'يظهر بعد الصحيح':'لا يظهر إلّا إذا اخترت «الصحيح + المختلف فيه»'}</small></p><ol class="zko-ol${all?'':' off'}" data-grp="no">${rows(no,by)}</ol>`:''}`;
+ if(ttl(tab).mix){box.innerHTML=`<ol class="zko-ol" data-grp="all">${rows(o,by,!all)}</ol>${no.length&&!all?'<p class="zko-sep"><small>الباهت مختلف فيه، ولا يظهر إلّا إذا اخترت «الصحيح + المختلف فيه»</small></p>':''}`}else box.innerHTML=`<ol class="zko-ol" data-grp="ok">${rows(ok,by)}</ol>${no.length?`<p class="zko-sep">المختلف فيه<small>${all?'يظهر بعد الصحيح':'لا يظهر إلّا إذا اخترت «الصحيح + المختلف فيه»'}</small></p><ol class="zko-ol${all?'':' off'}" data-grp="no">${rows(no,by)}</ol>`:''}`;
  box.scrollTop=st;const rs=document.querySelector('.zko-rs');if(rs){rs.disabled=isDef(tab,o);rs.textContent='الترتيب الأصلي';delete rs.dataset.sure}
  if(flash){const r=box.querySelector(`.zko-r[data-id="${flash}"]`);if(r){r.classList.add('fl');const rb=r.getBoundingClientRect(),bb=box.getBoundingClientRect();if(rb.top<bb.top||rb.bottom>bb.bottom)r.scrollIntoView({block:'nearest'})}}}
 function readDOM(){const out=[];document.querySelectorAll('#zkol .zko-r').forEach(r=>out.push(r.dataset.id));return out}

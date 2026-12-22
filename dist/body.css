@@ -918,6 +918,8 @@ html body #app .slb .t em{font-family:'HQ Num',"Amiri",serif!important}
 .zko-ok{background:var(--ac,#e8572e);color:#fff}
 body.zko-dragging{user-select:none;-webkit-user-select:none}
 @media (max-height:680px){.zko-c{height:94vh;height:94dvh}.zko-r{min-height:46px;padding-block:4px}.zko-hint{margin-bottom:6px}}
+.zko-r.off{opacity:.6}
+.zko-mx{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;font:600 11px "Noto Naskh Arabic",sans-serif;font-style:normal;background:rgba(var(--k-inkr),.07);color:rgba(var(--k-inkr),.6);white-space:nowrap;vertical-align:1px}
 
 /* ==== css/123-sura-bag-font.css ==== */
 /*SURA-BAG-FONT*/

@@ -30,6 +30,7 @@ function zkList(t){return t.cards.map((c,i)=>({c,i})).filter(x=>x.c.t==='zk')}
 const zkAll=()=>{try{return localStorage.getItem('hqZkAll')==='1'}catch(e){return false}};
 function zkPrep(t){const mx=c=>c.t==='zk'&&c.g==='مختلف فيه';if(!t.cards.some(mx))return{...t,cards:[...t.cards]};
  if(!zkAll())return{...t,cards:t.cards.filter(c=>!mx(c))};
+ if(t.mix)return{...t,cards:[...t.cards]};/* mix: المختلف فيه في مكانه بين الصحيح (أذكار الصباح، كترتيب «الباقيات») */
  const ok=t.cards.filter(c=>!mx(c)),no=t.cards.filter(mx);
  return{...t,cards:[...ok,{t:'reel',k:'المختلف فيه',bg:'night',l:['أذكارٌ اختلف أهل الحديث في صحّة أحاديثها.',{sm:'جعلناها بعد الصحيح، لمن أراد أن يزيد.'}]},...no]}}
 function zmapHTML(i){const L=zkList(G.t);let sep=false;

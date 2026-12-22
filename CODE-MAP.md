@@ -48,7 +48,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/core/030-cards.js` | 14 | ENGINE: story/chat/match/spot/challenge cards, slideHTML (card type → html), drawCard, levels |
 | `js/core/031-review.js` | 2 | ENGINE: order cards, spaced review (srs*), withReview |
 | `js/data/032-b10-puzzle.js` | 3 | DATA: PATHS, PZL + b10 «استراحة المسافر» (puzzles) |
-| `js/data/033-b17-bayna-daffatayn.js` | 132 | DATA b17 «بينَ الدفّتين» |
+| `js/data/033-b17-bayna-daffatayn.js` | 134 | DATA b17 «بينَ الدفّتين» |
 | `js/core/034-puzzles.js` | 25 | ENGINE: puzzle games (gs, slz, mm, ph, wd, cn, tl), cnt() |
 | `js/data/035-b12-nahnu-naqus.js` | 165 | DATA b12 «نحن نقصُّ عليك» (prophets' stories) |
 | `js/data/036-b13-mudgha.js` | 19 | DATA b13 «المُضغة» |
@@ -139,7 +139,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/118-sura-read.js` | 2 | b15 «السور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
 | `js/feat/119-hifz-b7.js` | 1 | b15 «السور» opens from a last row inside طمأنينة (b7); its back goes to طمأنينة |
 | `css/124-zk-order.css` | 4 | أذكار الصباح والمساء: user order from «إعدادات الأذكار» (drag/arrows, reset), saved hqZkOrd_h0/h1, applied in zkPrep |
-| `js/feat/125-zk-order.js` | 10 | أذكار الصباح والمساء: user order from «إعدادات الأذكار» (drag/arrows, reset), saved hqZkOrd_h0/h1, applied in zkPrep |
+| `js/feat/125-zk-order.js` | 11 | أذكار الصباح والمساء: user order from «إعدادات الأذكار» (drag/arrows, reset), saved hqZkOrd_h0/h1, applied in zkPrep |
 | `css/123-sura-bag-font.css` | 0 | b15 «السور» bag page (surah list, read/hifz rows) in Noto Naskh |
 
 ## Bags (files that mention each bag id)
@@ -161,7 +161,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - **b14**: `026-state.js`, `038-b14-illa-ma-saa.js`, `039-levels-cards.js`, `044-fixes-1.js`, `096-bag-order.js`
 - **b15**: `011-suwar.js`, `026-state.js`, `044-fixes-1.js`, `062-rewards.js`, `071-hqnav.js`, `074-sura-merge.js`, `119-hifz-b7.js`
 - **b16**: `026-state.js`, `044-fixes-1.js`, `096-bag-order.js`
-- **b17**: `026-state.js`, `033-b17-bayna-daffatayn.js`, `044-fixes-1.js`, `095-rihlat-hub.js`
+- **b17**: `026-state.js`, `033-b17-bayna-daffatayn.js`, `044-fixes-1.js`, `062-rewards.js`, `095-rihlat-hub.js`
 
 ## Global functions that later files wrap or replace (defined in → changed in)
 
