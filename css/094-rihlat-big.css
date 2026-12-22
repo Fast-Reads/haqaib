@@ -220,3 +220,7 @@ html[data-f17][data-bdd=qp1] .feed .bdk .bdem{background-image:url("data:image/s
 .rhs .rlkb b{font-size:19px;color:var(--k-2a241c)}
 .rhs .rlkb span{font-size:15px;color:var(--k-5a4f40)}
 .rhs .nbd.rlkd{opacity:.5!important;filter:grayscale(.7);cursor:default}
+/* لا تكملة قبل الجواب */
+html[data-f17] .feed .sl.rqh{display:none!important}
+html[data-f17] .feed .sl.rqlk::after{content:'أجب لتكمل';position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:600 12.5px/1 "Noto Naskh Arabic",sans-serif;color:var(--bdM,#8a7a66);opacity:.85;pointer-events:none}
+html[data-f17] .feed .sl.rqlk.fin::after{content:none}

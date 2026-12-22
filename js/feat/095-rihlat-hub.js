@@ -34,6 +34,13 @@ function patchBag(sec){const h=sec.querySelector('h2.bn'),x=sec.querySelector('.
   sub.insertAdjacentHTML('afterend',`<div class="rnm"><b>لماذا «بينَ الدفّتين»؟</b><span>الدفّتان: غلافا المصحف، من أوّله ومن آخره. وما بينهما هو القرآن كلّه، من الفاتحة إلى الناس، لا يخالطه غيره.</span></div>`)}}
 function mark(on,t){const d=document.documentElement;if(on){d.setAttribute('data-f17','');d.setAttribute('data-bdd',(t&&t.id)||'')}else{d.removeAttribute('data-f17');d.removeAttribute('data-bdd')}}
 if(typeof run==='function'){const _run=run;run=function(t,o){mark(!!(o&&o.bi!=null&&BAGS[o.bi]&&BAGS[o.bi].id==='b17'),t);return _run.apply(this,arguments)}}
+/* لا تكملة قبل الجواب: ما بعد أوّل سؤالٍ لم يُجَب يختفي حتّى يُجاب عنه */
+const RQT={game:1,num:1,order:1,match:1,build:1,sort:1,spot:1};
+const rqSet=(el,c,on)=>{if(el.classList.contains(c)!==on)el.classList.toggle(c,on)};
+function rqGate(){const f=document.getElementById('feed');if(!f)return;const on=document.documentElement.hasAttribute('data-f17');let lock=false;
+ let shown=0;f.querySelectorAll(':scope>.sl').forEach(s=>{const q=on&&!lock&&RQT[s.dataset.t]&&!s.classList.contains('fin');if(s.classList.contains('rqh')&&!(on&&lock))shown++;rqSet(s,'rqh',on&&lock);rqSet(s,'rqlk',!!q);if(q)lock=true});
+ if(shown&&typeof fitAll==='function'){fitAll();clearTimeout(rqGate.t);rqGate.t=setTimeout(fitAll,300)}}
+if(typeof run==='function'){const _rq=run;run=function(){const r=_rq.apply(this,arguments);rqGate();const f=document.getElementById('feed');if(f&&document.documentElement.hasAttribute('data-f17'))new MutationObserver(rqGate).observe(f,{subtree:true,attributes:true,attributeFilter:['class']});return r}}
 /* أشكال للبطاقات: نقاطٌ مرقّمة {pts}، ومقارنة {cmp}، وكلماتٌ في كبسولات {chips} */
 const RX={pts:x=>`<ol class="rpts">${x.pts.map(p=>`<li><span>${Array.isArray(p)?`<b>${p[0]}</b>${p[1]?' '+p[1]:''}`:p}</span></li>`).join('')}</ol>`,
  cmp:x=>`<div class="rcmp">${x.cmp.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div>`,
