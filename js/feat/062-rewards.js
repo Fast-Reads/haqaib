@@ -869,7 +869,7 @@ if(!OFF()&&document.querySelector('.home .dly')&&!document.querySelector('.rwh')
 if(typeof learn==='function'&&typeof HOW!=='undefined'){const _learn=learn;learn=function(){if(m()!==2||OFF())return _learn.apply(this,arguments);const keep=HOW.map(h=>h.slice());
  HOW.forEach(h=>{if(h[0]==='المراجعة')h[1]='ما أخطأت فيه يعود إليك بعد أيّام، قبل أن تنساه. تجدها في آخر «مكتبتي»، ولك أن تُظهرها في الصفحة الرئيسيّة.';if(h[0]==='رحلتي'){h[0]='مكتبتي';h[1]='كلّ عنوانٍ تُتمّه كتابٌ على رفّك، وفيها رفّ المراجعة، وشهادة كلّ حقيبةٍ تُتمّها.'}});
  try{return _learn.apply(this,arguments)}finally{HOW.splice(0,HOW.length,...keep)}}}
-const _trip=trip;trip=function(){const r=_trip.apply(this,arguments);sw();return r};
+const _trip=trip;trip=function(){const r=_trip.apply(this,arguments);if(OFF())document.querySelectorAll('.trp .tpex').forEach(e=>e.remove());/* «الامتحان الختامي… في آخر الطريق» والطريق مخفيّ */sw();return r};
 if(typeof end==='function'){const _end=end;end=function(){if(OFF())return _end.apply(this,arguments);const t=G&&G.t,rvx=t&&t.id==='_rv',ch=t&&t.id&&String(t.id).indexOf('_ch.')===0,b0=m()?doneKeys():null;const r=_end.apply(this,arguments);
  if(ch){const id=t.id.slice(4),n=t.cards.filter(c=>c.t==='game').length,ok=G.sc>=Math.min(n,4);const o=R();o.ch=o.ch||{};const p=o.ch[id]||{};o.ch[id]={b:Math.max(p.b||0,G.sc),n,p:!!(p.p||ok)};RS(o);
   setTimeout(()=>{const e=document.querySelector('#endin .endc');if(e)e.insertAdjacentHTML('afterbegin',`<p class="rwdone" style="color:var(--ac,var(--k-8b5e3c));text-align:center;margin:0 0 8px">${ok?FLW+' نجحتَ في التحدّي':'تحتاج '+ar(Math.min(n,4))+' إجابات صحيحة… جرّبه مرّةً أخرى'}</p><button class="ghost" data-rwpg style="margin:0 0 10px">${TT[m()]||'رحلتي'}</button>`)},0)}
