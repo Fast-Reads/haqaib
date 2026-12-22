@@ -28,11 +28,11 @@ html[data-zs=calm] .ztin .zt-meta .zt-g.zt-mx{color:#b0522a}
 html[data-zs=calm] .ztin .zt-pr{margin-top:10px}
 html[data-zs=calm] .ztin .zt-cnt{color:var(--zc-blue)}
 /* الأسفل: خطّ خمريّ، ورقم الصفحة في معيّن، وشريطٌ برتقاليّ صغير */
-html[data-zs=calm] .ztin .zt-foot{padding-top:12px;margin-top:8px}
-html[data-zs=calm] .ztin .zt-foot::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--zc-red);opacity:.5}
-html[data-zs=calm] .ztin .zt-foot::after{content:'';position:absolute;top:-4px;left:0;width:56px;height:8px;border-radius:99px;background:var(--zt-ac)}
-html[data-zs=calm] .ztin .zt-pg b{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;margin-inline-start:6px;border:1.5px solid var(--zc-red);border-radius:6px;transform:skewX(-12deg);color:var(--zc-red);font-weight:700}
-html[data-zs=calm] .ztin .zt-nx{color:var(--zc-red)}
+/* الأسفل (طلب إسماعيل ٢٢ كانون الأول): بلا الخطّ والشريط، وبلا اسم القسم و«يتبع»؛ يبقى «٧ من ٢٨» وحده في الوسط، مستقيمًا بلا ميل */
+html[data-zs=calm] .ztin .zt-foot{justify-content:center;padding-top:0;margin-top:8px}
+html[data-zs=calm] .ztin .zt-foot::before,html[data-zs=calm] .ztin .zt-foot::after{display:none}
+html[data-zs=calm] .ztin .zt-pg>span,html[data-zs=calm] .ztin .zt-nx{display:none}
+html[data-zs=calm] .ztin .zt-pg b{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 10px;border:1.5px solid var(--zc-red);border-radius:8px;transform:none;font-style:normal;color:var(--zc-red);font-weight:700}
 /* بطاقات المقاطع والنهاية */
 html[data-zs=calm] .ztrl .zt-rx{color:var(--zt-ink)}
 html[data-zs=calm][data-zt] #feed .sl[data-i="end"] .rvh{font-family:'HQ Naskh','Amiri',serif!important;color:var(--zc-red)!important}
