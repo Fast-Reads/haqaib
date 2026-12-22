@@ -1136,3 +1136,21 @@ html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mcol.r .mi{back
 html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mi.sel{background:var(--m-box)!important}
 html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mi.ok,html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mi.done{background:#dff2ea!important;color:#1f5a36!important}
 
+/* ==== css/137-b1-read.css ==== */
+/* «كأنّك معه ﷺ» (b1): نصّ القراءة بخطوط «بينَ الدفّتين»: الكلام بـ Noto Naskh Arabic، الأسئلة وعناوين الحكايات بـ Scheherazade New، الأحاديث والآيات بـ Amiri.
+   والخطّ لا يُصغَّر ليتّسع: إن طال الكلام تمرّر البطاقة نفسها (كأنّها صفحتان). */
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .in{overflow-y:auto!important;zoom:1!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.lines .ln,.tlp,.stx p,.cm span,.rv,.sph){font-family:"Noto Naskh Arabic",serif!important;font-weight:500!important;line-height:1.85!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .lines .ln{font-size:21px!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .lines .ln:first-child{font-family:"Scheherazade New","Noto Naskh Arabic",serif!important;font-weight:700!important;font-size:26px!important;line-height:1.5!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .lines .ln.sm{font-size:19px!important;font-weight:600!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .stx{--fs:20px!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .stx p{font-size:20px!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .tale{font-size:19.5px!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .cm span{font-size:18px!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.gq,.tlh){font-family:"Scheherazade New","Noto Naskh Arabic",serif!important;font-weight:700!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .gq{font-size:26px!important;line-height:1.5!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .tlh{font-size:1.6em!important;line-height:1.3!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.op,.oc,.mi){font-family:"Noto Naskh Arabic",sans-serif!important;font-weight:600!important;font-size:17px!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .tlq{font-family:Amiri,serif!important}
+

@@ -2616,3 +2616,8 @@ window.learn=learn;
 document.documentElement.dataset.b1v='mosaic';
 
 ;
+/* ==== js/feat/138-b1-read.js ==== */
+/* «كأنّك معه ﷺ» (b1): بعد fitAll نرجّع الخطّ لحجمه (بلا تصغير ولا zoom)؛ الكلام الطويل تمرّره البطاقة (css/137-b1-read.css). */
+(function(){const _f=fitAll;fitAll=function(){const r=_f.apply(this,arguments);try{if(document.documentElement.dataset.bk==='b1')document.querySelectorAll('#feed .sl:not([data-i="end"])').forEach(sl=>{const inn=sl.querySelector('.in');if(inn)inn.style.zoom='';sl.querySelectorAll('.tale,.lines,.stx').forEach(e=>{e.style.fontSize='';e.style.lineHeight=''})})}catch(e){}return r}})();
+
+;
