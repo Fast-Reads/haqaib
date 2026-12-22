@@ -156,12 +156,14 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/138-b1-read.js` | 0 | b1 «كأنّك معه ﷺ» reading font like «بين الدفّتين» (Noto Naskh / Scheherazade), no text shrinking |
 | `js/feat/140-zk-align.js` | 1 | adhkar text: justify unless it leaves gaps wider than .6em, then center (.zta) |
 | `css/139-b1-center.css` | 3 | b1 «كأنّك معه ﷺ» centered text, smaller decoration, bigger text on normal phones |
+| `css/140-b2-looks.css` | 9 | b2 «حقيبةٌ ثقيلة» honey look (Tpl-24): ticket «عملٌ خفيف ← أجرٌ ثقيل», list cards; alt looks gold/terra via localStorage hq-pzv |
+| `js/feat/141-b2-looks.js` | 1 | b2 «حقيبةٌ ثقيلة» honey look (Tpl-24): ticket «عملٌ خفيف ← أجرٌ ثقيل», list cards; alt looks gold/terra via localStorage hq-pzv |
 
 ## Bags (files that mention each bag id)
 
 - **bs**: `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `067-seerah-bag.js`, `071-hqnav.js`, `073-nabi-merge.js`, `133-learn-fresh.js`
 - **b1**: `016-bags-b1.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `067-seerah-bag.js`, `073-nabi-merge.js`, `132-b1-design.js`, `133-learn-fresh.js`, `138-b1-read.js`
-- **b2**: `017-b2-prizes.js`, `026-state.js`, `043-events.js`, `044-fixes-1.js`, `046-fixes-2.js`, `096-bag-order.js`, `133-learn-fresh.js`
+- **b2**: `017-b2-prizes.js`, `026-state.js`, `043-events.js`, `044-fixes-1.js`, `046-fixes-2.js`, `096-bag-order.js`, `133-learn-fresh.js`, `141-b2-looks.js`
 - **b3**: `018-b3-iqtarabat.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `075-last-merge.js`, `133-learn-fresh.js`
 - **b4**: `019-b4-114.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `074-sura-merge.js`, `133-learn-fresh.js`
 - **b5**: `020-b5-fainni-qarib.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `096-bag-order.js`, `112-du-lav.js`, `116-du-flow.js`, `129-du-yad.js`, `133-learn-fresh.js`
@@ -182,16 +184,19 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 
 Other functions: grep `function NAME` in js/core.
 
-- `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`, `132-b1-design.js`
+- `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`, `132-b1-design.js`, `141-b2-looks.js`
 - `duaHTML`: `039-levels-cards.js` → `104-dua-tash.js`, `112-du-lav.js`, `129-du-yad.js`
 - `end`: `042-flow.js` → `062-rewards.js`, `107-zk-theme.js`, `116-du-flow.js`
 - `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `138-b1-read.js`, `140-zk-align.js`
-- `home`: `027-home-bag.js` → `049-hifz.js`, `062-rewards.js`, `070-theme-ui.js`, `087-salat.js`, `089-lib-link.js`
+- `home`: `027-home-bag.js` → `049-hifz.js`, `062-rewards.js`, `070-theme-ui.js`, `087-salat.js`, `089-lib-link.js`, `141-b2-looks.js`
 - `learn`: `026-state.js` → `062-rewards.js`, `133-learn-fresh.js`
 - `musHTML`: `039-levels-cards.js` → `118-sura-read.js`
+- `prize`: `047-prizes-2.js` → `141-b2-looks.js`
+- `prizes`: `047-prizes-2.js` → `141-b2-looks.js`
+- `pzReveal`: `047-prizes-2.js` → `141-b2-looks.js`
 - `road`: `040-road-sunan-about.js` → `062-rewards.js`
 - `roadAt`: `040-road-sunan-about.js` → `062-rewards.js`
-- `run`: `042-flow.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`, `118-sura-read.js`, `132-b1-design.js`
+- `run`: `042-flow.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`, `118-sura-read.js`, `132-b1-design.js`, `141-b2-looks.js`
 - `slideHTML`: `030-cards.js` → `107-zk-theme.js`
 - `sunList`: `040-road-sunan-about.js` → `105-sl-tash.js`
 - `taleHTML`: `039-levels-cards.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `114-b8-garden.js`
