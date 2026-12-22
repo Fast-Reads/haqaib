@@ -137,6 +137,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/122-time-digits.css` | 1 | clock and prayer times in English digits (IBM Plex digits only); dates stay Arabic |
 | `js/feat/118-sura-read.js` | 2 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
 | `js/feat/119-hifz-b7.js` | 2 | b15 «آياتٌ في الصدور» opens from a last row inside طمأنينة (b7); its back goes to طمأنينة |
+| `css/123-sura-bag-font.css` | 0 | b15 «آياتٌ في الصدور» bag page (surah list, read/hifz rows) in Noto Naskh |
 
 ## Bags (files that mention each bag id)
 
