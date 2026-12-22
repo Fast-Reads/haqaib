@@ -41,3 +41,6 @@ html[data-du] #feed .sl[data-i="end"] .rvh{font:700 40px/1.3 'HQ Messiri','El Me
 html[data-du] #feed .sl[data-i="end"] .endc p{font:700 15px/1.7 'HQ Tajawal','Tajawal',sans-serif!important;color:var(--dl-mut)!important}
 html[data-du] #feed .sl[data-i="end"] .cta{background:var(--dl-ink)!important;color:#fff!important;border:0!important;box-shadow:none!important;font-family:'HQ Tajawal','Tajawal',sans-serif!important;font-weight:700!important;border-radius:999px!important}
 html[data-du] #feed .sl[data-i="end"] .ghost{background:#fff!important;color:var(--dl-ink)!important;border:0!important;box-shadow:0 4px 14px rgba(59,43,114,.06)!important;font-family:'HQ Tajawal','Tajawal',sans-serif!important;font-weight:700!important;border-radius:999px!important}
+
+/* «فإنّي قريب»: بلا حركة دخول «زاهي» بين دعاءٍ وآخر (كان المحتوى كلّه يختفي ثمّ يظهر فيبدو كوميض)؛ الخلفية والعنوان ثابتان بين البطاقات */
+html[data-hqfl][data-du] #feed .sl.zin .in>*{animation:none!important}

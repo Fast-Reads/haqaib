@@ -754,6 +754,9 @@ html[data-du] #feed .sl[data-i="end"] .endc p{font:700 15px/1.7 'HQ Tajawal','Ta
 html[data-du] #feed .sl[data-i="end"] .cta{background:var(--dl-ink)!important;color:#fff!important;border:0!important;box-shadow:none!important;font-family:'HQ Tajawal','Tajawal',sans-serif!important;font-weight:700!important;border-radius:999px!important}
 html[data-du] #feed .sl[data-i="end"] .ghost{background:#fff!important;color:var(--dl-ink)!important;border:0!important;box-shadow:0 4px 14px rgba(59,43,114,.06)!important;font-family:'HQ Tajawal','Tajawal',sans-serif!important;font-weight:700!important;border-radius:999px!important}
 
+/* «فإنّي قريب»: بلا حركة دخول «زاهي» بين دعاءٍ وآخر (كان المحتوى كلّه يختفي ثمّ يظهر فيبدو كوميض)؛ الخلفية والعنوان ثابتان بين البطاقات */
+html[data-hqfl][data-du] #feed .sl.zin .in>*{animation:none!important}
+
 /* ==== css/113-b8-garden.css ==== */
 /*B8-GARDEN*/
 @font-face{font-family:'HQ Tajawal';font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l8KiHrRpiYlJ.woff2) format('woff2')}
