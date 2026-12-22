@@ -1,0 +1,9 @@
+/* «ماذا في الحقائب؟»: الحقائب التي تجمع أبوابًا تظهر بأبوابها تحتها (انظر 131-learn-fresh.js) */
+.lrn .lrg{border-bottom:1px solid rgba(var(--acr),.14);padding-bottom:6px}
+.lrn .lrg .lrgh{border-bottom:0;padding-bottom:4px}
+.lrn .lrg .lrgh span{font-size:13.5px;color:var(--k-8a7d68,#8a7d68)}
+.lrn .lrd{margin-inline-start:6px;padding-inline-start:12px;border-inline-start:2px solid rgba(var(--acr),.22)}
+.lrn .lrd .lrdr{padding:8px 2px 10px;border-bottom:1px dashed rgba(var(--acr),.14)}
+.lrn .lrd .lrdr:last-child{border-bottom:0}
+.lrn .lrd .lrdr b{font-size:17px}
+.lrn .lrd .lrdr span{font-size:14.5px}
