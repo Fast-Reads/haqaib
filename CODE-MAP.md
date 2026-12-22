@@ -31,7 +31,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/013-lightonly.css` | 0 | force light colour scheme |
 | `css/014-flowers.css` | 0 | flower icon colours per theme |
 | `js/feat/015-read-designs.js` | 10 | FLW flower svg + reading designs helpers |
-| `js/data/016-bags-b1.js` | 30 | DATA: const BG (card backgrounds) + BAGS with b1 «كأنّك معه ﷺ» |
+| `js/data/016-bags-b1.js` | 34 | DATA: const BG (card backgrounds) + BAGS with b1 «كأنّك معه ﷺ» |
 | `js/data/017-b2-prizes.js` | 18 | DATA: PRIZES + b2 (prizes bag «حقيبةٌ ثقيلة») |
 | `js/data/018-b3-iqtarabat.js` | 10 | DATA b3 «اقتربت الساعة» |
 | `js/data/019-b4-114.js` | 32 | DATA b4 «١١٤» (surah intros) + SUWAR2 |
@@ -51,7 +51,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/data/033-b17-bayna-daffatayn.js` | 139 | DATA b17 «بينَ الدفّتين» |
 | `js/core/034-puzzles.js` | 25 | ENGINE: puzzle games (gs, slz, mm, ph, wd, cn, tl), cnt() |
 | `js/data/035-b12-nahnu-naqus.js` | 165 | DATA b12 «نحن نقصُّ عليك» (prophets' stories) |
-| `js/data/036-b13-mudgha.js` | 19 | DATA b13 «المُضغة» |
+| `js/data/036-b13-mudgha.js` | 21 | DATA b13 «المُضغة» |
 | `js/data/037-b11-rattil.js` | 16 | DATA b11 «ورتِّل» (tajweed) |
 | `js/data/038-b14-illa-ma-saa.js` | 19 | DATA b14 «إلّا ما سعى» |
 | `js/core/039-levels-cards.js` | 11 | ENGINE: levels (lvLocked…), tree/flip/num/build/gate cards, mus/tale/dua/sum/sort html |
