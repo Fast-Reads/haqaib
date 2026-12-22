@@ -131,15 +131,15 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/114-b8-garden.js` | 3 | b8 design «ربيع», colour per title |
 | `css/115-du-flow.css` | 1 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
 | `js/feat/116-du-flow.js` | 2 | b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card |
-| `css/117-sura-read.css` | 2 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
+| `css/117-sura-read.css` | 2 | b15 «الصُّحُف المكرّمة» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
 | `css/120-quran-one.css` | 0 | one Quran font (Amiri Quran) everywhere: overrides LONG-READ and the طمأنينة theme for .qa/.mub |
 | `css/121-n114.css` | 0 | «١١٤» title (home tile + hub) in Reem Kufi, Arabic digits kept |
 | `css/122-time-digits.css` | 1 | clock and prayer times in English digits (IBM Plex digits only); dates stay Arabic |
-| `js/feat/118-sura-read.js` | 2 | b15 «آياتٌ في الصدور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
-| `js/feat/119-hifz-b7.js` | 2 | b15 «آياتٌ في الصدور» opens from a last row inside طمأنينة (b7); its back goes to طمأنينة |
+| `js/feat/118-sura-read.js` | 2 | b15 «الصُّحُف المكرّمة» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title |
+| `js/feat/119-hifz-b7.js` | 2 | b15 «الصُّحُف المكرّمة» opens from a last row inside طمأنينة (b7); its back goes to طمأنينة |
 | `css/124-zk-order.css` | 4 | أذكار الصباح والمساء: user order from «إعدادات الأذكار» (drag/arrows, reset), saved hqZkOrd_h0/h1, applied in zkPrep |
 | `js/feat/125-zk-order.js` | 10 | أذكار الصباح والمساء: user order from «إعدادات الأذكار» (drag/arrows, reset), saved hqZkOrd_h0/h1, applied in zkPrep |
-| `css/123-sura-bag-font.css` | 0 | b15 «آياتٌ في الصدور» bag page (surah list, read/hifz rows) in Noto Naskh |
+| `css/123-sura-bag-font.css` | 0 | b15 «الصُّحُف المكرّمة» bag page (surah list, read/hifz rows) in Noto Naskh |
 
 ## Bags (files that mention each bag id)
 

@@ -1,5 +1,5 @@
 /*SURA-BAG-FONT*/
-/* صفحة حقيبة «آياتٌ في الصدور» (قائمة السور وخانتا «اقرأها» و«احفظها») بخطّ النسخ بدل الخطّ العريض */
+/* صفحة حقيبة «الصُّحُف المكرّمة» (قائمة السور وخانتا «اقرأها» و«احفظها») بخطّ النسخ بدل الخطّ العريض */
 #app>section:has(.hfsu) :is(h2.bn,.hfsn,.ti h3,.ti .n){font-family:"Noto Naskh Arabic",sans-serif!important;letter-spacing:0}
 #app>section:has(.hfsu) h2.bn{font-size:31px!important;font-weight:700!important}
 #app>section:has(.hfsu) .hfsn{font-size:29px!important;font-weight:700!important;line-height:1.5}
