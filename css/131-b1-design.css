@@ -1,0 +1,73 @@
+/* «كأنّك معه ﷺ» (b1) بقالب «نعناع» من لوحة «ما القرآن؟ — شرائح»: نفس التصميم بكلّ الأبواب، ولكلّ باب لون.
+   فوق: مربّع ملوّن فيه اسم الحقيبة وعنوان الباب؛ تحت: «N من M» و«يتبع». الأرضيّة خطوط طوليّة خفيفة بلون الباب. */
+@font-face{font-family:'HQ Cairo';font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/cairo/v31/SLXgc1nY6HkvangtZmpQdkhzfH5lkSs2SgRjCAGMQ1z0hAc5a1biLD-H.woff2) format('woff2')}
+@font-face{font-family:'HQ Tajawal';font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l8KiHrRpiYlJ.woff2) format('woff2')}
+@font-face{font-family:'HQ Tajawal';font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l4qkHrRpiYlJ.woff2) format('woff2')}
+html[data-bk=b1][data-b1=hub]{--b1-bg:#FBE9EC;--b1-ink:#6A1E33;--b1-mut:#8E3C55;--b1-ac:#EE97AC;--b1-st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Crect width='20' height='10' fill='%23EE97AC' fill-opacity='.08'/%3E%3C/svg%3E")}
+html[data-bk=b1][data-b1=g1]{--b1-bg:#DCEEFB;--b1-ink:#0D3557;--b1-mut:#24567F;--b1-ac:#7FBCEB;--b1-st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Crect width='20' height='10' fill='%237FBCEB' fill-opacity='.08'/%3E%3C/svg%3E")}
+html[data-bk=b1][data-b1=g9]{--b1-bg:#DDF5EA;--b1-ink:#0E4B36;--b1-mut:#2A6A52;--b1-ac:#3DAE7F;--b1-st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Crect width='20' height='10' fill='%233DAE7F' fill-opacity='.08'/%3E%3C/svg%3E")}
+html[data-bk=b1][data-b1=g2]{--b1-bg:#FBEFE2;--b1-ink:#4A2622;--b1-mut:#8A4A3C;--b1-ac:#EE8B5A;--b1-st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Crect width='20' height='10' fill='%23EE8B5A' fill-opacity='.08'/%3E%3C/svg%3E")}
+html[data-bk=b1][data-b1=g3]{--b1-bg:#F1F2E6;--b1-ink:#2F3B1E;--b1-mut:#56643C;--b1-ac:#A9B86A;--b1-st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Crect width='20' height='10' fill='%23A9B86A' fill-opacity='.08'/%3E%3C/svg%3E")}
+html[data-bk=b1][data-b1=g4]{--b1-bg:#EEEAFB;--b1-ink:#3B2B72;--b1-mut:#5B4C94;--b1-ac:#A897E6;--b1-st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Crect width='20' height='10' fill='%23A897E6' fill-opacity='.08'/%3E%3C/svg%3E")}
+html[data-bk=b1][data-b1=g5]{--b1-bg:#FFF6DC;--b1-ink:#4A3410;--b1-mut:#7A5A1E;--b1-ac:#F2C14E;--b1-st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Crect width='20' height='10' fill='%23F2C14E' fill-opacity='.08'/%3E%3C/svg%3E")}
+html[data-bk=b1][data-b1=g6]{--b1-bg:#E0F2F1;--b1-ink:#0B3B3A;--b1-mut:#2B5F5D;--b1-ac:#5FBFB6;--b1-st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Crect width='20' height='10' fill='%235FBFB6' fill-opacity='.08'/%3E%3C/svg%3E")}
+html[data-bk=b1][data-b1=g7]{--b1-bg:#FBEDE6;--b1-ink:#5A2416;--b1-mut:#8C4B32;--b1-ac:#E9A07F;--b1-st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Crect width='20' height='10' fill='%23E9A07F' fill-opacity='.08'/%3E%3C/svg%3E")}
+html[data-bk=b1][data-b1=g8]{--b1-bg:#E9EDFB;--b1-ink:#22306B;--b1-mut:#4A579A;--b1-ac:#8FA2E8;--b1-st:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Crect width='20' height='10' fill='%238FA2E8' fill-opacity='.08'/%3E%3C/svg%3E")}
+html[data-bk=b1] #feed .sl{background:var(--b1-bg)!important;color:var(--b1-ink)!important}
+html[data-bk=b1] #feed .sl .bgx{background:var(--b1-st) 0 0/44px 100% repeat-x,var(--b1-bg)!important;opacity:1!important;filter:none!important;animation:none!important}
+html[data-bk=b1] #feed .sl .bgx::before,html[data-bk=b1] #feed .sl .bgx::after,html[data-bk=b1] #feed .sl:not([data-i="end"]) .swipe{display:none!important}
+html[data-bk=b1] #app>.top .ttl{visibility:hidden}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .in{justify-content:flex-start!important}
+.b1h{display:flex;flex-direction:column;align-items:flex-start;background:var(--b1-ac);border-radius:22px;padding:11px 18px 9px;text-align:right;flex:0 0 auto;margin-bottom:14px}
+.b1h small{font:700 12.5px/1.4 'HQ Tajawal','Tajawal',sans-serif;color:var(--b1-ink);opacity:.85}
+.b1h b{font:700 clamp(22px,7vw,29px)/1.35 'HQ Cairo','Cairo',"Noto Naskh Arabic",sans-serif;color:var(--b1-ink);white-space:nowrap}
+.b1f{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;font:700 13px 'HQ Tajawal','Tajawal',sans-serif;color:var(--b1-mut);flex:0 0 auto}
+.b1f button{background:none;border:0;padding:6px 2px;min-height:36px;font:700 14px 'HQ Tajawal','Tajawal',sans-serif;color:var(--b1-ink);cursor:pointer}
+.b1f button svg{width:18px;height:18px;vertical-align:-4px;margin-inline-start:4px}
+/* شارة نوع البطاقة */
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .kind::before,html[data-bk=b1] #feed .sl:not([data-i="end"]) .kind::after{display:none!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .kind{align-self:flex-start!important;margin:0!important;background:var(--b1-ink)!important;color:var(--b1-bg)!important;border:0!important;border-radius:999px!important;padding:4px 14px!important;font:700 12.5px/1.5 'HQ Tajawal','Tajawal',sans-serif!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .frm{align-self:flex-start!important;margin:8px 0 0!important;font:700 13px 'HQ Tajawal','Tajawal',sans-serif!important;color:var(--b1-mut)!important}
+/* الأسئلة والعناوين */
+html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.gq,.sph){text-align:right!important;margin:14px 2px 0!important;font:700 22px/1.75 'HQ Cairo','Cairo',"Noto Naskh Arabic",sans-serif!important;color:var(--b1-ink)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .rv{color:var(--b1-ink)!important;font-family:'HQ Tajawal','Tajawal',"Noto Naskh Arabic",sans-serif!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.opts,.stc,.ordl){margin-top:auto!important;padding-top:14px;gap:10px!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.op,.oc){background:#fff!important;border:0!important;box-shadow:0 4px 14px rgba(0,0,0,.05)!important;transform:none!important;rotate:none!important;border-radius:16px!important;min-height:54px!important;text-align:right!important;font:700 16px/1.6 'HQ Tajawal','Tajawal',"Noto Naskh Arabic",sans-serif!important;color:var(--b1-ink)!important;animation:none!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.opts,.stc) .op{padding:10px 54px 10px 14px!important;position:relative}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.opts,.stc) .op::before{background:var(--b1-ac)!important;color:var(--b1-ink)!important;border:0!important;box-shadow:none!important;border-radius:50%!important;width:30px!important;height:30px!important;right:12px!important;left:auto!important;top:50%!important;margin-top:-15px!important;transform:none!important;font:700 15px/30px 'HQ Tajawal','Tajawal',sans-serif!important;text-align:center}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.op,.oc)::after{display:none!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.op,.oc).ok{background:#e2f0e4!important;color:#1f5a36!important}html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.opts,.stc) .op.ok::before{background:#3f8f5c!important;color:#fff!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.op,.oc).bad{background:#fbe4dc!important;text-decoration:none!important}html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.opts,.stc) .op.bad::before{background:#c9553a!important;color:#fff!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) :is(.op,.oc).pick{background:color-mix(in srgb,var(--b1-ac) 25%,#fff)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .op.dim{opacity:.45}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .oc b{background:var(--b1-bg)!important;border-color:var(--b1-ac)!important;color:var(--b1-ink)!important}
+/* الحكاية والقصّة */
+html[data-bk=b1] #feed .sl:not([data-i="end"])[data-t="tale"] .kind{display:none!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .lines{margin-top:14px}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .lines .ln{font-family:'HQ Cairo','Cairo',"Noto Naskh Arabic",sans-serif!important;font-weight:700!important;color:var(--b1-ink)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .lines .ln.sm{color:var(--b1-mut)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .rsrc{font:700 11.5px 'HQ Tajawal','Tajawal',sans-serif!important;color:var(--b1-mut)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .rsc{background:#fff!important;border-radius:22px!important;box-shadow:0 6px 18px rgba(0,0,0,.05)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .stx{margin-top:12px}html[data-bk=b1] #feed .sl:not([data-i="end"]) .stx p{font-family:'HQ Tajawal','Tajawal',"Noto Naskh Arabic",sans-serif!important;font-weight:500!important;color:var(--b1-ink)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .tale{background:#fff;border-radius:22px;padding:16px 14px!important;margin-top:4px!important;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .tlh{font:700 1.3em/1.45 'HQ Cairo','Cairo',"Noto Naskh Arabic",sans-serif!important;color:var(--b1-ink)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .tlp{font-family:'HQ Tajawal','Tajawal',"Noto Naskh Arabic",sans-serif!important;font-weight:500!important;color:var(--b1-ink)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .tlq{background:var(--b1-bg)!important;border:0!important;border-radius:14px!important;color:var(--b1-ink)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .tlq small{color:var(--b1-mut)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .tlnx{display:none!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .gw{border-bottom-color:var(--b1-ac)!important}
+/* المحادثة واكتشف الخطأ */
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .cht{margin-top:12px}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .cm span{font-family:'HQ Tajawal','Tajawal',"Noto Naskh Arabic",sans-serif!important;font-weight:500!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .cm.p span{background:var(--b1-ac)!important;color:var(--b1-ink)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .cm.a span{background:#fff!important;color:var(--b1-ink)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .cm.n span{color:var(--b1-mut)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .cm i{color:var(--b1-mut)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .chn,html[data-bk=b1] #feed .sl:not([data-i="end"]) .cta{background:var(--b1-ink)!important;color:#fff!important;border:0!important;box-shadow:none!important;border-radius:999px!important;font-family:'HQ Tajawal','Tajawal',sans-serif!important;font-weight:700!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .spx{background:#fff;border-radius:22px;padding:18px 14px;margin-top:14px;box-shadow:0 6px 18px rgba(0,0,0,.05);color:var(--b1-ink)!important}
+html[data-bk=b1] #feed .sl:not([data-i="end"]) .spw{color:var(--b1-ink)!important}
+/* بطاقة النهاية */
+html[data-bk=b1] #feed .sl[data-i="end"] .rvh{font:700 30px/1.4 'HQ Cairo','Cairo',serif!important;color:var(--b1-ink)!important}
+html[data-bk=b1] #feed .sl[data-i="end"] .endc p{font:700 15px/1.7 'HQ Tajawal','Tajawal',sans-serif!important;color:var(--b1-mut)!important}
+html[data-bk=b1] #feed .sl[data-i="end"] .cta{background:var(--b1-ink)!important;color:#fff!important;border:0!important;box-shadow:none!important;font-family:'HQ Tajawal','Tajawal',sans-serif!important;font-weight:700!important;border-radius:999px!important}
+html[data-bk=b1] #feed .sl[data-i="end"] .ghost{background:#fff!important;color:var(--b1-ink)!important;border:0!important;box-shadow:0 4px 14px rgba(0,0,0,.05)!important;font-family:'HQ Tajawal','Tajawal',sans-serif!important;font-weight:700!important;border-radius:999px!important}
