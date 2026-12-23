@@ -2935,14 +2935,15 @@ b.titles.forEach(t=>{t.name=light(t.name,1);(t.cards||[]).concat(t.more||[]).for
 ;
 /* ==== js/feat/154-bd-book.js ==== */
 /*BD-BOOK*/(function(){
-/* «بينَ الدفّتين» (b17): «إعدادات بينَ الدفّتين» خلف أيقونة الحقيبة، وفيها طريقة القراءة: «بطاقات» (الحاليّ) أو «الكتاب كاملًا».
+/* «بينَ الدفّتين» (b17): «إعدادات بينَ الدفّتين» خلف أيقونة الحقيبة، وفيها طريقة القراءة: «الكتاب كاملًا» (الأصل) أو «بطاقات».
    الكتاب: نصّ «المفيد في علوم الكتاب المجيد» مع مراجعة وتمرين واختبار لكلّ باب، من books/bayna-daffatayn.enc (مشفَّر بكلمة سرّ «رحلات»، يُنزَّل عند الطلب فقط).
    يُحفظ على الجهاز: hqBdMode، hqBdBook (التقدّم). لا يمسّ البطاقات ولا تقدّمها. */
 const DATA='books/bayna-daffatayn.enc?v=dd42a2fa28';
 if(typeof BAGS==='undefined'||typeof bag!=='function')return;
 const iB=()=>BAGS.findIndex(b=>b.id==='b17');if(iB()<0)return;
 const app=document.getElementById('app'),KM='hqBdMode',KS='hqBdBook',N=30;
-const mode=()=>{try{return localStorage.getItem(KM)==='book'}catch(e){return false}};
+/* الأصل: الكتاب كاملًا. البطاقات لمن اختارها من الترس */
+const mode=()=>{try{return localStorage.getItem(KM)!=='cards'}catch(e){return true}};
 let S={d:{},last:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KS)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KS,JSON.stringify(S))}catch(e){}};
 const ar=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
@@ -3011,12 +3012,13 @@ function scan(){const s=$(':scope>.scr.open');if(!s||!s.querySelector(`[data-pla
  const h=s.querySelector('.bar .hic');if(h&&!h.classList.contains('bdset-btn')){h.classList.add('bdset-btn');h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-label','إعدادات بينَ الدفّتين');h.insertAdjacentHTML('beforeend','<i class="zkset-g" aria-hidden="true">'+GEAR+'</i>')}}
 document.addEventListener('click',e=>{const x=s=>e.target.closest&&e.target.closest(s);let b;const stop=()=>{e.stopPropagation();e.preventDefault()};
  if(x('.hic.bdset-btn')||x('[data-bkset]')){stop();openSet();return}
- if(b=x('[data-bdm]')){stop();try{if(b.dataset.bdm)localStorage.setItem(KM,'book');else localStorage.removeItem(KM)}catch(_){}close();bag(iB());return}
+ if(b=x('[data-bdm]')){stop();try{if(b.dataset.bdm)localStorage.setItem(KM,'book');else localStorage.setItem(KM,'cards')}catch(_){}close();bag(iB());return}
  const p=x('.bdset');if(p&&(x('[data-bdx]')||!x('.bdset-c'))){stop();close();return}
  if(x('[data-bkout]')){stop();if(window.RIHLAT)RIHLAT.open();return}
  if(x('[data-bkmix]')){e.stopPropagation();mixed();return}
  if(x('[data-bkx]')){e.stopPropagation();bag(iB());return}
- if(b=x('[data-bk]')){e.stopPropagation();if(b.closest('.bkf-idx'))ret=scrollY;show(+b.dataset.bk);return}
+ /* html[data-bk=…] اسم الحقيبة المفتوحة في تصاميم b1 b2 b3 b8 b14: ليس زرًّا */
+ if(b=x('[data-bk]:not(html)')){e.stopPropagation();if(b.closest('.bkf-idx'))ret=scrollY;show(+b.dataset.bk);return}
  if(b=x('[data-bkh]')){e.stopPropagation();jump=+b.dataset.bkh;show(D.b[jump][0]);return}
  if(b=x('[data-bkt]')){e.stopPropagation();show(cur,b.dataset.bkt);return}
  if(b=x('[data-bkto]')){e.stopPropagation();$('.bkf .bk-toc').open=false;document.getElementById('bk'+b.dataset.bkto).scrollIntoView({block:'start'})}},true);

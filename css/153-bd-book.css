@@ -1,21 +1,21 @@
 /* «بينَ الدفّتين»: عرض «الكتاب كاملًا» (hqBdMode=book) — ورقة بيضاء، حبر أسود، وعناوين حمراء؛ وفي الوضع الليليّ للهاتف ورقة سوداء.
-   مستقلّ عن ألوان التطبيق وخطوطه عمدًا */
-.bkf{--b-bg:#fff;--b-ink:#111;--b-line:#111;--b-dim:#5c5c5c;--b-hair:#cfcfcf;--b-red:#b3120c;--b-here:#f3ece0;color:var(--b-ink);font:400 20px/1.9 'Amiri','Traditional Arabic','Times New Roman',serif}
+   مستقلّ عن ألوان التطبيق وخطوطه عمدًا. «HQ Amiri» لا «Amiri»: ثيم «زاهي» يبدّل «Amiri» بخطّ Baloo (079) */
+.bkf{--b-bg:#fff;--b-ink:#111;--b-line:#111;--b-dim:#5c5c5c;--b-hair:#cfcfcf;--b-red:#b3120c;--b-here:#f3ece0;color:var(--b-ink);font:400 20px/1.9 'HQ Amiri','Amiri','Traditional Arabic','Times New Roman',serif}
 @media (prefers-color-scheme:dark){.bkf{color-scheme:only dark;--b-bg:#121212;--b-ink:#e9e6e0;--b-line:#8c877e;--b-dim:#a5a19a;--b-hair:#3b3936;--b-red:#ff7b6b;--b-here:#2e2a22}}
 .bkf{background:var(--b-bg);min-height:100dvh;padding:max(10px,env(safe-area-inset-top)) max(20px,calc(50% - 300px)) max(60px,env(safe-area-inset-bottom))}
 .bkf *,.bkf-idx *{box-sizing:border-box;min-width:0}.bkf :is(h1,h2,h3,p),.bkf-idx :is(h3,p){margin:0;text-align:start}
 .bkf button,.bkf-idx button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;cursor:pointer;box-shadow:none}
 .bkf-top{text-align:center}.bkf-top>div{display:flex;justify-content:space-between;align-items:center;font-size:18px}.bkf-top>div span{color:var(--b-dim)}
 .bkf .bk-lk{color:var(--b-red);min-height:44px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.bkf-top p{text-align:center!important;color:var(--b-red);font-size:19px}.bkf-top h1{text-align:center!important;font:700 34px/1.5 'Amiri',serif;margin-top:14px}
+.bkf-top p{text-align:center!important;color:var(--b-red);font-size:19px}.bkf-top h1{text-align:center!important;font:700 34px/1.5 'HQ Amiri','Amiri',serif;margin-top:14px}
 .bkf-tabs{display:flex;position:sticky;top:0;z-index:5;background:var(--b-bg);margin:12px 0 18px;border-block:1px solid var(--b-line)}.bkf-tabs button{flex:1;min-height:48px;font-size:19px;color:var(--b-dim)}.bkf-tabs button[aria-selected=true]{color:var(--b-red);font-weight:700}
-.bkf h3{font:700 23px/1.5 'Amiri',serif;margin:26px 0 4px;color:var(--b-red);scroll-margin-top:66px}
+.bkf h3{font:700 23px/1.5 'HQ Amiri','Amiri',serif;margin:26px 0 4px;color:var(--b-red);scroll-margin-top:66px}
 .bkf .bk-rd p{margin:0 0 10px;scroll-margin-top:66px}.bkf .bk-rd p.bk-li{padding-inline-start:20px}.bkf .bk-ay{font-weight:700}.bkf .bk-here{background:var(--b-here)}
 .bkf .bk-key,.bkf .bk-n{color:var(--b-dim);font-size:17px}.bkf .bk-key{margin-bottom:12px}
 .bkf .bk-toc{margin-bottom:14px}.bkf .bk-toc summary{color:var(--b-red);min-height:44px;cursor:pointer}.bkf .bk-toc button{display:block;width:100%;text-align:start;min-height:42px;line-height:1.6;padding:3px 0}
 .bkf .bk-nx{display:flex;justify-content:space-between;gap:10px;margin-top:30px;border-top:1px solid var(--b-line);padding-top:12px}
 .bkf .bk-qa{border-bottom:1px solid var(--b-hair);padding:10px 0}.bkf .bk-qa summary{font-weight:700;line-height:1.7;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px;cursor:pointer}.bkf .bk-qa summary::-webkit-details-marker{display:none}.bkf .bk-qa summary::after{content:'+';color:var(--b-red);font-size:26px;line-height:1.2}.bkf .bk-qa[open] summary::after{content:'−'}.bkf .bk-qa p{line-height:1.8;padding-bottom:6px}.bkf .bk-qa p b{color:var(--b-red)}
-.bkf h2{font:700 23px/1.5 'Amiri',serif;margin-bottom:8px!important}.bkf .bk-now{border:1px solid var(--b-line);padding:18px 12px;text-align:center;font-size:23px;font-weight:700;line-height:1.6}
+.bkf h2{font:700 23px/1.5 'HQ Amiri','Amiri',serif;margin-bottom:8px!important}.bkf .bk-now{border:1px solid var(--b-line);padding:18px 12px;text-align:center;font-size:23px;font-weight:700;line-height:1.6}
 .bkf .bk-bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}.bkf .bk-bk button{width:100%;min-height:52px;border:1px solid var(--b-line);font-weight:700;line-height:1.4}.bkf .bk-bk ul{list-style:none;padding:6px 0;margin:0;font-size:17px;line-height:1.7;color:var(--b-dim)}
 .bkf .bk-opt{display:flex;gap:10px;width:100%;text-align:start;min-height:52px;padding:8px 2px;border-bottom:1px solid var(--b-hair);line-height:1.7}.bkf .bk-opt::before{content:attr(data-bkfm);color:var(--b-red);flex:none;min-width:22px}
 .bkf .bk-good{font-weight:700;text-decoration:underline;text-underline-offset:7px}.bkf .bk-bad{color:var(--b-dim)}.bkf .bk-bad::after{content:'✗';margin-inline-start:auto;color:var(--b-red)}
@@ -24,7 +24,7 @@
 /* الغلاف والفهرس */
 .bkf-bar{display:flex;justify-content:space-between;align-items:center;font-size:18px}.bkf .bk-gear{width:44px;height:44px;margin-inline-end:-10px;display:grid;place-items:center;color:var(--b-red)}.bk-gear svg{width:22px;height:22px}
 .bkf .bk-cover{border:1px solid var(--b-line);outline:4px solid var(--b-bg);box-shadow:0 0 0 7px var(--b-line);margin:14px 8px 0;padding:40px 16px 26px}
-.bkf .bk-cover *{text-align:center}.bkf .bk-cover h1{font:700 clamp(46px,13.5vw,76px)/1.5 'Aref Ruqaa','Amiri',serif;color:var(--b-red)}.bkf .bk-cover h2{font-size:25px;margin:6px 0 0!important}.bkf .bk-cover p{margin-top:34px;font-size:21px}.bkf .bk-cover small{display:block;font-size:17px;color:var(--b-dim)}
+.bkf .bk-cover *{text-align:center}.bkf .bk-cover h1{font:700 clamp(46px,13.5vw,76px)/1.5 'Aref Ruqaa','HQ Amiri','Amiri',serif;color:var(--b-red)}.bkf .bk-cover h2{font-size:25px;margin:6px 0 0!important}.bkf .bk-cover p{margin-top:34px;font-size:21px}.bkf .bk-cover small{display:block;font-size:17px;color:var(--b-dim)}
 .bkf-idx{margin-top:30px}.bkf-idx h2{text-align:center;font-size:30px;margin:34px 0 0!important}.bkf-idx h3{font-size:21px;margin:22px 0 2px}.bkf .bk-last{margin-top:16px}
 .bkf .bk-foot{border-top:1px solid var(--b-line);margin-top:36px;padding-top:12px}.bkf .bk-solo{border-top:1px solid var(--b-line);margin-top:14px;padding-top:16px}
 .bkf-idx .bk-row{display:flex;align-items:baseline;width:100%;min-height:46px;text-align:start;line-height:1.6;padding:5px 0}.bkf-idx .bk-row i{flex:1;border-bottom:2px dotted var(--b-hair);margin:0 8px;min-width:14px}.bkf-idx .bk-row span:last-child{flex:none;color:var(--b-dim);font-size:18px}
