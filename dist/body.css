@@ -805,6 +805,16 @@ html[data-bk=b8] #feed .sl[data-i="end"] .rvh{font:700 36px/1.35 'HQ Amiri','Ami
 html[data-bk=b8] #feed .sl[data-i="end"] .endc p{font:700 15px/1.7 'HQ Tajawal','Tajawal',sans-serif!important;color:var(--gd-mut)!important}
 html[data-bk=b8] #feed .sl[data-i="end"] .cta{background:var(--gd-ac)!important;color:var(--gd-ink)!important;border:0!important;box-shadow:none!important;font-family:'HQ Tajawal','Tajawal',sans-serif!important;font-weight:700!important;border-radius:999px!important}
 html[data-bk=b8] #feed .sl[data-i="end"] .ghost{background:#fff!important;color:var(--gd-ink)!important;border:0!important;box-shadow:0 4px 14px rgba(44,74,30,.06)!important;font-family:'HQ Tajawal','Tajawal',sans-serif!important;font-weight:700!important;border-radius:999px!important}
+/* بطاقة الخاتمة (reel): بلا رسمة ولا شريط، وبألوان البستان */
+html[data-bk=b8] #feed .sl[data-t="reel"] .rsc{display:none!important}
+html[data-bk=b8] #feed .sl[data-t="reel"] .kind{align-self:center!important;position:static!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:auto auto 18px!important;font:700 36px/1.35 'HQ Amiri','Amiri',serif!important;color:var(--gd-ink)!important}
+html[data-bk=b8] #feed .sl[data-t="reel"] .kind::before,html[data-bk=b8] #feed .sl[data-t="reel"] .kind::after{display:none!important}
+html[data-bk=b8] #feed .sl[data-t="reel"] .in{justify-content:center!important}
+html[data-bk=b8] #feed .sl[data-t="reel"] .lines{flex:0 0 auto!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0 0 auto!important}
+html[data-bk=b8] #feed .sl[data-t="reel"] .ln.qt{background:#fff!important;border:2px solid var(--gd-ac)!important;border-radius:24px!important;box-shadow:none!important;padding:26px 18px 18px!important;font:400 28px/2 "Amiri Quran",serif!important;color:var(--gd-ink)!important;text-align:center!important}
+html[data-bk=b8] #feed .sl[data-t="reel"] .ln.qt::before,html[data-bk=b8] #feed .sl[data-t="reel"] .ln.qt::after{display:none!important}
+html[data-bk=b8] #feed .sl[data-t="reel"] .ln.qt small{font:700 13px/1.8 'HQ Tajawal','Tajawal',sans-serif!important;color:var(--gd-mut)!important}
+html[data-bk=b8] #feed .sl .swipe{background:var(--gd-ac)!important;color:var(--gd-ink)!important;box-shadow:none!important}html[data-bk=b8] #feed .sl .swipe b{background:none!important;color:inherit!important}
 
 /* ==== css/115-du-flow.css ==== */
 /*DU-FLOW*/
