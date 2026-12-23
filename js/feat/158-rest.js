@@ -7,8 +7,8 @@ const IX=BAGS.findIndex(b=>b.id==='b10');if(IX<0)return;const B10=BAGS[IX];
 const GM=[
  {id:'belt',n:'سير الحقائب',d:'التقط الحقيبة التي تحمل الجواب',N:7},
  {id:'word',n:'حروف مسافرة',d:'صِل الحروف لتكتمل الكلمة',N:4},
- {id:'tags',n:'بطاقات الأمتعة',d:'اربط كلّ حقيبةٍ ببطاقتها',N:3},
- {id:'lamp',n:'حبل الفوانيس',d:'أضئ الدعاء كلمةً بعد كلمة',N:3},
+ {id:'tags',n:'بطاقات الأمتعة',d:'اربط كلّ حقيبة ببطاقتها',N:3},
+ {id:'lamp',n:'حبل الفوانيس',d:'أضئ الدعاء كلمة بعد كلمة',N:3},
  {id:'line',n:'خطّ القطار',d:'رتّب المحطّات… ثم أطلق القطار',N:3}];
 B10.items=GM;
 const st=()=>S.rst||(S.rst={from:'',seen:{},miss:{}});
@@ -52,49 +52,44 @@ function mark(id,x,ok){const s=st(),k=x.k.slice(0,60),m=(s.miss[id]||[]).filter(
 const srcBags=()=>BAGS.filter(b=>b.id!=='b10'&&!shut(b.id)&&GM.some(g=>pool(g.id,b.id).length));
 
 /* ---------- صفحة الاستراحة ---------- */
-/* الرسم خلفيّةُ البطاقة نفسها: يملؤها ويخرج من حوافّها، بخطوطٍ رفيعة ودرجات لونها */
-const W=n=>`stroke="#fff" stroke-opacity="${n}"`,seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-const lan=(x,y,k,on)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#E2B65A" stroke-width="${1.5/k}" stroke-linejoin="round"${on?'':' stroke-opacity=".5"'}><path d="M0-160V0M-5 0H5L16 16H-16z"/><path d="M-16 16H16L25 34 18 74H-18L-25 34z" ${on?'fill="url(#rlg)"':''}/><path d="M-25 34H25M-16 16-9 34-7 74M16 16 9 34 7 74M0 16V74M-13 74-9 82H9L13 74M0 82v9"/></g>`;
+/* أيقونة كلّ لعبة بخطّ أيقونات الحقائب نفسه */
 const ART={
- belt:`<svg viewBox="0 0 354 156" preserveAspectRatio="xMinYMax slice"><path d="M0 128H354M0 140H354" stroke="#1E2A33" stroke-width="1.5" stroke-opacity=".55"/>${seq(24,i=>`<path d="M${i*16-6} 140l9-12" stroke="#1E2A33" stroke-width="1.2" stroke-opacity=".4"/>`)}<path d="M26 38V25q0-5 5-5h40q5 0 5 5v13" fill="none" stroke="#1E2A33" stroke-width="3"/><rect x="-34" y="38" width="170" height="86" rx="13" fill="#1E2A33"/>${seq(12,i=>`<path d="M${-22+i*13.2} 46V116" stroke="#D8A53C" stroke-opacity=".38" stroke-width="1.4"/>`)}<path d="M-34 81H136" stroke="#1E2A33" stroke-width="5"/><path d="M-34 81H136" stroke="#D8A53C" stroke-width="1.2"/></svg>`,
- word:`<svg viewBox="0 0 171 240" preserveAspectRatio="xMidYMax slice"><text x="80" y="196" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="500" font-size="118" fill="#fff" fill-opacity=".2">سفر</text><path d="M-4 226C40 226 44 212 84 212S130 226 176 226" fill="none" stroke="#E2B65A" stroke-width="1.6"/></svg>`,
- tags:`<svg viewBox="0 0 171 240" preserveAspectRatio="xMidYMax slice"><path d="M176 142C146 138 126 148 106 156S74 168 72 160 86 148 97 158" fill="none" stroke="#E2B65A" stroke-width="1.6"/><g transform="translate(98 160) rotate(24)" fill="none" ${W(.75)} stroke-width="1.3"><path d="M-14-14H14L30 6V128H-30V6z" fill="#fff" fill-opacity=".1"/><circle r="5.5"/><path d="M-19 30H19M-19 42H19M-19 54H4" stroke-opacity=".45"/><path d="M-30 66H30" stroke-dasharray="3 4" stroke-opacity=".6"/></g></svg>`,
- lamp:`<svg viewBox="0 0 354 156" preserveAspectRatio="xMinYMin slice"><defs><radialGradient id="rlg"><stop stop-color="#FFE3A0"/><stop offset="1" stop-color="#D8A53C" stop-opacity=".55"/></radialGradient><radialGradient id="rlh"><stop stop-color="#E2B65A" stop-opacity=".42"/><stop offset="1" stop-color="#E2B65A" stop-opacity="0"/></radialGradient></defs><circle cx="84" cy="88" r="128" fill="url(#rlh)"/>${lan(30,12,.72,0)}${lan(84,36,1.12,1)}${lan(141,4,.72,0)}</svg>`,
- line:`<svg viewBox="0 0 354 156" preserveAspectRatio="xMinYMax slice"><g fill="none" stroke="#12464F"><path d="M-6 34H46C84 34 82 130 124 130H360" stroke-width="4"/><path d="M-6 58H28C62 58 60 146 112 146H360" stroke-width="1.2" stroke-opacity=".5"/></g><g fill="#BFD2C5" stroke="#12464F" stroke-width="2.4"><circle cx="24" cy="34" r="6"/><circle cx="83" cy="86" r="6"/><circle cx="160" cy="130" r="6"/><circle cx="240" cy="130" r="6"/></g><circle cx="320" cy="130" r="8" fill="#7C2F3A"/></svg>`};
+ belt:'<path d="M25 20v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5"/><rect x="14" y="20" width="36" height="24" rx="5"/><path d="M23 20v24M41 20v24M8 52h48"/>',
+ word:'<circle cx="32" cy="13" r="6"/><circle cx="51" cy="32" r="6"/><circle cx="32" cy="51" r="6"/><circle cx="13" cy="32" r="6"/><path d="M36.500 17.500 46.500 27.500M46.500 36.500 36.500 46.500M27.500 46.500 17.500 36.500"/>',
+ tags:'<path d="M12 32 24 18h26a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H24z"/><circle cx="24" cy="32" r="3"/><path d="M34 28h11M34 36h11"/>',
+ lamp:'<path d="M32 6v7M24 22c0-5 5-5 8-9 3 4 8 4 8 9zM21 22h22l3 8-5 20H23l-5-20zM18 30h28M32 22v28M26 50l2 6h8l2-6"/>',
+ line:'<rect x="18" y="10" width="28" height="34" rx="7"/><path d="M18 28h28M32 14v14M24 52l-5 6M40 52l5 6M22 52h20"/><circle cx="25" cy="36" r="1.500"/><circle cx="39" cy="36" r="1.500"/>'};
 /* النجمة المثمّنة */
 const cntS=n=>'<span class="rs" aria-label="'+ar(n)+' من ٣ نجوم">'+[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'on':''}"><path d="M12 1l3.2 3.2h4.6v4.6L23 12l-3.2 3.2v4.6h-4.6L12 23l-3.2-3.2H4.2v-4.6L1 12l3.2-3.2V4.2h4.6z"/></svg>`).join('')+'</span>';
 pzlHome=function(i){stop();stopG();const b=BAGS[i];if(st().from&&(shut(st().from)||!BAGS.some(x=>x.id===st().from)))st().from='';const f=st().from,fb=BAGS.find(x=>x.id===f);
- app.innerHTML=`<section class="scr open pop rh"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="hic" style="--c:${b.color}"><svg viewBox="0 0 64 64"><use href="#bagL"/></svg></span></div>
+ app.innerHTML=`<section class="scr open pop nbs rh"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="hic" style="--c:${b.color}"><svg viewBox="0 0 64 64"><use href="#bagL"/></svg></span></div>
  <h2 class="bn">${b.name}</h2><button class="rfrom" data-rfrom><span>الأسئلة من</span> <b>${fb?fb.name:'كلّ الحقائب'}</b><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
- <div class="rgrid">${GM.map(g=>{const s=pzlStat(g.id),ok=pool(g.id,st().from).length>0;return `<button class="rt rt-${g.id}" data-rg="${g.id}" ${ok?'':'disabled'}><span class="rtx"><b>${g.n}</b><span>${ok?g.d:'لا أسئلة لها في هذه الحقيبة'}</span>${s.n&&ok?cntS(s.st||0):''}</span><i aria-hidden="true">${ART[g.id]}</i></button>`}).join('')}</div></section>`};
+ <div class="nbc">${GM.map(g=>{const s=pzlStat(g.id),ok=pool(g.id,st().from).length>0;return `<button class="nbd" data-rg="${g.id}" style="--c:${b.color}" ${ok?'':'disabled'}><span class="ni"><svg viewBox="0 0 64 64" aria-hidden="true">${ART[g.id]}</svg></span><span class="nt"><b>${g.n}</b><span>${ok?g.d:'لا أسئلة لها في هذه الحقيبة'}</span>${s.n&&ok?cntS(s.st||0):''}</span><i aria-hidden="true">‹</i></button>`}).join('')}</div></section>`};
 function picker(){const L=srcBags(),f=st().from;const e=document.createElement('div');e.className='rpk';e.innerHTML=`<div role="dialog" aria-modal="true" aria-label="الأسئلة من أيّ حقيبة؟"><h3>الأسئلة من أيّ حقيبة؟</h3><div>${[{id:'',name:'كلّ الحقائب'}].concat(L).map(b=>`<button data-rset="${b.id}" class="${b.id===f?'on':''}">${b.name}</button>`).join('')}</div></div>`;document.body.appendChild(e);const o=el('.on',e);o&&o.focus()}
 
 /* ---------- هيكل اللعبة ---------- */
 let R=null,raf=0;
 function stopG(){cancelAnimationFrame(raf);raf=0;all('.rpk').forEach(x=>x.remove())}
 function start(id){stop();stopG();const g=GM.find(x=>x.id===id),L=draw(id,g.N);if(!L.length)return;R={g,L,i:0,bad:0,log:[]};next()}
-function shell(q,body,foot=''){app.innerHTML=`<section class="rg rg-${R.g.id}"><header><button class="x" data-bag="${IX}" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>${R.g.n}</h2><span class="rp" aria-label="${ar(R.i+1)} من ${ar(R.L.length)}">${R.L.map((_,k)=>`<i class="${k<R.i?'on':k===R.i?'me':''}"></i>`).join('')}</span></header>
+function shell(q,body,foot=''){app.innerHTML=`<section class="rg rg-${R.g.id}"><header><button class="x" data-bag="${IX}" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>${R.g.n}</h2><i></i><span class="rp" aria-label="${ar(R.i+1)} من ${ar(R.L.length)}">${R.L.map((_,k)=>`<i class="${k<R.i?'on':k===R.i?'me':''}"></i>`).join('')}</span></header>
  <div class="rq">${q}</div><div class="rb">${body}</div>${foot}<div class="rf" hidden></div></section>`;window.scrollTo(0,0)}
 function next(){stopG();const x=R.L[R.i];R.err=0;R.done=false;PLAY[R.g.id](x)}
 function after(x,ok,head,html,rec){if(R.done)return;R.done=true;mark(R.g.id,x,ok);if(!ok)R.bad++;R.log.push({...rec,s:x.s,ok});
  const f=el('.rf');f.innerHTML=`<h3>${head}</h3>${html}${x.s?`<small>${x.s}</small>`:''}<button class="rgo" data-rnext>${R.i+1<R.L.length?'التالي':'أنهِ الجولة'}</button>`;f.hidden=false;f.classList.toggle('no',!ok);buzz(ok?18:[30,40,30]);const b=el('[data-rnext]');setTimeout(()=>b&&b.isConnected&&b.focus({preventScroll:true}),60)}
 function finish(){stopG();const n=R.L.length,s3=R.bad===0?3:R.bad<=n/2?2:1,s=pzlStat(R.g.id);s.n++;s.st=Math.max(s.st||0,s3);dayMark();save();
- app.innerHTML=`<section class="rg rg-${R.g.id} rend"><header><button class="x" data-bag="${IX}" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>${R.g.n}</h2><span class="rp"></span></header>
- <div class="rwin">${cntS(s3)}<h3>${R.bad===0?'جولةٌ بلا خطأ':`أصبتَ ${ar(n-R.bad)} من ${ar(n)}`}</h3>${R.bad?'<p>ما أخطأتَ فيه يعود إليك في جولةٍ قادمة.</p>':''}</div>
+ app.innerHTML=`<section class="rg rg-${R.g.id} rend"><header><button class="x" data-bag="${IX}" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>${R.g.n}</h2><i></i><span class="rp"></span></header>
+ <div class="rwin">${cntS(s3)}<h3>${R.bad===0?'جولة بلا خطأ':`أصبتَ ${ar(n-R.bad)} من ${ar(n)}`}</h3>${R.bad?'<p>ما أخطأتَ فيه يعود إليك في جولة قادمة.</p>':''}</div>
  <ul class="rlog">${R.log.map(l=>`<li class="${l.ok?'':'no'}"><span>${l.t}</span><b class="${isMus(l.a)?'mus':''}">${l.a}</b>${l.s?`<small>${l.s}</small>`:''}</li>`).join('')}</ul>
- <div class="rbt"><button class="rgo" data-rg="${R.g.id}">جولةٌ أخرى</button><button class="rgh" data-bag="${IX}">ألعابٌ أخرى</button></div></section>`;window.scrollTo(0,0)}
+ <div class="rbt"><button class="rgo" data-rg="${R.g.id}">جولة أخرى</button><button class="rgh" data-bag="${IX}">ألعاب أخرى</button></div></section>`;window.scrollTo(0,0)}
 
 const PLAY={
-/* سير الحقائب: ثلاث حقائب تدور على السير، والتقاط الصحيحة يضعها على العربة */
-belt(x){const O=shuffle(x.o.map((t,k)=>({t,ok:k===x.a}))),C=['#7C2F3A','#1D6470','#4C527F','#4F6B57'];
- shell(`<p>${x.q}</p>`,`<div class="blt"><div class="bsl"></div>${O.map((o,k)=>`<button class="bcs" data-k="${k}" style="--c:${C[k%4]}"><span>${o.t}</span></button>`).join('')}</div>`);
- const w=el('.blt'),cs=all('.bcs',w),sl=el('.bsl',w);let y=0,last=0;
- const put=()=>{const H=w.clientHeight,h=cs[0].offsetHeight,g=Math.max(h+20,(H+h+8)/cs.length),T=g*cs.length;cs.forEach((c,k)=>{if(!c.dataset.f)c.style.transform=`translateY(${((y+k*g+g*.35)%T)-h}px)`});sl.style.backgroundPositionY=y+'px'};
- const still=()=>{w.classList.add('still')};
- if(RM)still();else{const tick=t=>{if(!w.isConnected||R.done)return;if(last)y+=Math.min(50,t-last)*.05;last=t;put();raf=requestAnimationFrame(tick)};put();raf=requestAnimationFrame(tick)}
+/* سير الحقائب: ثلاث حقائب واقفة، واحدةٌ منها تحمل الجواب */
+belt(x){const O=shuffle(x.o.map((t,k)=>({t,ok:k===x.a})));
+ shell(`<p>${x.q}</p>`,`<div class="blt">${O.map((o,k)=>`<button class="bcs" data-k="${k}"><span>${o.t}</span></button>`).join('')}</div>`);
+ const cs=all('.blt .bcs');
  cs.forEach((c,k)=>c.onclick=()=>{if(R.done||c.disabled)return;const ok=O[k].ok;
   if(ok)c.classList.add('ok');else{c.classList.add('no');cs[O.findIndex(o=>o.ok)].classList.add('ok')}
-  cancelAnimationFrame(raf);still();cs.forEach((b,j)=>{b.style.transform='';b.disabled=true;if(!O[j].ok&&j!==k)b.classList.add('dim')});
+  cs.forEach((b,j)=>{b.disabled=true;if(!O[j].ok&&j!==k)b.classList.add('dim')});
   after(x,ok,ok?'هذه هي':'الجواب: '+x.o[x.a],x.r?`<p>${x.r}</p>`:'',{t:x.q,a:x.o[x.a]})})},
 
 /* حروف مسافرة: سحبٌ بين الحروف، أو ضغطها واحدًا واحدًا */
@@ -115,14 +110,14 @@ word(x){const W=[...x.w],n=W.length;let L=shuffle(W),tr=0;while(L.join('')===x.w
  el('[data-h]').onclick=()=>{if(R.done||hint>=n-1)return;hint++;R.err+=.5;sel=[];paint();if(hint>=n-1)el('[data-h]').disabled=true};paint()},
 
 /* بطاقات الأمتعة: خيطٌ من كلّ حقيبة إلى بطاقتها */
-tags(x){const P=x.p,ri=shuffle(P.map((_,k)=>k)),C=['#E2B65A','#9CC9CF','#FFFFFF','#BFD2C5','#D9B8C9'];let got=new Set(),cur=null,drag=null;
+tags(x){const P=x.p,ri=shuffle(P.map((_,k)=>k)),C=['#6B3350','#C98A1B','#2B4C9B','#14707A','#3B6848'];let got=new Set(),cur=null,drag=null;
  shell(`<p>${x.q}</p>`,`<div class="tgs"><svg aria-hidden="true"></svg><div>${P.map((p,k)=>`<button class="tl0 ${isMus(p[0])?'mus':''}" data-a="${k}"><span>${p[0]}</span></button>`).join('')}</div><div>${ri.map(k=>`<button class="tr0 ${isMus(P[k][1])?'mus':''}" data-z="${k}"><span>${P[k][1]}</span></button>`).join('')}</div></div>`);
  const w=el('.tgs'),sv=el('svg',w),A=k=>el(`[data-a="${k}"]`,w),Z=k=>el(`[data-z="${k}"]`,w);
  const pt=(b,side)=>{const r=b.getBoundingClientRect(),o=w.getBoundingClientRect();return[(side==='a'?r.left:r.right)-o.left,r.top-o.top+r.height/2]};
  const path=(p,q)=>{const m=(p[0]+q[0])/2;return `M${p[0]} ${p[1]}C${m-4} ${p[1]+16} ${m+4} ${q[1]+16} ${q[0]} ${q[1]}`};
- const paint=()=>{sv.innerHTML=[...got].map(k=>`<path d="${path(pt(A(k),'a'),pt(Z(k),'z'))}" stroke="${C[k%5]}"/>`).join('')+(drag?`<path d="${path(drag.p,drag.q)}" stroke="#fff"/>`:'');all('button',w).forEach(b=>b.classList.toggle('on',cur===b))};
+ const paint=()=>{sv.innerHTML=[...got].map(k=>`<path d="${path(pt(A(k),'a'),pt(Z(k),'z'))}" stroke="${C[k%5]}"/>`).join('')+(drag?`<path d="${path(drag.p,drag.q)}" stroke="#D79A2B"/>`:'');all('button',w).forEach(b=>b.classList.toggle('on',cur===b))};
  const join=(a,z)=>{if(a===z){got.add(a);[A(a),Z(a)].forEach(b=>{b.classList.add('ok');b.style.setProperty('--c',C[a%5]);b.disabled=true});buzz(14);cur=null;paint();
-   if(got.size===P.length){const ok=R.err===0;after(x,ok,ok?'كلّ بطاقةٍ في مكانها':'اكتمل الربط','',{t:x.q,a:P.map(p=>p[0]+' ← '+p[1]).join('<br>')})}}
+   if(got.size===P.length){const ok=R.err===0;after(x,ok,ok?'كلّ بطاقة في مكانها':'اكتمل الربط','',{t:x.q,a:P.map(p=>p[0]+' ← '+p[1]).join('<br>')})}}
   else{R.err++;[A(a),Z(z)].forEach(b=>{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')});buzz(30);cur=null;paint()}};
  const sideOf=b=>b.dataset.a!=null?'a':'z',num=b=>+(b.dataset.a!=null?b.dataset.a:b.dataset.z);
  const pair=(b,c)=>sideOf(b)===sideOf(c)?false:(sideOf(b)==='a'?join(num(b),num(c)):join(num(c),num(b)),true);
@@ -146,7 +141,7 @@ lamp(x){const n=x.o.length;let k=0;
 
 /* خطّ القطار: ترتيبٌ بالسحب، ثم يمرّ القطار ويقف عند أوّل محطّة ليست في مكانها */
 line(x){const n=x.o.length;let O=shuffle(x.o.map((_,k)=>k)),fix=0,busy=false,t=0;while(O.every((v,k)=>v===k)&&t++<9)O=shuffle(O);
- shell(`<p>${x.q}</p>`,`<div class="lin"><i class="rtrk"></i><i class="rtrn"><svg viewBox="0 0 40 52"><rect x="9" y="3" width="22" height="46" rx="11" fill="#7C2F3A"/><rect x="13.5" y="9" width="13" height="8" rx="4" fill="#fff"/><path d="M20 23V43" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/></svg></i><ol></ol></div>`,`<button class="rgo" data-go>أطلق القطار</button>`);
+ shell(`<p>${x.q}</p>`,`<div class="lin"><i class="rtrk"></i><i class="rtrn"><svg viewBox="0 0 40 52"><rect x="9" y="3" width="22" height="46" rx="11" fill="#3B6848"/><rect x="13.5" y="9" width="13" height="8" rx="4" fill="#fff"/><path d="M20 23V43" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/></svg></i><ol></ol></div>`,`<button class="rgo" data-go>أطلق القطار</button>`);
  const ol=el('.lin ol'),tn=el('.rtrn'),go=el('[data-go]');
  const paint=()=>{ol.innerHTML=O.map((v,k)=>`<li data-k="${k}" tabindex="${k<fix?-1:0}" class="${k<fix?'ok':''}"><u></u><span>${x.o[v]}</span>${k<fix?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'}</li>`).join('')};paint();
  const L=()=>all('li',ol);
@@ -158,7 +153,7 @@ line(x){const n=x.o.length;let O=shuffle(x.o.map((_,k)=>k)),fix=0,busy=false,t=0
  const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
  go.onclick=async()=>{if(busy||R.done)return;busy=true;go.disabled=true;
   for(let k=fix;k<n;k++){const li=L()[k];if(!li)return;tn.style.transform=`translateY(${li.offsetTop+li.offsetHeight/2-26}px)`;await wait(430);if(!tn.isConnected)return;
-   if(O[k]!==k){R.err++;fix=k;paint();const s=L()[k];s.classList.add('stop');buzz([30,40,30]);el('.rq p').innerHTML=k?'توقّف القطار هنا… أعد ترتيب ما بقي':'لم يغادر القطار… ابدأ بمحطّةٍ أخرى';
+   if(O[k]!==k){R.err++;fix=k;paint();const s=L()[k];s.classList.add('stop');buzz([30,40,30]);el('.rq p').innerHTML=k?'توقّف القطار هنا… أعد ترتيب ما بقي':'لم يغادر القطار… ابدأ بمحطّة أخرى';
     if(R.err>=3){O=O.map((_,j)=>j);fix=n;paint();after(x,false,'هذا هو الترتيب',x.r?`<p>${x.r}</p>`:'',{t:x.q,a:x.o.join(' ← ')});go.remove();return}
     busy=false;go.disabled=false;return}
    li.classList.add('ok')}

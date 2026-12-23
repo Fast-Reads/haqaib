@@ -173,7 +173,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/156-rihlat-pass.js` | 3 | «رحلات» behind a password until reviewed (PASS_ON); hqRihKey2; also decrypts books/*.enc |
 | `css/157-rest.css` | 16 | «استراحة المسافر» (b10): five games belt/word/tags/lamp/line; content is collected from all BAGS at play time (POOLS), so new bags join by themselves; locked b17 stays out until opened; replaces pzlHome |
 | `js/data/157-rest-extra.js` | 1 | DATA «استراحة المسافر»: optional hand-written extras for the five games (REST_EXTRA); rest:0 on a card/title/bag keeps it out |
-| `js/feat/158-rest.js` | 26 | «استراحة المسافر» (b10): five games belt/word/tags/lamp/line; content is collected from all BAGS at play time (POOLS), so new bags join by themselves; locked b17 stays out until opened; replaces pzlHome |
+| `js/feat/158-rest.js` | 23 | «استراحة المسافر» (b10): five games belt/word/tags/lamp/line; content is collected from all BAGS at play time (POOLS), so new bags join by themselves; locked b17 stays out until opened; replaces pzlHome |
 
 ## Bags (files that mention each bag id)
 
