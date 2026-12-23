@@ -34,7 +34,7 @@ function matchTap(i,side,k){const c=G.t.cards[i],sl=document.querySelector(`.sl[
  if(+st.sel===+k){const lb=sl.querySelector(`[data-ml="${i}|${k}"]`);[lb,rb].forEach(b=>{b.classList.remove('sel');b.classList.add('ok');b.style.setProperty('--h',['#e9c46a','#8fd3a8','#9db7f0','#e7a3c0'][st.n%4])});st.n++;st.sel=null;
   if(st.n===c.p.length){sl.querySelector('.rv').innerHTML=`<div class="rev pop"><b>صحيح!</b><p>${c.p.map(x=>x[0].replace(/…$/,'')+' '+x[1]).join('، ')}</p><small>${c.s}</small></div>`;sl.classList.add('fin')}}
  else{rb.classList.remove('bad');void rb.offsetWidth;rb.classList.add('bad')}}
-function spotHTML(c,i){return `<span class="kind">اكتشف الخطأ</span><p class="sph">في هذا الحديث كلمةٌ واحدة خطأ… اضغط عليها</p>
+function spotHTML(c,i){return `<span class="kind">اكتشف الخطأ</span><p class="sph">في هذا الحديث كلمة واحدة خطأ… اضغط عليها</p>
  <div class="spx">«${c.w.map((w,k)=>`<button class="spw" data-sp="${i}|${k}">${w}</button>`).join(' ')}»</div><div class="rv"></div>`}
 function spotTap(i,k){const c=G.t.cards[i],sl=document.querySelector(`.sl[data-i="${i}"]`);if(sl.classList.contains('fin'))return;const b=sl.querySelector(`[data-sp="${i}|${k}"]`);
  if(+k===c.x){b.classList.add('wrong');b.insertAdjacentHTML('afterend',` <span class="spc pop">${c.cw}</span>`);sl.querySelector('.rv').innerHTML=`<div class="rev pop"><b>صحيح!</b><p>«${c.w.map((w,j)=>j===c.x?c.cw:w).join(' ')}»</p><small>${c.s}</small></div>`;sl.classList.add('fin')}

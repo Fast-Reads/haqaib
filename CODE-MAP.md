@@ -162,6 +162,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/143-last-wow.js` | 3 | «المحطّة الأخيرة» night scene hub (portals: animated hourglass + glowing garden gate) and b3 «اقتربت الساعة» night/sand cards with progress hourglass |
 | `css/146-saa-map.css` | 24 | b14 «إلّا ما سعى» map look «خريطة السعي»: bag page = stations on one route over contour lines; inside: contour ground, route across the top that advances with the cards, ink opening cards |
 | `js/feat/147-saa-map.js` | 5 | b14 «إلّا ما سعى» map look «خريطة السعي»: bag page = stations on one route over contour lines; inside: contour ground, route across the top that advances with the cards, ink opening cards |
+| `js/data/152-tashkeel.js` | 6 | vowel-marks rule: hqTashkeel(bag,{hd,bw,keep}) = full marks on verses/hadiths only, 1-2 on easily misread words, none elsewhere (shadda kept); b14 texts here |
 
 ## Bags (files that mention each bag id)
 
@@ -179,7 +180,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - **b11**: `026-state.js`, `037-b11-rattil.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `046-fixes-2.js`, `071-hqnav.js`, `074-sura-merge.js`, `133-learn-fresh.js`
 - **b12**: `026-state.js`, `035-b12-nahnu-naqus.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `050-story-yusuf.js`, `062-rewards.js`, `074-sura-merge.js`, `133-learn-fresh.js`
 - **b13**: `026-state.js`, `036-b13-mudgha.js`, `038-b14-illa-ma-saa.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`
-- **b14**: `026-state.js`, `038-b14-illa-ma-saa.js`, `039-levels-cards.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `147-saa-map.js`
+- **b14**: `026-state.js`, `038-b14-illa-ma-saa.js`, `039-levels-cards.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `147-saa-map.js`, `152-tashkeel.js`
 - **b15**: `011-suwar.js`, `026-state.js`, `044-fixes-1.js`, `062-rewards.js`, `071-hqnav.js`, `074-sura-merge.js`, `119-hifz-b7.js`, `133-learn-fresh.js`
 - **b16**: `026-state.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`
 - **b17**: `026-state.js`, `033-b17-bayna-daffatayn.js`, `044-fixes-1.js`, `062-rewards.js`, `095-rihlat-hub.js`, `133-learn-fresh.js`
