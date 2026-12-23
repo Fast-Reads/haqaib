@@ -160,7 +160,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/141-b2-looks.js` | 1 | b2 «حقيبةٌ ثقيلة» honey look (Tpl-24): ticket «عملٌ خفيف ← أجرٌ ثقيل», list cards; alt looks gold/terra via localStorage hq-pzv |
 | `css/142-last-wow.css` | 16 | «المحطّة الأخيرة» night scene hub (portals: animated hourglass + glowing garden gate) and b3 «اقتربت الساعة» night/sand cards with progress hourglass |
 | `js/feat/143-last-wow.js` | 3 | «المحطّة الأخيرة» night scene hub (portals: animated hourglass + glowing garden gate) and b3 «اقتربت الساعة» night/sand cards with progress hourglass |
-| `css/146-saa-map.css` | 21 | b14 «إلّا ما سعى» map look «خريطة السعي»: bag page = stations on one route over contour lines; inside: contour ground, route across the top that advances with the cards, ink opening cards |
+| `css/146-saa-map.css` | 24 | b14 «إلّا ما سعى» map look «خريطة السعي»: bag page = stations on one route over contour lines; inside: contour ground, route across the top that advances with the cards, ink opening cards |
 | `js/feat/147-saa-map.js` | 5 | b14 «إلّا ما سعى» map look «خريطة السعي»: bag page = stations on one route over contour lines; inside: contour ground, route across the top that advances with the cards, ink opening cards |
 
 ## Bags (files that mention each bag id)

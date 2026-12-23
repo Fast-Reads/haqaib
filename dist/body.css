@@ -1524,4 +1524,26 @@ html[data-bk=b14] #feed .endc .big{font:700 54px/1.2 var(--sm-f)!important;color
 @media (max-height:720px){html[data-bk=b14] #feed .sl :is(.op,.oc){min-height:52px!important;font-size:20px!important}html[data-bk=b14] #feed .sl :is(.opts,.ordl,.stc){margin-top:16px!important}html[data-bk=b14] #feed .sl .lines .ln{font-size:19px!important;line-height:1.6!important}html[data-bk=b14] #feed .sl .lines .ln.qt{font-size:22px!important;line-height:1.8!important}html[data-bk=b14] #feed .sl .mi{min-height:46px}}
 @media (prefers-reduced-motion:reduce){.smtr .me{transition:none}}
 @media (max-height:700px){html[data-bk=b14] #feed .sl[data-t=reel] .rsc svg{transform:translateY(20%) scale(1.02)!important}}
+/* ===== القراءة: «Noto Naskh Arabic» ثابتٌ وواضح (مثل «بينَ الدفّتين»)؛ «أميري» يبقى للعناوين ===== */
+html[data-bk=b14] #feed .sl :is(.gq,.sq,.mq,.bq){font:700 clamp(21px,6.1vw,25px)/1.75 "Noto Naskh Arabic",serif!important}
+html[data-bk=b14] #feed .sl .sph{font:600 19px/1.8 "Noto Naskh Arabic",serif!important}
+html[data-bk=b14] #feed .sl :is(.op,.oc){font:500 18px/1.7 "Noto Naskh Arabic",serif!important}
+html[data-bk=b14] #feed .sl .op.qf{font:400 23px/1.9 "Amiri Quran",serif!important}
+html[data-bk=b14] #feed .sl .mi{font:500 17px/1.6 "Noto Naskh Arabic",serif!important}
+html[data-bk=b14] #feed .sl .sow b{font:700 clamp(26px,7.6vw,32px)/1.8 "Noto Naskh Arabic",serif!important;text-wrap:balance}
+html[data-bk=b14] #feed .sl .sb{font:600 19px/1.5 "Noto Naskh Arabic",serif!important}
+html[data-bk=b14] #feed .sl :is(.bw,.bdl):not(.qf){font-family:"Noto Naskh Arabic",serif!important;font-weight:600!important}
+html[data-bk=b14] #feed .sl .bw:not(.qf){font-size:18px!important}html[data-bk=b14] #feed .sl .bdl{font-size:22px!important}
+html[data-bk=b14] #feed .sl .rev p:not(.qr){font:500 18px/1.95 "Noto Naskh Arabic",serif!important}
+html[data-bk=b14] #feed .sl :is(.rev b,.sog em,.ste b){font:700 17px/1.7 "Noto Naskh Arabic",serif!important}
+html[data-bk=b14] #feed .sl .spx{font:500 22px/2.2 "Noto Naskh Arabic",serif!important}
+html[data-bk=b14] #feed .sl :is(.stx p,.ste p,.tlp,.tlq:not(.qa)){font-family:"Noto Naskh Arabic",serif!important;font-weight:500!important}
+html[data-bk=b14] #feed .sl :is(.ste p,.tlp,.tlq:not(.qa)){font-size:18px!important;line-height:1.95!important}
+html[data-bk=b14] #feed .sl .lines .ln:not(.qa){font:500 18px/1.95 "Noto Naskh Arabic",serif!important}
+html[data-bk=b14] #feed .sl .lines .ln.sm{font-size:17px!important}
+html[data-bk=b14] #feed .sl .lines .ln.qt:not(.qa){font-size:20px!important}
+html[data-bk=b14] #feed .sl .lines .ln:first-child:not(.qt){font:700 clamp(23px,6.6vw,27px)/1.7 "Noto Naskh Arabic",serif!important}
+html[data-bk=b14] #feed .sl :is(.rev small,.rsrc,.ste small,.stf span,.tlsm,.tlq small,.gwh,.lines .ln small){font:500 14px/1.8 "Noto Naskh Arabic",serif!important}
+html[data-bk=b14] #feed .endc p{font:500 17px/1.9 "Noto Naskh Arabic",serif!important}
+@media (max-height:720px){html[data-bk=b14] #feed .sl :is(.op,.oc){font-size:17px!important}html[data-bk=b14] #feed .sl :is(.rev p:not(.qr),.lines .ln:not(.qa,.qt,:first-child)){font-size:16.5px!important;line-height:1.8!important}}
 
