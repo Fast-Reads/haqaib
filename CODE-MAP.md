@@ -168,8 +168,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/150-mudgha-motion.css` | 1 | b13 «المُضغة»: thin light strands with a slow passing glint; still with reduced motion |
 | `js/feat/151-mudgha-motion.js` | 1 | b13 «المُضغة»: thin light strands with a slow passing glint; still with reduced motion |
 | `js/data/152-mudgha-tashkeel.js` | 7 | b13 vowel marks: full on verses and hadiths only, 1-2 marks on easily misread words, none elsewhere (shadda kept) |
-| `css/153-bd-book.css` | 6 | b17 «بين الدفّتين»: gear on the bag icon, reading mode «بطاقات»/«الكتاب كاملًا» (hqBdMode); full book from books/bayna-daffatayn.enc, loaded on demand; progress hqBdBook |
-| `js/feat/154-bd-book.js` | 12 | b17 «بين الدفّتين»: gear on the bag icon, reading mode «بطاقات»/«الكتاب كاملًا» (hqBdMode); full book from books/bayna-daffatayn.enc, loaded on demand; progress hqBdBook |
+| `css/153-bd-book.css` | 7 | b17 «بين الدفّتين»: gear on the bag icon, reading mode «بطاقات»/«الكتاب كاملًا» (hqBdMode); full book from books/bayna-daffatayn.enc, loaded on demand; progress hqBdBook |
+| `js/feat/154-bd-book.js` | 13 | b17 «بين الدفّتين»: gear on the bag icon, reading mode «بطاقات»/«الكتاب كاملًا» (hqBdMode); full book from books/bayna-daffatayn.enc, loaded on demand; progress hqBdBook |
 | `css/155-rihlat-pass.css` | 0 | «رحلات» behind a password until reviewed (PASS_ON); hqRihKey2; also decrypts books/*.enc |
 | `js/feat/156-rihlat-pass.js` | 3 | «رحلات» behind a password until reviewed (PASS_ON); hqRihKey2; also decrypts books/*.enc |
 | `css/157-rest.css` | 16 | «استراحة المسافر» (b10): five games belt/word/tags/lamp/line; content is collected from all BAGS at play time (POOLS), so new bags join by themselves; locked b17 stays out until opened; replaces pzlHome |
@@ -201,7 +201,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 
 Other functions: grep `function NAME` in js/core.
 
-- `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`, `132-b1-design.js`, `141-b2-looks.js`, `143-last-wow.js`, `147-saa-map.js`, `149-worlds.js`, `156-rihlat-pass.js`
+- `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`, `132-b1-design.js`, `141-b2-looks.js`, `143-last-wow.js`, `147-saa-map.js`, `149-worlds.js`, `154-bd-book.js`, `156-rihlat-pass.js`
 - `duaHTML`: `039-levels-cards.js` → `104-dua-tash.js`, `112-du-lav.js`, `129-du-yad.js`
 - `end`: `042-flow.js` → `062-rewards.js`, `107-zk-theme.js`, `116-du-flow.js`, `147-saa-map.js`
 - `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `138-b1-read.js`, `140-zk-align.js`
