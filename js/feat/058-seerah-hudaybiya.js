@@ -275,7 +275,7 @@ function go(d){if(d>0&&isLock(cur)){hint(SC[cur].k==='o'?'رتّبها لتكم�
  const n=cur+d;if(n<0||n>=SC.length)return;cur=n;dir=d>0?'fw':'bk';draw()}
 function sheet(){const g=got();const el=document.createElement('div');el.className='hbsheet';
  el.innerHTML=`<div role="dialog" aria-label="حقيبة الحديبية"><h3>حقيبة الحديبية</h3><p>${g.length?`جمعتَ ${ar(g.length)} من ${ar(GK.length)} تذكارات من الطريق`:'ستجمع هنا تذكاراتٍ من الطريق إلى الحديبية'}</p>
- <div class="hbitems">${GK.map(k=>g.includes(k)?`<div class="hbitem"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>${G[k].n}</b><small>${G[k].w}</small></span></div>`:`<div class="hbitem lk"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>؟</b><small>لم تصل إليه بعد</small></span></div>`).join('')}</div>
+ <div class="hbitems">${GK.map(k=>/*SHOWALL*/true?`<div class="hbitem"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>${G[k].n}</b><small>${G[k].w}</small></span></div>`:`<div class="hbitem lk"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>؟</b><small>لم تصل إليه بعد</small></span></div>`).join('')}</div>
  <button class="ghost" data-hbshx>متابعة القراءة</button></div>`;
  ov.appendChild(el)}
 function close(){if(!ov)return;ov.remove();ov=null;document.documentElement.style.overflow='';document.removeEventListener('keydown',key);const bi=BAGS.findIndex(b=>b.id===HOST);if(bi>=0)bag(bi)}

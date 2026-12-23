@@ -307,7 +307,7 @@ function go(d){if(d>0&&isLock(cur)){hint(SC[cur].k==='o'?'رتّبها لتكم�
  const n=cur+d;if(n<0||n>=SC.length)return;cur=n;dir=d>0?'fw':'bk';draw()}
 function sheet(){const g=got();const el=document.createElement('div');el.className='azsheet';
  el.innerHTML=`<div role="dialog" aria-label="حقيبة الأحزاب"><h3>حقيبة الأحزاب</h3><p>${g.length?`جمعتَ ${ar(g.length)} من ${ar(GK.length)} تذكارات من الطريق`:'ستجمع هنا تذكاراتٍ من الطريق إلى الأحزاب'}</p>
- <div class="azitems">${GK.map(k=>g.includes(k)?`<div class="azitem"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>${G[k].n}</b><small>${G[k].w}</small></span></div>`:`<div class="azitem lk"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>؟</b><small>لم تصل إليه بعد</small></span></div>`).join('')}</div>
+ <div class="azitems">${GK.map(k=>/*SHOWALL*/true?`<div class="azitem"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>${G[k].n}</b><small>${G[k].w}</small></span></div>`:`<div class="azitem lk"><svg viewBox="0 0 100 100" aria-hidden="true">${G[k].ic}</svg><span><b>؟</b><small>لم تصل إليه بعد</small></span></div>`).join('')}</div>
  <button class="ghost" data-azshx>متابعة القراءة</button></div>`;
  ov.appendChild(el)}
 function close(){if(!ov)return;ov.remove();ov=null;document.documentElement.style.overflow='';document.removeEventListener('keydown',key);const bi=BAGS.findIndex(b=>b.id===HOST);if(bi>=0)bag(bi)}

@@ -396,7 +396,7 @@ function con(x,nw){const L=layout(x.id,x.n),P=L.pts;const pass=chPass(x.id),q=QS
  const lines=x.full?`<path class="ln" d="${path}"/>`:`<path class="ln0" d="${path}"/>`;
  const left=x.n-x.d;
  let act='';
- if(!x.full)act=`<p class="rwlock">${x.d?`بقي ${cnt(left,'عنوانٌ واحد','عنوانان','عناوين','عنوانًا')} لتكتمل الكوكبة${q?' ويجهز تحدّيها':''}`:'أتمم أوّل عنوانٍ فيها لتُضيء أولى نجومها'}</p>`;
+ if(!x.full&&!q)act=`<p class="rwlock">${x.d?`بقي ${cnt(left,'عنوانٌ واحد','عنوانان','عناوين','عنوانًا')} لتكتمل الكوكبة${q?' ويجهز تحدّيها':''}`:'أتمم أوّل عنوانٍ فيها لتُضيء أولى نجومها'}</p>`;
  else if(q&&!pass)act=`<div class="rwact"><button class="rwbtn" data-rwch="${x.i}">${FLW} تحدّي الحقيبة: ٥ أسئلة</button></div>`;
  else act=`<p class="rwdone">${FLW} اكتملت${q?' وأتممتَ تحدّيها':''}</p>`;
  return `<div class="rwcon${x.full?' full':''}"><h4>${esc(x.name)}<span>${ar(x.d)} / ${ar(x.n)}</span></h4><svg class="sk" viewBox="0 0 ${L.W} ${L.H}" aria-hidden="true">${lines}${stars}</svg>${act}</div>`}
@@ -418,7 +418,7 @@ function shelf(x,nw,os,T,n){const q=QS(x.b).length,pass=chPass(x.id),rv=new Set(
   const isN=!nx++;return `<span class="rwbk e${isN?' nx':''}" style="--c:${x.color};--w:${w}px;--h:${hh-6}px" aria-label="لم تتعلّمه بعد"><span>${isN?'↓':'؟'}</span></span>`});
  (os||[]).forEach((o,i)=>{const el=oEl(o.j,o.nx,T,n,x.color);if(i===0)o.end?books.push(el):books.unshift(el);else books.splice(Math.max(1,Math.floor(books.length/2)),0,el)});
  const left=x.n-x.d;
- const scr=x.full?`<div class="rwscr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 18h48a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V30"/><path d="M22 30a8 8 0 0 1 0-12M36 40h30M36 52h30M36 64h20"/></svg><span><b>خلاصة الحقيبة</b>${pass||!q?'وأتممتَ تحدّيها':'ومعها تحدٍّ من ٥ أسئلة'}</span><button class="gh" data-rwsum="${x.i}">اقرأها</button>${q&&!pass?`<button data-rwch="${x.i}">التحدّي</button>`:''}</div>`
+ const scr=/*SHOWALL*/true?`<div class="rwscr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 18h48a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V30"/><path d="M22 30a8 8 0 0 1 0-12M36 40h30M36 52h30M36 64h20"/></svg><span><b>خلاصة الحقيبة</b>${pass||!q?'وأتممتَ تحدّيها':'ومعها تحدٍّ من ٥ أسئلة'}</span><button class="gh" data-rwsum="${x.i}">اقرأها</button>${q&&!pass?`<button data-rwch="${x.i}">التحدّي</button>`:''}</div>`
   :`<div class="rwscr lk"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 46V34a20 20 0 0 1 40 0v12M24 46h52v40H24zM50 60v12"/></svg><span>بقي ${cnt(left,'كتابٌ واحد','كتابان','كتب','كتابًا')} ليكتمل الرفّ وتصلك خلاصة الحقيبة${q?' وتحدّيها':''}</span></div>`;
  return `<div class="rwshelf" style="--c:${x.color}"><h4>${esc(x.name)}<span>${ar(x.d)} / ${ar(x.n)}</span></h4><div class="rwbooks">${books.join('')}</div>${scr}</div>`}
 function cnt(n,o,t,f,m){return n===1?o:n===2?t:`<b style="display:inline">${ar(n)}</b> ${n<=10?f:m}`}
@@ -776,7 +776,7 @@ function mixShelf(B,nw,T,n,k){const L=ordBooks(B),rv0=new Set(RV()),rv={has:k=>v
  if(k<ONUM)out.push(oEl(k,true,T,n,lastC));
  return `<div class="rwmix"><div class="rwbooks">${out.join('')}</div></div>`}
 function legend(S){return `<div class="rwleg"><h5>كلّ لونٍ حقيبة</h5>${S.map(x=>{const q=QS(x.b).length,pass=chPass(x.id);
- const act=x.full?`<button class="gh" data-rwsum="${x.i}">الخلاصة</button>${q&&!pass?`<button data-rwch="${x.i}">التحدّي</button>`:''}`:'';
+ const act=/*SHOWALL*/true?`<button class="gh" data-rwsum="${x.i}">الخلاصة</button>${q&&!pass?`<button data-rwch="${x.i}">التحدّي</button>`:''}`:'';
  const st=x.full?(pass||!q?'اكتملت، وأتممتَ تحدّيها':'اكتملت، وينتظرك تحدّيها'):`بقي ${cnt(x.n-x.d,'عنوانٌ واحد','عنوانان','عناوين','عنوانًا')} لتصلك خلاصتها`;
  return `<div class="rwlg${x.full?' f':''}"><i style="--c:${x.color}"></i><span><b>${esc(x.name)}</b><em>${st}</em></span><small>${ar(x.d)} / ${ar(x.n)}</small>${act}</div>`}).join('')}</div>`}
 function libSet(){if(typeof prog!=='function')return '';const P=prog(),rc=typeof reviewCount==='function'?reviewCount():0;
@@ -813,7 +813,7 @@ function sheetSum(bi){const b=BAGS[bi],x=bags().find(z=>z.i===bi);const el=docum
  document.body.appendChild(el)}
 function sheetStory(k){const x=SEER().find(z=>z[0]===k);if(!x)return;const O=x[4],g=sgot(x[2],O),ks=Object.keys(O.G);const el=document.createElement('div');el.className='rwsh';
  el.innerHTML=`<div role="dialog" aria-label="تذكارات ${x[1]}"><h3>تذكارات «${x[1]}»</h3><p class="s">${ar(ks.filter(z=>g.includes(z)).length)} من ${ar(ks.length)} · المكان الفارغ تذكارٌ قادم في القصّة</p><div class="rwcells">${storyCells(k,72)}</div>
- <div class="rwsum" style="font-size:13px">${ks.filter(z=>g.includes(z)).map(z=>`<b>${O.G[z].n}</b>: ${O.G[z].w}`).join('<br>')||'ستجد أوّلها في الطريق.'}</div><button class="ghost" data-rwshx>متابعة القصّة</button></div>`;
+ <div class="rwsum" style="font-size:13px">${ks.filter(z=>/*SHOWALL*/true).map(z=>`<b>${O.G[z].n}</b>: ${O.G[z].w}`).join('<br>')||'ستجد أوّلها في الطريق.'}</div><button class="ghost" data-rwshx>متابعة القصّة</button></div>`;
  document.body.appendChild(el)}
 /* شريط الصفحة الرئيسيّة */
 function nextGoal(B){const c=B.filter(x=>!x.full&&x.d).sort((a,b)=>(a.n-a.d)-(b.n-b.d))[0]||B.filter(x=>!x.full).sort((a,b)=>a.n-b.n)[0];return c}
