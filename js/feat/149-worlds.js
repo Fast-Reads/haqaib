@@ -1,7 +1,7 @@
 /* عالمٌ لكلّ حقيبة من جوّا (القائمة تبقى موحّدة). html[data-wd=<الحقيبة>] و[data-wt=<الباب>] أثناء البطاقات فقط.
    b13 المُضغة: نورٌ يشتدّ مع التقدّم · b9 قِف هنا: الآية أوّلًا · b6 سنّةٌ تعود: سماء اليوم من الفجر إلى النوم
    b4 تعرّف على السور: صفحة مصحف بإطار · b11 ورتِّل: موجة الصوت · b12 نحن نقصُّ: أرض القصّة وأفقها · b10 الاستراحة: زخرفة الفناء */
-(()=>{const D=document.documentElement,W={b13:1};/* المنشور الآن: المُضغة فقط. الباقي جاهز وينتظر الموافقة: b9 b6 b4 b11 b12، وb10 في pzlShell أدناه */
+(()=>{const D=document.documentElement,W={b13:1,b9:1};/* المنشور الآن: المُضغة وقِف هنا. الباقي جاهز وينتظر الموافقة: b6 b4 b11 b12، وb10 في pzlShell أدناه */
 const wave=(w,h,y,a,n,ph)=>{let d=`M0 ${h}L0 ${y}`;for(let i=0;i<=40;i++){const x=i/40*w;d+=`L${x.toFixed(1)} ${(y+a*Math.sin(i/40*Math.PI*2*n+ph)+a*.4*Math.sin(i/40*Math.PI*2*n*2.3+ph*1.7)).toFixed(1)}`}return d+`L${w} ${h}Z`};
 const S=(vb,inn,cl='',par='xMidYMax slice')=>`<svg class="wsv ${cl}" viewBox="${vb}" preserveAspectRatio="${par}" aria-hidden="true">${inn}</svg>`;
 /* أرض القصّة: رمل، أو بحر، أو ليل، أو بستان، بحسب القصّة */
