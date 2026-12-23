@@ -1874,3 +1874,41 @@ section.rg-line .rb{flex:1}
 @media(prefers-reduced-motion:reduce){section.rg *{animation:none!important;transition:none!important}}
 body:has(section.rg) .hqmore{display:none}
 
+/* ==== css/159-masbaha.css ==== */
+/*MASBAHA*/
+/* «المسبحة» داخل «طمأنينة»: صفحة كاملة، الرقم فوق والحبّات تحته */
+#app>section.msb{position:fixed;inset:0;z-index:20;max-width:none;margin:0;padding:max(14px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;background:linear-gradient(#FDF4EA,#F8E1CC);color:#5A2C26;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+.msb :is(button,h2,p,label,input){font-family:"Noto Naskh Arabic",serif;color:inherit}
+.msb button{-webkit-tap-highlight-color:transparent}
+.msb-bar{display:flex;align-items:center;justify-content:space-between;flex:none}
+.msb-bar button{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(90,44,38,.12);display:grid;place-items:center;font-size:19px;padding:0}
+.msb-bar h2{margin:0;font:700 25px/1.4 "HQ Amiri","Amiri",serif}
+.msb-bar svg{width:20px;height:20px}
+.msb-top{flex:none;text-align:center;margin-top:min(2.5vh,20px)}
+.msb-n{display:block;font:700 min(96px,12.5vh)/1.12 "HQ Amiri","Amiri",serif;font-variant-numeric:tabular-nums;color:#5A2C26}
+.msb-nohide .msb-n{display:none}
+.msb-of{margin:6px auto 0;min-height:44px;padding:6px 18px;border-radius:22px;background:rgba(255,255,255,.72);border:1px solid rgba(90,44,38,.16);font-size:17px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.msb-of svg{width:16px;height:16px;opacity:.7}
+.msb-st{margin:6px 0 0;min-height:1.7em;font-size:16px;line-height:1.7;color:#7A4A3E}
+.msb-ring{flex:1;min-height:0;display:block;width:100%;background:none;border:0;padding:0;outline-offset:-6px}
+.msb-ring svg{display:block;width:100%;height:100%;overflow:visible}
+.msb-foot{flex:none;display:flex;justify-content:center;gap:12px;padding-top:6px}
+.msb-foot button{min-height:46px;padding:8px 22px;border-radius:23px;background:#fff;font-size:17px;font-weight:600;box-shadow:0 2px 8px rgba(90,44,38,.1)}
+.msb-foot button:disabled{opacity:.45}
+.msb-sh{position:fixed;inset:0;z-index:70;background:rgba(58,28,22,.42);display:flex;align-items:flex-end;justify-content:center}
+.msb-sh>div{width:min(520px,100%);max-height:92dvh;overflow:auto;background:#FFF9F2;color:#5A2C26;border-radius:26px 26px 0 0;padding:22px 20px max(22px,env(safe-area-inset-bottom));font-family:"Noto Naskh Arabic",serif}
+.msb-sh h3{margin:0 0 14px;font:700 25px/1.4 "HQ Amiri","Amiri",serif;text-align:center;color:inherit}
+.msb-opt{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.msb-opt button{min-height:56px;border-radius:16px;background:#fff;border:1.5px solid rgba(90,44,38,.18);font:600 20px "Noto Naskh Arabic",serif;color:inherit;padding:4px}
+.msb-opt button.on{background:#A4502C;border-color:#A4502C;color:#fff}
+.msb-own{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:18px;font-weight:600}
+.msb-own input{flex:1;min-width:0;height:54px;border-radius:16px;border:1.5px solid rgba(90,44,38,.18);background:#fff;font:600 21px "Noto Naskh Arabic",serif;color:#5A2C26;text-align:center}
+.msb-own input::placeholder{color:#A98C80;font-weight:400;font-size:17px}
+.msb-sw{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;margin-top:14px;padding:0 4px;background:none;font:600 18px "Noto Naskh Arabic",serif;color:inherit;border-top:1px solid rgba(90,44,38,.12)}
+.msb-sw i{flex:none;width:52px;height:31px;border-radius:16px;background:#D8C6BA;position:relative;transition:background .2s}
+.msb-sw i::after{content:"";position:absolute;top:3px;right:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:transform .2s}
+.msb-sw[aria-checked=true] i{background:#A4502C}.msb-sw[aria-checked=true] i::after{transform:translateX(-21px)}
+.msb-ok{display:block;width:100%;min-height:54px;margin-top:12px;border-radius:18px;background:#5A2C26;color:#fff;font:700 19px "Noto Naskh Arabic",serif}
+@media (max-height:620px){.msb-top{margin-top:0}.msb-st{font-size:14.5px}.msb-of{min-height:40px;margin-top:2px}}
+@media (prefers-reduced-motion:reduce){.msb-sw i,.msb-sw i::after{transition:none}}
+
