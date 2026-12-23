@@ -2831,7 +2831,7 @@ const st=()=>{const a=document.getElementById('app');if(a)mo.observe(a,{childLis
 const strands=()=>{let base='',gl='';const T=[[-1,172,300,640],[-1,184,360,760],[-1,193,250,520],[-1,178,430,844],[1,174,320,700],[1,185,280,560],[1,193,390,790],[1,179,450,844]];
  T.forEach(([s,w,m,e],i)=>{const x=195,y=148,d=`M${x} ${y}C${x+s*w*.42} ${y+6+i%4*11} ${x+s*w*(.86+i%3*.06)} ${y+34+i%4*20} ${x+s*w} ${m}S${x+s*(w-7+i%3*7)} ${e-90} ${x+s*(w+3)} ${e}`;
   base+=`<path d="${d}"/>`;gl+=`<path pathLength="100" style="--i:${i}" d="${d}"/>`});
- return `<svg class="wst2" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="mgF" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="800"><stop offset="0" stop-color="#FFD9BC" stop-opacity=".62"/><stop offset=".45" stop-color="#F3B08F" stop-opacity=".22"/><stop offset="1" stop-color="#F3B08F" stop-opacity="0"/></linearGradient></defs><g class="b">${base}</g><g class="g">${gl}</g></svg>`};
+ return `<svg class="wst2" viewBox="0 148 390 696" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mgF" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="800"><stop offset="0" stop-color="#FFD9BC" stop-opacity=".62"/><stop offset=".45" stop-color="#F3B08F" stop-opacity=".22"/><stop offset="1" stop-color="#F3B08F" stop-opacity="0"/></linearGradient></defs><g class="b">${base}</g><g class="g">${gl}</g></svg>`};
 let io=null;
 const _r=run;run=function(){if(io){io.disconnect();io=null}const r=_r.apply(this,arguments);
  if(D.dataset.wd==='b13'){const f=document.getElementById('feed');if(!f)return r;

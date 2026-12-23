@@ -1,11 +1,12 @@
 /* «المُضغة»: خيوط الضوء */
-.wst2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* أعلى الخيوط عند مركز النور تمامًا (148px، و112px في الشاشات القصيرة) على أيّ مقاس */
+.wst2{position:absolute;left:0;top:148px;width:100%;height:calc(100% - 148px);pointer-events:none;overflow:visible}
 .wst2 path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .wst2 .b path{stroke:url(#mgF);stroke-width:.9}
 .wst2 .g path{stroke:#FFE9D6;stroke-width:1.5;stroke-dasharray:7 193;stroke-dashoffset:7;opacity:0;filter:drop-shadow(0 0 3px #FFC9A3)}
-html[data-wd=b13] #feed .sl:is([data-t=tale],[data-t=chat],[data-t=sum],[data-t=build],[data-t=order]) .wst2{transform:translateY(148px) scaleY(-1);transform-origin:50% 50%;opacity:.7}
+html[data-wd=b13] #feed .sl:is([data-t=tale],[data-t=chat],[data-t=sum],[data-t=build],[data-t=order]) .wst2{transform:scaleY(-1);opacity:.7}
 html[data-wd=b13] #feed .sl:is([data-t=game],[data-t=num]) .wst2{opacity:.75}
-@media (max-height:720px){.wst2{top:-36px}}
+@media (max-height:720px){.wst2{top:112px;height:calc(100% - 112px)}}
 @media (prefers-reduced-motion:no-preference){
 html[data-mg] .sl.mgo .wst2 .g path{animation:mgrun 6.5s calc(var(--i)*.83s + .5s) cubic-bezier(.4,.1,.5,1) infinite}
 html[data-mg] .sl.mgo .wst2 :is(.b,.g){animation:mgsway 9s ease-in-out infinite alternate}
