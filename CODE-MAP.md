@@ -158,13 +158,12 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/139-b1-center.css` | 3 | b1 «كأنّك معه ﷺ» centered text, smaller decoration, bigger text on normal phones |
 | `css/140-b2-looks.css` | 9 | b2 «حقيبةٌ ثقيلة» honey look (Tpl-24): ticket «عملٌ خفيف ← أجرٌ ثقيل», list cards; alt looks gold/terra via localStorage hq-pzv |
 | `js/feat/141-b2-looks.js` | 1 | b2 «حقيبةٌ ثقيلة» honey look (Tpl-24): ticket «عملٌ خفيف ← أجرٌ ثقيل», list cards; alt looks gold/terra via localStorage hq-pzv |
-| `css/142-last-wow.css` | 16 | «المحطّة الأخيرة» night scene hub (portals: animated hourglass + glowing garden gate) and b3 «اقتربت الساعة» night/sand cards with progress hourglass |
-| `js/feat/143-last-wow.js` | 3 | «المحطّة الأخيرة» night scene hub (portals: animated hourglass + glowing garden gate) and b3 «اقتربت الساعة» night/sand cards with progress hourglass |
+| `css/142-last-wow.css` | 0 | «المحطّة الأخيرة» night scene hub (portals: animated hourglass + glowing garden gate) and b3 «اقتربت الساعة» night/sand cards with progress hourglass |
 | `css/146-saa-map.css` | 24 | b14 «إلّا ما سعى» map look «خريطة السعي»: bag page = stations on one route over contour lines; inside: contour ground, route across the top that advances with the cards, ink opening cards |
 | `js/feat/147-saa-map.js` | 5 | b14 «إلّا ما سعى» map look «خريطة السعي»: bag page = stations on one route over contour lines; inside: contour ground, route across the top that advances with the cards, ink opening cards |
 | `js/data/152-tashkeel.js` | 15 | vowel-marks rule: hqTashkeel(bag,{hd,bw,keep}) = full marks on verses/hadiths only, 1-2 on easily misread words, none elsewhere (shadda kept); b14 texts here |
-| `css/148-worlds.css` | 30 | a world of its own inside each remaining bag (cards only, bag lists stay the same): b13 growing light, b9 verse first with a colour per verse, b6 sky of the day per title, b4 mushaf frame, b11 voice wave, b12 land per story, b10 courtyard; html[data-wd][data-wt] |
-| `js/feat/149-worlds.js` | 4 | a world of its own inside each remaining bag (cards only, bag lists stay the same): b13 growing light, b9 verse first with a colour per verse, b6 sky of the day per title, b4 mushaf frame, b11 voice wave, b12 land per story, b10 courtyard; html[data-wd][data-wt] |
+| `css/148-worlds.css` | 31 | a world of its own inside each remaining bag (cards only, bag lists stay the same): b13 growing light, b9 verse first with a colour per verse, b6 sky of the day per title, b4 mushaf frame, b11 voice wave, b12 land per story, b10 courtyard; html[data-wd][data-wt] |
+| `js/feat/149-worlds.js` | 5 | a world of its own inside each remaining bag (cards only, bag lists stay the same): b13 growing light, b9 verse first with a colour per verse, b6 sky of the day per title, b4 mushaf frame, b11 voice wave, b12 land per story, b10 courtyard; html[data-wd][data-wt] |
 | `css/150-mudgha-motion.css` | 1 | b13 «المُضغة»: thin light strands with a slow passing glint; still with reduced motion |
 | `js/feat/151-mudgha-motion.js` | 1 | b13 «المُضغة»: thin light strands with a slow passing glint; still with reduced motion |
 | `js/data/152-mudgha-tashkeel.js` | 7 | b13 vowel marks: full on verses and hadiths only, 1-2 marks on easily misread words, none elsewhere (shadda kept) |
@@ -181,7 +180,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - **bs**: `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `067-seerah-bag.js`, `071-hqnav.js`, `073-nabi-merge.js`, `133-learn-fresh.js`
 - **b1**: `016-bags-b1.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `067-seerah-bag.js`, `073-nabi-merge.js`, `132-b1-design.js`, `133-learn-fresh.js`, `138-b1-read.js`
 - **b2**: `017-b2-prizes.js`, `026-state.js`, `043-events.js`, `044-fixes-1.js`, `046-fixes-2.js`, `096-bag-order.js`, `133-learn-fresh.js`, `141-b2-looks.js`, `157-rest-extra.js`
-- **b3**: `018-b3-iqtarabat.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `075-last-merge.js`, `133-learn-fresh.js`, `143-last-wow.js`
+- **b3**: `018-b3-iqtarabat.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `075-last-merge.js`, `133-learn-fresh.js`
 - **b4**: `019-b4-114.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `074-sura-merge.js`, `133-learn-fresh.js`, `158-rest.js`
 - **b5**: `020-b5-fainni-qarib.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `096-bag-order.js`, `112-du-lav.js`, `116-du-flow.js`, `129-du-yad.js`, `133-learn-fresh.js`, `157-rest-extra.js`
 - **b6**: `022-b6-sunna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `073-nabi-merge.js`, `133-learn-fresh.js`, `152-tashkeel.js`, `157-rest-extra.js`, `158-rest.js`
@@ -201,11 +200,11 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 
 Other functions: grep `function NAME` in js/core.
 
-- `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`, `132-b1-design.js`, `141-b2-looks.js`, `143-last-wow.js`, `147-saa-map.js`, `149-worlds.js`, `154-bd-book.js`, `156-rihlat-pass.js`
+- `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`, `132-b1-design.js`, `141-b2-looks.js`, `147-saa-map.js`, `149-worlds.js`, `154-bd-book.js`, `156-rihlat-pass.js`
 - `duaHTML`: `039-levels-cards.js` → `104-dua-tash.js`, `112-du-lav.js`, `129-du-yad.js`
 - `end`: `042-flow.js` → `062-rewards.js`, `107-zk-theme.js`, `116-du-flow.js`, `147-saa-map.js`
 - `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `138-b1-read.js`, `140-zk-align.js`
-- `home`: `027-home-bag.js` → `049-hifz.js`, `062-rewards.js`, `070-theme-ui.js`, `087-salat.js`, `089-lib-link.js`, `141-b2-looks.js`, `143-last-wow.js`, `147-saa-map.js`, `149-worlds.js`
+- `home`: `027-home-bag.js` → `049-hifz.js`, `062-rewards.js`, `070-theme-ui.js`, `087-salat.js`, `089-lib-link.js`, `141-b2-looks.js`, `147-saa-map.js`, `149-worlds.js`
 - `learn`: `026-state.js` → `062-rewards.js`, `133-learn-fresh.js`
 - `musHTML`: `039-levels-cards.js` → `118-sura-read.js`
 - `prize`: `047-prizes-2.js` → `141-b2-looks.js`
@@ -215,7 +214,7 @@ Other functions: grep `function NAME` in js/core.
 - `pzlShell`: `034-puzzles.js` → `149-worlds.js`
 - `road`: `040-road-sunan-about.js` → `062-rewards.js`
 - `roadAt`: `040-road-sunan-about.js` → `062-rewards.js`
-- `run`: `042-flow.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`, `118-sura-read.js`, `132-b1-design.js`, `141-b2-looks.js`, `143-last-wow.js`, `147-saa-map.js`, `149-worlds.js`, `151-mudgha-motion.js`, `156-rihlat-pass.js`
+- `run`: `042-flow.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`, `118-sura-read.js`, `132-b1-design.js`, `141-b2-looks.js`, `147-saa-map.js`, `149-worlds.js`, `151-mudgha-motion.js`, `156-rihlat-pass.js`
 - `slideHTML`: `030-cards.js` → `107-zk-theme.js`
 - `sunList`: `040-road-sunan-about.js` → `105-sl-tash.js`
 - `taleHTML`: `039-levels-cards.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `114-b8-garden.js`

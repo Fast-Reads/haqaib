@@ -1260,118 +1260,9 @@ html[data-bk=b2] #ov .bgx::before,html[data-bk=b2] #ov .bgx::after,html[data-bk=
 @media (max-height:720px){html[data-bk=b2] #ov .tbb{width:150px!important;height:150px!important}html[data-bk=b2] #ov .b2t{padding:14px 14px 12px}html[data-bk=b2] #ov .b2t .dd{font-size:20px!important}}
 
 /* ==== css/142-last-wow.css ==== */
-/* «المحطّة الأخيرة»: ليلٌ ونجوم، ساعةٌ رمليّة تجري، وبابُ جنّةٍ يشعّ. الكلام بخطّ «بين الدفّتين» وبالوسط. */
+/* «المحطّة الأخيرة»: الصفحة وقائمتا البابين بشكل باقي الحقائب؛ عالم «اقتربت الساعة» في 148-worlds.css وعالم «الجنّة» في 113-b8-garden.css.
+   هنا فقط ما يُبقي الخطوط مستقيمة. */
 @font-face{font-family:'HQ Ruqaa';font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/arefruqaa/v26/WwkYxPW1E165rajQKDulKDwNQNAY2e_7.woff2) format('woff2')}
-:root{--lw-n1:#070B1E;--lw-n2:#141A44;--lw-n3:#2E2459;--lw-am:#F2B84B;--lw-am2:#FFD98A;--lw-cr:#F4EBD9;--lw-gr:#8EE3B5;--lw-gl:#E9C46A}
-/* ساعة رمليّة متحرّكة */
-.hg{overflow:visible}.hg .hg-f{fill:none;stroke:var(--lw-am);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.hg .hs-t,.hg .hs-b{fill:var(--lw-am2)}.hg .hs-s{stroke:var(--lw-am2);stroke-width:1.6;stroke-dasharray:2 3}
-.hg.big .hs-t,.hg.sm .hs-t{transform-box:fill-box;transform-origin:50% 100%;animation:lwT 7s linear infinite}
-.hg.big .hs-b,.hg.sm .hs-b{transform-box:fill-box;transform-origin:50% 100%;animation:lwB 7s linear infinite}
-.hg.big .hs-s,.hg.sm .hs-s{animation:lwS .6s linear infinite}
-@keyframes lwT{0%{transform:scaleY(1)}92%,100%{transform:scaleY(0)}}
-@keyframes lwB{0%{transform:scaleY(0)}92%,100%{transform:scaleY(1)}}
-@keyframes lwS{to{stroke-dashoffset:-5}}
-@media (prefers-reduced-motion:reduce){.hg *,.lwst i,.gate *,.lwmoon{animation:none!important}}
-/* ===== صفحة المحطّة ===== */
-html[data-lw] body{background:var(--lw-n1)!important}
-html[data-lw] body::before,html[data-lw] body::after{display:none!important}
-html[data-lw] #app>section.scr.open.nbs.lbs{position:relative;min-height:100dvh;overflow:hidden;background:linear-gradient(180deg,var(--lw-n1) 0%,var(--lw-n2) 45%,var(--lw-n3) 80%,#4A2E55 100%)!important;color:var(--lw-cr);text-align:center;isolation:isolate}
-html[data-lw] .lwsky{position:absolute;inset:0;z-index:-1;pointer-events:none}
-html[data-lw] .lwst i{position:absolute;border-radius:50%;background:#fff;opacity:.2;animation:lwTw 3.6s ease-in-out infinite}
-@keyframes lwTw{50%{opacity:.95;transform:scale(1.3)}}
-html[data-lw] .lwmoon{position:absolute;top:70px;left:26px;width:58px;height:58px;border-radius:50%;box-shadow:-12px 8px 0 0 var(--lw-am2);transform:rotate(-20deg);filter:drop-shadow(0 0 14px rgba(255,217,138,.55));animation:lwMo 9s ease-in-out infinite}
-@keyframes lwMo{50%{transform:rotate(-14deg) translateY(4px)}}
-html[data-lw] .lwdune{position:absolute;left:-10%;right:-10%;bottom:-40px;height:160px;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 0%,rgba(242,184,75,.22),transparent 70%)}
-html[data-lw] #app>section.scr.open.nbs.lbs .bar .x,html[data-lw] #app>section.scr.open.nbs.lbs .bar .hqq{background:rgba(255,255,255,.1)!important;color:var(--lw-cr)!important;border:1px solid rgba(255,255,255,.18)!important}
-html[data-lw] #app>section.scr.open.nbs.lbs .hic{display:none!important}
-html[data-lw] #app>section.scr.open.nbs.lbs .bn{font:700 clamp(44px,13vw,58px)/1.25 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--lw-am2)!important;text-align:center;margin:26px 0 4px!important;text-shadow:0 0 26px rgba(242,184,75,.45)}
-html[data-lw] #app>section.scr.open.nbs.lbs .sub{font:500 18px/1.7 "Noto Naskh Arabic",serif!important;color:rgba(244,235,217,.85)!important;text-align:center}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbc{position:relative;display:flex!important;flex-direction:column;gap:46px;align-items:center;margin:34px 0 20px!important;padding:0!important}
-html[data-lw] #app>section.scr.open.nbs.lbs .lwroad{position:absolute;top:60px;bottom:60px;left:50%;width:4px;margin-left:-2px;background:repeating-linear-gradient(180deg,rgba(255,217,138,.75) 0 10px,transparent 10px 22px);border-radius:4px;z-index:-1;animation:lwRd 1.6s linear infinite}
-@keyframes lwRd{to{background-position:0 22px}}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd{all:unset;box-sizing:border-box;display:flex!important;flex-direction:column;align-items:center;gap:10px;width:min(320px,86vw);cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd .ni{width:148px!important;height:148px!important;border-radius:50%!important;display:grid!important;place-items:center;position:relative;background:radial-gradient(circle at 50% 42%,rgba(255,217,138,.28),rgba(20,26,68,.9) 66%)!important;border:2px solid rgba(255,217,138,.55)!important;box-shadow:0 0 0 8px rgba(255,217,138,.07),0 0 44px rgba(242,184,75,.45)!important;transition:transform .35s}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd .ni::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(255,217,138,.45);animation:lwRot 26s linear infinite}
-@keyframes lwRot{to{transform:rotate(360deg)}}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd:nth-of-type(2) .ni,html[data-lw] #app>section.scr.open.nbs.lbs .nbd:last-child .ni{background:radial-gradient(circle at 50% 46%,rgba(142,227,181,.38),rgba(20,40,40,.92) 66%)!important;border-color:rgba(142,227,181,.6)!important;box-shadow:0 0 0 8px rgba(142,227,181,.08),0 0 54px rgba(142,227,181,.5)!important}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd:last-child .ni::after{border-color:rgba(142,227,181,.5)}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd:active .ni{transform:scale(.94)}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd .ni svg{width:84px!important;height:84px!important}
-html[data-lw] .gate .g-f{fill:none;stroke:var(--lw-gl);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-html[data-lw] .gate .g-glow{fill:rgba(142,227,181,.55);animation:lwGl 3s ease-in-out infinite}
-html[data-lw] .gate .g-l{fill:var(--lw-gr)}
-@keyframes lwGl{50%{fill:rgba(233,255,240,.9)}}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd .nt{display:flex!important;flex-direction:column;align-items:center;gap:4px;background:rgba(8,12,34,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:12px 16px;width:100%}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd .nt b{font:700 30px/1.35 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--lw-am2)!important}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd:last-child .nt b{color:var(--lw-gr)!important}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd .nt span{font:500 16px/1.6 "Noto Naskh Arabic",serif!important;color:rgba(244,235,217,.9)!important}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd .nt small{font:700 12.5px/1 'HQ Tajawal','Tajawal',sans-serif!important;color:var(--lw-n1)!important;background:var(--lw-am);border-radius:99px;padding:6px 12px;margin-top:4px}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd:last-child .nt small{background:var(--lw-gr)}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd>i{display:none!important}
-html[data-lw] #app>section.scr.open.nbs.lbs :is(p,small,.hint):not(.sub){color:rgba(244,235,217,.75)!important}
-/* ===== بطاقات «اقتربت الساعة» ===== */
-html[data-bk=b3] body,html[data-bk=b3] #feed{background:var(--lw-n1)!important}
-html[data-bk=b3] body::before,html[data-bk=b3] body::after{display:none!important}
-html[data-bk=b3] #feed .sl,html[data-bk=b3] #feed .sl .bgx{background:radial-gradient(1.4px 1.4px at 12% 18%,rgba(255,255,255,.7),transparent),radial-gradient(1.2px 1.2px at 78% 12%,rgba(255,255,255,.6),transparent),radial-gradient(1.6px 1.6px at 60% 34%,rgba(255,255,255,.5),transparent),radial-gradient(1.2px 1.2px at 24% 62%,rgba(255,255,255,.45),transparent),radial-gradient(1.4px 1.4px at 88% 70%,rgba(255,255,255,.5),transparent),radial-gradient(120% 60% at 50% 110%,rgba(242,184,75,.22),transparent 60%),linear-gradient(180deg,var(--lw-n1),var(--lw-n2) 60%,var(--lw-n3))!important}
-html[data-bk=b3] #feed .sl .bgx::before,html[data-bk=b3] #feed .sl .bgx::after,html[data-bk=b3] #feed .sl::before,html[data-bk=b3] #feed .sl::after{display:none!important}
-html[data-bk=b3] #feed .sl .in{color:var(--lw-cr)!important;text-align:center!important;overflow-y:auto!important;zoom:1!important}
-html[data-bk=b3] #app>.top .ttl,html[data-bk=b3] .top .ttl{font:700 24px/1.3 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--lw-am2)!important}
-html[data-bk=b3] .top .x{background:rgba(255,255,255,.1)!important;color:var(--lw-cr)!important;border:1px solid rgba(255,255,255,.18)!important}
-html[data-bk=b3] #feed .sl .kind{background:transparent!important;color:var(--lw-am2)!important;border:1px solid rgba(255,217,138,.55)!important;font:700 13px/1 'HQ Tajawal','Tajawal',sans-serif!important;padding:7px 14px!important;border-radius:99px!important;margin-inline:auto!important}
-html[data-bk=b3] #feed .sl .rsc{background:radial-gradient(circle at 50% 45%,rgba(255,217,138,.22),rgba(20,26,68,.6) 68%)!important;border:1.5px solid rgba(255,217,138,.45)!important;border-radius:50%!important;width:92px!important;height:92px!important;min-height:0!important;margin:0 auto 12px!important;display:grid!important;place-items:center;box-shadow:0 0 36px rgba(242,184,75,.35)!important}
-html[data-bk=b3] #feed .sl .rsc .hg{width:56px;height:56px}
-html[data-bk=b3] #feed .sl :is(.lines .ln,.rv p,.rv,.tlp,.stx p){font-family:"Noto Naskh Arabic",serif!important;font-weight:500!important;color:var(--lw-cr)!important;text-align:center!important;line-height:1.85!important}
-html[data-bk=b3] #feed .sl .lines .ln{font-size:22px!important}
-html[data-bk=b3] #feed .sl .lines .ln:first-child{font:700 27px/1.5 "Scheherazade New","Noto Naskh Arabic",serif!important;color:#fff!important}
-html[data-bk=b3] #feed .sl .lines .ln.sm{font-size:18px!important;color:var(--lw-am2)!important}
-html[data-bk=b3] #feed .sl :is(.qt,.lines .ln.qt){font-family:'Amiri',serif!important;font-size:24px!important;line-height:2!important;color:var(--lw-am2)!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,217,138,.35)!important;border-radius:20px!important;padding:16px!important;margin:12px 0!important;box-shadow:0 0 30px rgba(242,184,75,.12) inset}
-html[data-bk=b3] #feed .sl :is(.qt small,small){color:rgba(244,235,217,.7)!important}
-html[data-bk=b3] #feed .sl .gq{font:700 27px/1.55 "Scheherazade New","Noto Naskh Arabic",serif!important;color:#fff!important;text-align:center!important}
-html[data-bk=b3] #feed .sl .op{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,217,138,.35)!important;color:var(--lw-cr)!important;font:600 18px/1.5 "Noto Naskh Arabic",serif!important;border-radius:18px!important;box-shadow:none!important;backdrop-filter:blur(4px)}
-html[data-bk=b3] #feed .sl .op::before{background:var(--lw-am)!important;color:var(--lw-n1)!important}
-html[data-bk=b3] #feed .sl .op.ok{background:rgba(142,227,181,.22)!important;border-color:var(--lw-gr)!important}
-html[data-bk=b3] #feed .sl .op.no{background:rgba(255,120,120,.16)!important;border-color:#ff8a8a!important}
-html[data-bk=b3] #feed .sl .rv{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:18px!important;color:var(--lw-cr)!important}
-html[data-bk=b3] #feed .sl :is(.cta,button.cta){background:var(--lw-am)!important;color:var(--lw-n1)!important;border:0!important}
-html[data-bk=b3] #feed .sl .ghost{background:transparent!important;color:var(--lw-cr)!important;border:1px solid rgba(255,255,255,.3)!important}
-html[data-bk=b3] #feed .sl :is(h2,h3,.endh){color:var(--lw-am2)!important;font-family:"Scheherazade New","Noto Naskh Arabic",serif!important}
-html[data-bk=b3] #feed .swipe b{background:var(--lw-am)!important;color:var(--lw-n1)!important}
-/* الساعة الرمليّة للتقدّم */
-.lwhg{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 54px);left:50%;transform:translateX(-50%);z-index:7;width:34px;height:34px;pointer-events:none;filter:drop-shadow(0 0 8px rgba(242,184,75,.6))}
-.lwhg .hg{width:34px;height:34px}.lwhg .hs-t,.lwhg .hs-b{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s}
-.lwhg .hs-t{transform:scaleY(calc(1 - var(--p,0)))}.lwhg .hs-b{transform:scaleY(var(--p,0))}
-html:not([data-bk=b3]) .lwhg{display:none}
-/* صفحة الحقيبة: طريقُ المحطّات */
-html[data-bk=b3] #app>section.scr.open:not(.lbs){background:linear-gradient(180deg,var(--lw-n1),var(--lw-n2) 55%,var(--lw-n3))!important;color:var(--lw-cr);min-height:100dvh}
-html[data-bk=b3] #app>section.scr.open .bn{font:700 46px/1.3 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--lw-am2)!important;text-align:center;text-shadow:0 0 22px rgba(242,184,75,.4)}
-html[data-bk=b3] #app>section.scr.open .sub,html[data-bk=b3] #app>section.scr.open .lvh2{color:rgba(244,235,217,.8)!important;text-align:center}
-html[data-bk=b3] #app>section.scr.open .lvh2 b{color:var(--lw-am2)!important}
-html[data-bk=b3] #app>section.scr.open .slbar{background:rgba(255,255,255,.12)!important}html[data-bk=b3] #app>section.scr.open .slbar i{background:var(--lw-am)!important}
-html[data-bk=b3] #app>section.scr.open .hic{display:none!important}
-html[data-bk=b3] #app>section.scr.open .bar :is(.x,.hqq){background:rgba(255,255,255,.1)!important;color:var(--lw-cr)!important;border:1px solid rgba(255,255,255,.18)!important}
-html[data-bk=b3] #app>section.scr.open .ti{position:relative;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,217,138,.25)!important;border-radius:20px!important;color:var(--lw-cr)!important;box-shadow:none!important;margin-inline-start:26px!important}
-html[data-bk=b3] #app>section.scr.open .ti::before{content:"";position:absolute;right:-22px;top:-14px;bottom:-14px;width:2px;background:repeating-linear-gradient(180deg,rgba(255,217,138,.6) 0 6px,transparent 6px 12px)}
-html[data-bk=b3] #app>section.scr.open .ti h3{font:700 22px/1.4 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--lw-cr)!important}
-html[data-bk=b3] #app>section.scr.open .ti p{color:rgba(244,235,217,.65)!important}
-html[data-bk=b3] #app>section.scr.open .ti .n{background:var(--lw-am)!important;color:var(--lw-n1)!important;box-shadow:0 0 18px rgba(242,184,75,.55)}
-html[data-bk=b3] #app>section.scr.open .ti.lk{opacity:.6}
-html[data-bk=b3] #app>section.scr.open .ti.lk .n{background:rgba(255,255,255,.12)!important;color:var(--lw-cr)!important;box-shadow:none}
-html[data-lw] #app>section.scr.open.nbs.lbs::before,html[data-lw] #app>section.scr.open.nbs.lbs::after,html[data-lw] #app>section.scr.open.nbs.lbs .nbd::before,html[data-lw] #app>section.scr.open.nbs.lbs .nbd::after{display:none!important}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
-html[data-lw] .lwst{position:absolute;inset:0}
-html[data-lw] .lwmoon{top:84px;left:18px;width:40px;height:40px;box-shadow:-9px 6px 0 0 var(--lw-am2)}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd .ni{flex:0 0 auto!important;min-width:148px!important;max-width:148px!important;aspect-ratio:1!important;padding:0!important}
-@media (max-height:720px){html[data-lw] #app>section.scr.open.nbs.lbs .nbd .ni{min-width:118px!important;max-width:118px!important;height:118px!important}html[data-lw] #app>section.scr.open.nbs.lbs .nbd .ni svg{width:66px!important;height:66px!important}html[data-lw] #app>section.scr.open.nbs.lbs .nbc{gap:30px;margin-top:20px!important}html[data-lw] #app>section.scr.open.nbs.lbs .bn{margin-top:12px!important}}
-html[data-lw] #app>section.scr.open.nbs.lbs .lwsky{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;display:block!important}
-html[data-lw] #app>section.scr.open.nbs.lbs .lwst{position:absolute!important;top:0;left:0;width:100%;height:100%;display:block!important}
-html[data-lw] #app>section.scr.open.nbs.lbs .lwst i{position:absolute!important;display:block!important}
-html[data-lw] .lwmoon{top:30px;left:22px}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd .ni{z-index:1;background:radial-gradient(circle at 50% 42%,#4a4470,#141a44 66%)!important}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd:last-child .ni{background:radial-gradient(circle at 50% 46%,#2f6b58,#12282a 66%)!important}
-/* كلّ شيءٍ مستقيم: لا خطّ مائل ولا رقعة في «المحطّة الأخيرة» */
-html:is([data-lw],[data-bk=b3]) :is(#app,#feed,.top) *{font-style:normal!important}
-html:is([data-lw],[data-bk=b3]) :is(#app,#feed) :is(.op,.n,.ti,.kind,.chip,.cta,.ghost,.nbd),html:is([data-lw],[data-bk=b3]) :is(#app,#feed) :is(.op,.n,.ti,.kind)::before{transform:none!important;rotate:none!important}
 #app>section.scr.open:has([data-laststop]) :is(.ti,.ti .n,.ti .n::before){transform:none!important;rotate:none!important;font-style:normal!important}
 html[data-bk=b8] #feed :is(.op,.kind,.n,.chip,.oc,.mi),html[data-bk=b8] #feed .op::before{transform:none!important;rotate:none!important}
 html[data-bk=b8] #feed *{font-style:normal!important}
@@ -1694,6 +1585,10 @@ html[data-wd=b6] #feed .sl .in{padding-bottom:120px!important}
 html[data-wd=b6] #feed .sl .ghost{color:#17323F!important}
 html[data-wd=b6]:is([data-wt=u1],[data-wt=u7],[data-wt=u8]) #feed .sl .swipe{color:var(--wat)!important}
 @media (max-height:720px){html[data-wd=b6]{--wt0:84px}html[data-wd=b6] .wtown{height:70px}}
+
+/* ===== اقتربت الساعة: ليلٌ هادئ، ورملٌ يرتفع بطاقةً بعد بطاقة ===== */
+html[data-wd=b3]{--wb:#141B33;--wi:#F4ECDD;--wm:#B9B6C4;--wa:#EBC283;--wat:#141B33;--wl:#4A5276;--wp:#222B4B;--wop:#1C2442;--wq:#F6DCB0;--wok:#EBC283;--wokt:#141B33;--wrb:#EBC283;--wno:#E58A7A;--wnt:#F2A395;--wr:14px;--wt0:84px}
+html[data-wd=b3] .wdune{left:0;right:0;bottom:0;width:100%;height:170px}html[data-wd=b3] .wdune .d1{fill:#5A4A48}html[data-wd=b3] .wdune .d2{fill:#3A3445}
 
 /* ===== تعرّف على السور: صفحة مصحف ===== */
 html[data-wd=b4]{--wb:#F4F8FC;--wi:#14284F;--wm:#4C6087;--wa:#1F4596;--wat:#fff;--wl:#9DB2D6;--wp:#E3ECF8;--wop:#fff;--wq:#1F4596;--wr:6px;--wt0:104px;--wgd:#B98A2F}
