@@ -43,7 +43,7 @@ function nxHint(i){const a=G.t.cards[i],b=G.t.cards[i+1];if(!b)return '';
  return ''}
 function musHTML(c,i){const ti=G.t.cards.filter(x=>x.t==='mus'),k=ti.indexOf(c);
  return `<span class="kind">${ar(k+1)} / ${ar(ti.length)}</span><div class="mus" style="font-size:25px">${c.top?`<h2 class="mut">${c.top}</h2><p class="mum">${c.meta||''}</p>`:''}<h3 class="muh">${c.h}<small>${c.sub||''}</small></h3><div class="mup">${c.bas?`<p class="mub">${c.bas}</p>`:''}<p class="muv">${c.v.map(x=>`<span class="mv">${x[1]}</span> <span class="mn">﴿${x[0]}﴾</span>`).join(' ')}</p></div>${c.top?'<p class="gwh">الكلمات المنقَّط تحتها… اضغطها لمعناها</p>':''}${nxHint(i)}</div>`}
-function taleHTML(c,i){const n=c.l.reduce((s,x)=>s+(typeof x==='string'?x.length:(x.q||'').length*1.25),0),f=c.big?25:(n<230?19:n<330?17.5:n<430?16.3:15.3);
+function taleHTML(c,i){const n=c.l.reduce((s,x)=>s+(typeof x==='string'?x.length:(x.q||'').length*1.25),0),f=c.big?25:document.documentElement.dataset.wd==='b12'?20:(n<230?19:n<330?17.5:n<430?16.3:15.3);
  const ti=G.t.cards.filter(x=>x.t==='tale'),k=ti.indexOf(c);
  return `<span class="kind">${ar(k+1)} / ${ar(ti.length)}</span><div class="tale" style="font-size:${f}px"><h3 class="tlh">${c.h}</h3>${c.l.map((x,k)=>typeof x==='string'?`<p class="tlp">${x}</p>`:x.p?`<p class="tlp">${gwWrap(x.p,x.g,i,k)}</p>`:x.sm?`<p class="tlsm">${x.sm}</p>`:`<p class="tlq${x.h?' h':''}">${x.h?'«'+x.q+'»':'﴿'+x.q+'﴾'}<small>${x.s}</small></p>`).join('')}${c.l.some(x=>x&&x.g)&&k===0?'<p class="gwh">الكلمات المنقَّط تحتها… اضغطها لمعناها</p>':''}${nxHint(i)}</div>`}
 function duaHTML(c,i){const n=c.x.length,f=n<60?36:n<120?30:n<220?25:n<340?21.5:n<470?19.5:18;

@@ -23,7 +23,18 @@ function dress(id,t){const f=document.getElementById('feed');if(!f)return;const 
   if(id==='b9'&&s.dataset.i!=='end'){const inn=s.querySelector('.in'),v=inn&&inn.querySelector('.qv');if(!inn||inn.querySelector('.way'))return;const h=document.createElement('div');h.className='way';
    if(v){h.appendChild(v)}else{const nm=t.name;h.innerHTML=/^﴿/.test(nm)?`<p class="qa">${nm}</p>`:`<p>${nm}</p>`}
    inn.prepend(h)}})}
-const _r=run;run=function(t,o){const b=o&&o.bi!=null&&BAGS[o.bi],id=b&&W[b.id]&&!o.daily&&!o.rev&&!t.list?b.id:null;off();
+/* «نحن نقصُّ عليك»: القصّة الطويلة تُقسم على بطاقتين بدل تصغير الخطّ. لا تنفصل جملة تنتهي بنقطتين عن آيتها، ولا السطر الصغير عمّا قبله. */
+const bare=s=>s.replace(/<[^>]*>/g,'').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').length;
+function pages(C){const w=Math.min(innerWidth,520)-52,room=innerHeight-(innerHeight<=720?88:112)-90-150,out=[];
+ const H=x=>{const s=typeof x==='string'?x:x.p;if(s)return Math.ceil(bare(s)/(w/9.3))*36+15;if(x.sm)return 24;return Math.ceil(bare(x.q||'')/(w/10.6))*48+68};
+ C.forEach(c=>{if(c.t!=='tale'){out.push(c);return}
+  const U=[];c.l.forEach((x,k)=>{const p=c.l[k-1],ps=typeof p==='string'?p:p&&p.p;if(k&&(x.sm||(ps&&/[:：]\s*$/.test(ps))))U[U.length-1].push(x);else U.push([x])});
+  const h=u=>u.reduce((a,x)=>a+H(x),0),T=U.reduce((a,u)=>a+h(u),0),n=Math.min(U.length,Math.ceil(T/room));
+  if(n<2){out.push(c);return}
+  const P=[[]];let a=0;U.forEach((u,k)=>{const cur=P[P.length-1],left=U.length-k;if(cur.length&&P.length<n&&(a+h(u)/2>T/n*1||left<=n-P.length)){P.push([]);a=0}P[P.length-1].push(...u);a+=h(u)});
+  P.forEach(l=>out.push({...c,l}))});
+ return out}
+const _r=run;run=function(t,o){const b=o&&o.bi!=null&&BAGS[o.bi],id=b&&W[b.id]&&!o.daily&&!o.rev&&!t.list?b.id:null;if(id==='b12')t={...t,cards:pages(t.cards)};off();
  if(id){D.dataset.wd=id;D.dataset.wt=t.id||'';if(id==='b12')D.dataset.wl=LAND[t.id]||'s'}
  const r=_r.apply(this,arguments);if(id){dress(id,t);try{fitAll()}catch(e){}}return r};
 const _b=bag;bag=function(){off();return _b.apply(this,arguments)};

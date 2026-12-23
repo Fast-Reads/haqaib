@@ -228,3 +228,14 @@ html[data-wd]:where(:not([data-wd=b10])) #feed .sl .ln:first-child .qa{font-size
 html[data-wd]:where(:not([data-wd=b10])) #feed .sl .qa .gw,html[data-wd] #feed .sl .cm .qa,html[data-wd] #feed .sl .cm .qa *{font-family:"Amiri Quran","Amiri",serif!important}
 /* شاشات قصيرة: شمسٌ أصغر كي لا تلمس عنوان البطاقة */
 @media (max-height:680px){html[data-wd=b6] .wsun{transform:scale(.56);margin-top:-37px}}
+/* «نحن نقصُّ عليك»: خطّ القراءة أكبر */
+html[data-wd=b12] #feed .sl .tale{gap:.55em}
+html[data-wd=b12] #feed .sl .tale .tlh{font-size:28px!important}
+html[data-wd=b12] #feed .sl .gate .tlp{font-size:19px!important}
+html[data-wd=b12] #feed .sl .sum li{font-size:18px!important;line-height:1.55!important}
+html[data-wd=b12] #feed .sl .sum small{font-size:14px!important}
+html[data-wd=b12] #feed .sl .gwh{font-size:14px!important}
+html[data-wd=b12] #feed .sl .sum{gap:8px}
+@media (max-height:850px){html[data-wd=b12] #feed .sl .sum li{font-size:17.5px!important;line-height:1.5!important}}
+@media (max-height:720px){html[data-wd=b12] #feed .sl .sumt{display:none!important}html[data-wd=b12] #feed .sl .sum{gap:5px}html[data-wd=b12] #feed .sl .sum li{font-size:15.5px!important;line-height:1.45!important}html[data-wd=b12] #feed .sl .sum small{font-size:12px!important;display:inline!important;margin-inline-start:6px}}
+#app>section:has(.ti.lvt) .ti h3{font-size:23px!important}#app>section:has(.ti.lvt) .ti p{font-size:15px!important}#app>section:has(.ti.lvt) :is(.lvh2,.sub){font-size:16px!important}
