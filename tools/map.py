@@ -5,6 +5,7 @@ Descriptions live in DESC below; a new file without a description gets '?' — a
 import re, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESC = {
+ 'masbaha':'prayer beads inside «طمأنينة»: tap moves one bead, count above, chosen target, saved in S.msb','masbaha-css':'styles of the prayer beads page',
  'learn-fresh':'«ماذا في الحقائب؟» in home order with grouped bags and their doors, updated texts, hides زاد اليوم when off','learn-fresh-css':'styles for grouped rows in «ماذا في الحقائب؟»',
  'tokens':'colour tokens (--k-*) used everywhere','theme-engine':'app colours chosen by the user (palettes, derived colours); runs first',
  'hqbg':'optional page backgrounds (patterns)','main-base':'base CSS variables, body, fonts','main-home-bag':'home screen + bag page',

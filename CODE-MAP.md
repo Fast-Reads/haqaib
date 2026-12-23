@@ -174,6 +174,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/157-rest.css` | 16 | «استراحة المسافر» (b10): five games belt/word/tags/lamp/line; content is collected from all BAGS at play time (POOLS), so new bags join by themselves; locked b17 stays out until opened; replaces pzlHome |
 | `js/data/157-rest-extra.js` | 1 | DATA «استراحة المسافر»: optional hand-written extras for the five games (REST_EXTRA); rest:0 on a card/title/bag keeps it out |
 | `js/feat/158-rest.js` | 23 | «استراحة المسافر» (b10): five games belt/word/tags/lamp/line; content is collected from all BAGS at play time (POOLS), so new bags join by themselves; locked b17 stays out until opened; replaces pzlHome |
+| `css/159-masbaha.css` | 4 | styles of the prayer beads page |
+| `js/feat/160-masbaha.js` | 9 | prayer beads inside «طمأنينة»: tap moves one bead, count above, chosen target, saved in S.msb |
 
 ## Bags (files that mention each bag id)
 
@@ -184,7 +186,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - **b4**: `019-b4-114.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `074-sura-merge.js`, `133-learn-fresh.js`, `152-tashkeel.js`, `158-rest.js`
 - **b5**: `020-b5-fainni-qarib.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `096-bag-order.js`, `112-du-lav.js`, `116-du-flow.js`, `129-du-yad.js`, `133-learn-fresh.js`, `157-rest-extra.js`
 - **b6**: `022-b6-sunna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `073-nabi-merge.js`, `133-learn-fresh.js`, `152-tashkeel.js`, `157-rest-extra.js`, `158-rest.js`
-- **b7**: `023-b7-tamaneena.js`, `026-state.js`, `034-puzzles.js`, `044-fixes-1.js`, `045-b7-nawm-ruqya.js`, `062-rewards.js`, `071-hqnav.js`, `096-bag-order.js`, `101-zk-show.js`, `108-zk-split.js`, `119-hifz-b7.js`, `125-zk-order.js`, `133-learn-fresh.js`
+- **b7**: `023-b7-tamaneena.js`, `026-state.js`, `034-puzzles.js`, `044-fixes-1.js`, `045-b7-nawm-ruqya.js`, `062-rewards.js`, `071-hqnav.js`, `096-bag-order.js`, `101-zk-show.js`, `108-zk-split.js`, `119-hifz-b7.js`, `125-zk-order.js`, `133-learn-fresh.js`, `160-masbaha.js`
 - **b8**: `024-b8-jannah.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `075-last-merge.js`, `114-b8-garden.js`, `133-learn-fresh.js`, `152-tashkeel.js`
 - **b9**: `025-b9-qif-huna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `152-tashkeel.js`, `149-worlds.js`
 - **b10**: `026-state.js`, `032-b10-puzzle.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `149-worlds.js`, `158-rest.js`
