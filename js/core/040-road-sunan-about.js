@@ -14,15 +14,15 @@ function roadN(){const L=roadList();let n=0;for(let k=0;k<L.length;k++)if(rdOk(k
 function road(){stop();ROAD=null;const L=roadList(),at=roadAt(),off=[6,23,40,23];
  app.innerHTML=`<section class="scr open pop rdp"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="pzt">طريق المسافر</span><span class="pzm">${ar(roadN())} من ${ar(L.length)}</span></div>
  <p class="pzh">محطّاتٌ قصيرة من كلّ الحقائب، واحدةً بعد واحدة. ${at>=L.length?'<b>أتممتَ الطريق كلّه… ما شاء الله.</b>':'محطّتك الآن مضيئة.'}</p><p class="rdex">وفي آخر الطريق امتحانٌ ختامي في ١ آذار ٢٠٢٧ إن شاء الله.</p>
- <div class="rd" id="rd"><svg id="rdl"></svg>${L.map((s,k)=>{const st=rdOk(k)?'dn':k===at?'cu':'lk';return `<div class="rdr" style="margin-inline-start:${off[k%4]}%"><button class="rdn ${st}${s.k==='p'?' pz':''}" data-rdgo="${k}" style="--c:${s.c}">${st==='dn'?'✓':s.k==='p'?s.e:ar(k+1)}</button><span class="rdt"><b>${s.n}</b><small>${s.bag}</small></span></div>`}).join('')}</div><p class="rdexe">وفي آخر الطريق: الامتحان الختامي<br><small>١ آذار ٢٠٢٧ إن شاء الله</small></p></section>`;
+ <div class="rd" id="rd"><svg id="rdl"></svg>${L.map((s,k)=>{const st=rdOk(k)?'dn':k===at?'cu':'op';return `<div class="rdr" style="margin-inline-start:${off[k%4]}%"><button class="rdn ${st}${s.k==='p'?' pz':''}" data-rdgo="${k}" style="--c:${s.c}">${st==='dn'?'✓':s.k==='p'?s.e:ar(k+1)}</button><span class="rdt"><b>${s.n}</b><small>${s.bag}</small></span></div>`}).join('')}</div><p class="rdexe">وفي آخر الطريق: الامتحان الختامي<br><small>١ آذار ٢٠٢٧ إن شاء الله</small></p></section>`;
  requestAnimationFrame(()=>{roadLines();const cu=document.querySelector('.rdn.cu');if(cu)cu.scrollIntoView({block:'center'})})}
 function roadLines(){const g=document.getElementById('rd'),sv=document.getElementById('rdl');if(!g)return;const R=g.getBoundingClientRect(),ns=[...g.querySelectorAll('.rdn')].map(n=>{const b=n.getBoundingClientRect();return[b.left+b.width/2-R.left,b.top+b.height/2-R.top]});
  const at=roadAt(),seg=(a,b)=>{let d=`M${ns[a][0]} ${ns[a][1]}`;for(let k=a+1;k<=b;k++){const p=ns[k-1],q=ns[k],my=(p[1]+q[1])/2;d+=` C${p[0]} ${my} ${q[0]} ${my} ${q[0]} ${q[1]}`}return d};
  sv.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);sv.style.height=R.height+'px';
  sv.innerHTML=`<path class="all" d="${seg(0,ns.length-1)}"/>${at>0?`<path class="dn" d="${seg(0,Math.min(at,ns.length-1))}"/>`:''}`}
-function roadGo(k){const L=roadList(),at=roadAt();if(k>at&&!rdOk(k)){toast('أكمل المحطّة المضيئة أوّلًا');return}const s=L[k];ROAD=k;if(s.k==='p'){pzlOpen(s.bi,s.pk);ROAD=k}else play(s.bi,s.ti)}
+function roadGo(k){const L=roadList(),at=roadAt();if(false&&k>at&&!rdOk(k)){toast('أكمل المحطّة المضيئة أوّلًا');return}const s=L[k];ROAD=k;if(s.k==='p'){pzlOpen(s.bi,s.pk);ROAD=k}else play(s.bi,s.ti)}
 function roadDone(){if(ROAD==null)return false;S.rdx=S.rdx||{};S.rdx[ROAD]=1;if(ROAD===(S.rd||0))S.rd=ROAD+1;save();return true}
-function roadBtns(){const L=roadList(),nx=ROAD+1<L.length&&(ROAD+1<=roadAt()||rdOk(ROAD+1))?L[ROAD+1]:null;
+function roadBtns(){const L=roadList(),nx=ROAD+1<L.length?L[ROAD+1]:null;
  return `<div class="rdend"><em>محطّة ${ar(ROAD+1)} من ${ar(L.length)}</em>${nx?`<button class="cta" data-rdgo="${ROAD+1}">المحطّة التالية: ${nx.n} ←</button>`:''}<button class="ghost" data-road>خريطة الطريق</button></div>`}
 addEventListener('resize',roadLines);
 

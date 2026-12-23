@@ -3,8 +3,8 @@ const LVB=['b13','b14','b12','b3','b8','b11'];BAGS.forEach(b=>{if(LVB.includes(b
 const nLv=t=>t.cards.filter(c=>isQ(c)||c.t==='sort'||c.t==='num').length;
 const lvSt=(sc,n)=>!n?3:sc>=n?3:n<=1?1:sc/n>=.7?2:sc/n>=.5?1:0;
 function lvStars(t){/*LVONE*/const v=(S.lvd||{})[t.id];if(v!=null)return v<1&&nLv(t)<=1?1:v;const r=dupId(t.id)?null:S[t.id];return r&&r.last?lvSt(r.best||0,nLv(t)):-1}
-function lvLocked(bi,ti){const b=BAGS[bi];return !!(b&&b.lv&&ROAD==null&&ti>0&&lvStars(b.titles[ti-1])<1)}
-function lvList(i){const b=BAGS[i],T=b.titles,ss=T.map(lvStars),open=T.map((_,j)=>j===0||ss[j-1]>=1),cur=open.findIndex((o,j)=>o&&ss[j]<1),done=ss.filter(s=>s>=1).length;
+/*NOLOCK: كلّ الأبواب مفتوحة (طلب إسماعيل ١٢-٢٣)*/function lvLocked(bi,ti){return false}
+function lvList(i){const b=BAGS[i],T=b.titles,ss=T.map(lvStars),open=T.map(()=>true),cur=open.findIndex((o,j)=>o&&ss[j]<1),done=ss.filter(s=>s>=1).length;
  return `<div class="lvh2"><b>${ar(done)}</b> من ${ar(T.length)} مستويات اجتزتَها<div class="slbar"><i style="width:${done/T.length*100}%"></i></div></div>`+T.map((t,j)=>{const s=ss[j],op=open[j];
   return `<button class="ti lvt${op?'':' lk'}${j===cur?' cu':''}" data-play="${i}.${j}"><span class="n">${op?(s>=1?'✓':ar(j+1)):'<svg class="lki" viewBox="0 0 24 24" aria-label="مقفل"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</span><span><h3>${t.name}</h3><p>${op?(s>=0?(nLv(t)?`<span class="stars">${ar(Math.min((S[tkey(b,t)]||{}).best||0,nLv(t)))} من ${ar(nLv(t))}</span>`:'تمّ'):(j===cur?'ابدأ من هنا':'')):'يُفتح بعد «'+T[j-1].name+'»'}</p></span></button>`}).join('')}
 function treeHTML(){const n=(x,c)=>`<span class="trn${c?' '+c:''}">${x}</span>`,l=x=>`<span class="trl">${x}</span>`;
