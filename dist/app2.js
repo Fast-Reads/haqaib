@@ -255,8 +255,8 @@ const LVB=['b13','b14','b12','b3','b8','b11'];BAGS.forEach(b=>{if(LVB.includes(b
 const nLv=t=>t.cards.filter(c=>isQ(c)||c.t==='sort'||c.t==='num').length;
 const lvSt=(sc,n)=>!n?3:sc>=n?3:n<=1?1:sc/n>=.7?2:sc/n>=.5?1:0;
 function lvStars(t){/*LVONE*/const v=(S.lvd||{})[t.id];if(v!=null)return v<1&&nLv(t)<=1?1:v;const r=dupId(t.id)?null:S[t.id];return r&&r.last?lvSt(r.best||0,nLv(t)):-1}
-function lvLocked(bi,ti){const b=BAGS[bi];return !!(b&&b.lv&&ROAD==null&&ti>0&&lvStars(b.titles[ti-1])<1)}
-function lvList(i){const b=BAGS[i],T=b.titles,ss=T.map(lvStars),open=T.map((_,j)=>j===0||ss[j-1]>=1),cur=open.findIndex((o,j)=>o&&ss[j]<1),done=ss.filter(s=>s>=1).length;
+/*NOLOCK: كلّ الأبواب مفتوحة (طلب إسماعيل ١٢-٢٣)*/function lvLocked(bi,ti){return false}
+function lvList(i){const b=BAGS[i],T=b.titles,ss=T.map(lvStars),open=T.map(()=>true),cur=open.findIndex((o,j)=>o&&ss[j]<1),done=ss.filter(s=>s>=1).length;
  return `<div class="lvh2"><b>${ar(done)}</b> من ${ar(T.length)} مستويات اجتزتَها<div class="slbar"><i style="width:${done/T.length*100}%"></i></div></div>`+T.map((t,j)=>{const s=ss[j],op=open[j];
   return `<button class="ti lvt${op?'':' lk'}${j===cur?' cu':''}" data-play="${i}.${j}"><span class="n">${op?(s>=1?'✓':ar(j+1)):'<svg class="lki" viewBox="0 0 24 24" aria-label="مقفل"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</span><span><h3>${t.name}</h3><p>${op?(s>=0?(nLv(t)?`<span class="stars">${ar(Math.min((S[tkey(b,t)]||{}).best||0,nLv(t)))} من ${ar(nLv(t))}</span>`:'تمّ'):(j===cur?'ابدأ من هنا':'')):'يُفتح بعد «'+T[j-1].name+'»'}</p></span></button>`}).join('')}
 function treeHTML(){const n=(x,c)=>`<span class="trn${c?' '+c:''}">${x}</span>`,l=x=>`<span class="trl">${x}</span>`;
@@ -329,15 +329,15 @@ function roadN(){const L=roadList();let n=0;for(let k=0;k<L.length;k++)if(rdOk(k
 function road(){stop();ROAD=null;const L=roadList(),at=roadAt(),off=[6,23,40,23];
  app.innerHTML=`<section class="scr open pop rdp"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="pzt">طريق المسافر</span><span class="pzm">${ar(roadN())} من ${ar(L.length)}</span></div>
  <p class="pzh">محطّاتٌ قصيرة من كلّ الحقائب، واحدةً بعد واحدة. ${at>=L.length?'<b>أتممتَ الطريق كلّه… ما شاء الله.</b>':'محطّتك الآن مضيئة.'}</p><p class="rdex">وفي آخر الطريق امتحانٌ ختامي في ١ آذار ٢٠٢٧ إن شاء الله.</p>
- <div class="rd" id="rd"><svg id="rdl"></svg>${L.map((s,k)=>{const st=rdOk(k)?'dn':k===at?'cu':'lk';return `<div class="rdr" style="margin-inline-start:${off[k%4]}%"><button class="rdn ${st}${s.k==='p'?' pz':''}" data-rdgo="${k}" style="--c:${s.c}">${st==='dn'?'✓':s.k==='p'?s.e:ar(k+1)}</button><span class="rdt"><b>${s.n}</b><small>${s.bag}</small></span></div>`}).join('')}</div><p class="rdexe">وفي آخر الطريق: الامتحان الختامي<br><small>١ آذار ٢٠٢٧ إن شاء الله</small></p></section>`;
+ <div class="rd" id="rd"><svg id="rdl"></svg>${L.map((s,k)=>{const st=rdOk(k)?'dn':k===at?'cu':'op';return `<div class="rdr" style="margin-inline-start:${off[k%4]}%"><button class="rdn ${st}${s.k==='p'?' pz':''}" data-rdgo="${k}" style="--c:${s.c}">${st==='dn'?'✓':s.k==='p'?s.e:ar(k+1)}</button><span class="rdt"><b>${s.n}</b><small>${s.bag}</small></span></div>`}).join('')}</div><p class="rdexe">وفي آخر الطريق: الامتحان الختامي<br><small>١ آذار ٢٠٢٧ إن شاء الله</small></p></section>`;
  requestAnimationFrame(()=>{roadLines();const cu=document.querySelector('.rdn.cu');if(cu)cu.scrollIntoView({block:'center'})})}
 function roadLines(){const g=document.getElementById('rd'),sv=document.getElementById('rdl');if(!g)return;const R=g.getBoundingClientRect(),ns=[...g.querySelectorAll('.rdn')].map(n=>{const b=n.getBoundingClientRect();return[b.left+b.width/2-R.left,b.top+b.height/2-R.top]});
  const at=roadAt(),seg=(a,b)=>{let d=`M${ns[a][0]} ${ns[a][1]}`;for(let k=a+1;k<=b;k++){const p=ns[k-1],q=ns[k],my=(p[1]+q[1])/2;d+=` C${p[0]} ${my} ${q[0]} ${my} ${q[0]} ${q[1]}`}return d};
  sv.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);sv.style.height=R.height+'px';
  sv.innerHTML=`<path class="all" d="${seg(0,ns.length-1)}"/>${at>0?`<path class="dn" d="${seg(0,Math.min(at,ns.length-1))}"/>`:''}`}
-function roadGo(k){const L=roadList(),at=roadAt();if(k>at&&!rdOk(k)){toast('أكمل المحطّة المضيئة أوّلًا');return}const s=L[k];ROAD=k;if(s.k==='p'){pzlOpen(s.bi,s.pk);ROAD=k}else play(s.bi,s.ti)}
+function roadGo(k){const L=roadList(),at=roadAt();if(false&&k>at&&!rdOk(k)){toast('أكمل المحطّة المضيئة أوّلًا');return}const s=L[k];ROAD=k;if(s.k==='p'){pzlOpen(s.bi,s.pk);ROAD=k}else play(s.bi,s.ti)}
 function roadDone(){if(ROAD==null)return false;S.rdx=S.rdx||{};S.rdx[ROAD]=1;if(ROAD===(S.rd||0))S.rd=ROAD+1;save();return true}
-function roadBtns(){const L=roadList(),nx=ROAD+1<L.length&&(ROAD+1<=roadAt()||rdOk(ROAD+1))?L[ROAD+1]:null;
+function roadBtns(){const L=roadList(),nx=ROAD+1<L.length?L[ROAD+1]:null;
  return `<div class="rdend"><em>محطّة ${ar(ROAD+1)} من ${ar(L.length)}</em>${nx?`<button class="cta" data-rdgo="${ROAD+1}">المحطّة التالية: ${nx.n} ←</button>`:''}<button class="ghost" data-road>خريطة الطريق</button></div>`}
 addEventListener('resize',roadLines);
 
