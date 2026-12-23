@@ -38,7 +38,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/data/020-b5-fainni-qarib.js` | 29 | DATA b5 «فإنّي قريب» (6 dua titles d1–d6) |
 | `js/data/021-sunan-list.js` | 37 | DATA SL «سننُ يومك» list |
 | `js/data/022-b6-sunna.js` | 15 | DATA b6 «سنّةٌ تعود» |
-| `js/data/023-b7-tamaneena.js` | 27 | DATA b7 «طمأنينة»: أذكار الصباح h0 + المساء h1 |
+| `js/data/023-b7-tamaneena.js` | 28 | DATA b7 «طمأنينة»: أذكار الصباح h0 + المساء h1 |
 | `js/data/024-b8-jannah.js` | 10 | DATA b8 «فيها ما تشتهي الأنفس» |
 | `js/data/025-b9-qif-huna.js` | 11 | DATA b9 «قِف هنا» (random verse) |
 | `js/core/026-state.js` | 10 | ENGINE: storage S/save, helpers (ar, shuffle, isQ…), progress, trip, learn sheet |
