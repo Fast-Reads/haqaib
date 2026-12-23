@@ -158,7 +158,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/139-b1-center.css` | 3 | b1 «كأنّك معه ﷺ» centered text, smaller decoration, bigger text on normal phones |
 | `css/140-b2-looks.css` | 9 | b2 «حقيبةٌ ثقيلة» honey look (Tpl-24): ticket «عملٌ خفيف ← أجرٌ ثقيل», list cards; alt looks gold/terra via localStorage hq-pzv |
 | `js/feat/141-b2-looks.js` | 1 | b2 «حقيبةٌ ثقيلة» honey look (Tpl-24): ticket «عملٌ خفيف ← أجرٌ ثقيل», list cards; alt looks gold/terra via localStorage hq-pzv |
-| `css/142-last-wow.css` | 15 | «المحطّة الأخيرة» night scene hub (portals: animated hourglass + glowing garden gate) and b3 «اقتربت الساعة» night/sand cards with progress hourglass |
+| `css/142-last-wow.css` | 16 | «المحطّة الأخيرة» night scene hub (portals: animated hourglass + glowing garden gate) and b3 «اقتربت الساعة» night/sand cards with progress hourglass |
 | `js/feat/143-last-wow.js` | 3 | «المحطّة الأخيرة» night scene hub (portals: animated hourglass + glowing garden gate) and b3 «اقتربت الساعة» night/sand cards with progress hourglass |
 | `css/144-saa-sunrise.css` | 8 | b14 «إلّا ما سعى» sunrise look (Tpl-01): rising sun with progress, step chip, white cards |
 | `js/feat/145-saa-sunrise.js` | 2 | b14 «إلّا ما سعى» sunrise look (Tpl-01): rising sun with progress, step chip, white cards |

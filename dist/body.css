@@ -1285,7 +1285,7 @@ html[data-lw] .lwmoon{position:absolute;top:70px;left:26px;width:58px;height:58p
 html[data-lw] .lwdune{position:absolute;left:-10%;right:-10%;bottom:-40px;height:160px;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 0%,rgba(242,184,75,.22),transparent 70%)}
 html[data-lw] #app>section.scr.open.nbs.lbs .bar .x,html[data-lw] #app>section.scr.open.nbs.lbs .bar .hqq{background:rgba(255,255,255,.1)!important;color:var(--lw-cr)!important;border:1px solid rgba(255,255,255,.18)!important}
 html[data-lw] #app>section.scr.open.nbs.lbs .hic{display:none!important}
-html[data-lw] #app>section.scr.open.nbs.lbs .bn{font:700 clamp(44px,13vw,58px)/1.25 'HQ Ruqaa','Amiri',serif!important;color:var(--lw-am2)!important;text-align:center;margin:26px 0 4px!important;text-shadow:0 0 26px rgba(242,184,75,.45)}
+html[data-lw] #app>section.scr.open.nbs.lbs .bn{font:700 clamp(44px,13vw,58px)/1.25 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--lw-am2)!important;text-align:center;margin:26px 0 4px!important;text-shadow:0 0 26px rgba(242,184,75,.45)}
 html[data-lw] #app>section.scr.open.nbs.lbs .sub{font:500 18px/1.7 "Noto Naskh Arabic",serif!important;color:rgba(244,235,217,.85)!important;text-align:center}
 html[data-lw] #app>section.scr.open.nbs.lbs .nbc{position:relative;display:flex!important;flex-direction:column;gap:46px;align-items:center;margin:34px 0 20px!important;padding:0!important}
 html[data-lw] #app>section.scr.open.nbs.lbs .lwroad{position:absolute;top:60px;bottom:60px;left:50%;width:4px;margin-left:-2px;background:repeating-linear-gradient(180deg,rgba(255,217,138,.75) 0 10px,transparent 10px 22px);border-radius:4px;z-index:-1;animation:lwRd 1.6s linear infinite}
@@ -1303,7 +1303,7 @@ html[data-lw] .gate .g-glow{fill:rgba(142,227,181,.55);animation:lwGl 3s ease-in
 html[data-lw] .gate .g-l{fill:var(--lw-gr)}
 @keyframes lwGl{50%{fill:rgba(233,255,240,.9)}}
 html[data-lw] #app>section.scr.open.nbs.lbs .nbd .nt{display:flex!important;flex-direction:column;align-items:center;gap:4px;background:rgba(8,12,34,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:12px 16px;width:100%}
-html[data-lw] #app>section.scr.open.nbs.lbs .nbd .nt b{font:700 30px/1.35 'HQ Ruqaa','Amiri',serif!important;color:var(--lw-am2)!important}
+html[data-lw] #app>section.scr.open.nbs.lbs .nbd .nt b{font:700 30px/1.35 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--lw-am2)!important}
 html[data-lw] #app>section.scr.open.nbs.lbs .nbd:last-child .nt b{color:var(--lw-gr)!important}
 html[data-lw] #app>section.scr.open.nbs.lbs .nbd .nt span{font:500 16px/1.6 "Noto Naskh Arabic",serif!important;color:rgba(244,235,217,.9)!important}
 html[data-lw] #app>section.scr.open.nbs.lbs .nbd .nt small{font:700 12.5px/1 'HQ Tajawal','Tajawal',sans-serif!important;color:var(--lw-n1)!important;background:var(--lw-am);border-radius:99px;padding:6px 12px;margin-top:4px}
@@ -1316,7 +1316,7 @@ html[data-bk=b3] body::before,html[data-bk=b3] body::after{display:none!importan
 html[data-bk=b3] #feed .sl,html[data-bk=b3] #feed .sl .bgx{background:radial-gradient(1.4px 1.4px at 12% 18%,rgba(255,255,255,.7),transparent),radial-gradient(1.2px 1.2px at 78% 12%,rgba(255,255,255,.6),transparent),radial-gradient(1.6px 1.6px at 60% 34%,rgba(255,255,255,.5),transparent),radial-gradient(1.2px 1.2px at 24% 62%,rgba(255,255,255,.45),transparent),radial-gradient(1.4px 1.4px at 88% 70%,rgba(255,255,255,.5),transparent),radial-gradient(120% 60% at 50% 110%,rgba(242,184,75,.22),transparent 60%),linear-gradient(180deg,var(--lw-n1),var(--lw-n2) 60%,var(--lw-n3))!important}
 html[data-bk=b3] #feed .sl .bgx::before,html[data-bk=b3] #feed .sl .bgx::after,html[data-bk=b3] #feed .sl::before,html[data-bk=b3] #feed .sl::after{display:none!important}
 html[data-bk=b3] #feed .sl .in{color:var(--lw-cr)!important;text-align:center!important;overflow-y:auto!important;zoom:1!important}
-html[data-bk=b3] #app>.top .ttl,html[data-bk=b3] .top .ttl{font:700 24px/1.3 'HQ Ruqaa','Amiri',serif!important;color:var(--lw-am2)!important}
+html[data-bk=b3] #app>.top .ttl,html[data-bk=b3] .top .ttl{font:700 24px/1.3 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--lw-am2)!important}
 html[data-bk=b3] .top .x{background:rgba(255,255,255,.1)!important;color:var(--lw-cr)!important;border:1px solid rgba(255,255,255,.18)!important}
 html[data-bk=b3] #feed .sl .kind{background:transparent!important;color:var(--lw-am2)!important;border:1px solid rgba(255,217,138,.55)!important;font:700 13px/1 'HQ Tajawal','Tajawal',sans-serif!important;padding:7px 14px!important;border-radius:99px!important;margin-inline:auto!important}
 html[data-bk=b3] #feed .sl .rsc{background:radial-gradient(circle at 50% 45%,rgba(255,217,138,.22),rgba(20,26,68,.6) 68%)!important;border:1.5px solid rgba(255,217,138,.45)!important;border-radius:50%!important;width:92px!important;height:92px!important;min-height:0!important;margin:0 auto 12px!important;display:grid!important;place-items:center;box-shadow:0 0 36px rgba(242,184,75,.35)!important}
@@ -1335,7 +1335,7 @@ html[data-bk=b3] #feed .sl .op.no{background:rgba(255,120,120,.16)!important;bor
 html[data-bk=b3] #feed .sl .rv{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:18px!important;color:var(--lw-cr)!important}
 html[data-bk=b3] #feed .sl :is(.cta,button.cta){background:var(--lw-am)!important;color:var(--lw-n1)!important;border:0!important}
 html[data-bk=b3] #feed .sl .ghost{background:transparent!important;color:var(--lw-cr)!important;border:1px solid rgba(255,255,255,.3)!important}
-html[data-bk=b3] #feed .sl :is(h2,h3,.endh){color:var(--lw-am2)!important;font-family:'HQ Ruqaa','Amiri',serif!important}
+html[data-bk=b3] #feed .sl :is(h2,h3,.endh){color:var(--lw-am2)!important;font-family:"Scheherazade New","Noto Naskh Arabic",serif!important}
 html[data-bk=b3] #feed .swipe b{background:var(--lw-am)!important;color:var(--lw-n1)!important}
 /* الساعة الرمليّة للتقدّم */
 .lwhg{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 54px);left:50%;transform:translateX(-50%);z-index:7;width:34px;height:34px;pointer-events:none;filter:drop-shadow(0 0 8px rgba(242,184,75,.6))}
@@ -1344,7 +1344,7 @@ html[data-bk=b3] #feed .swipe b{background:var(--lw-am)!important;color:var(--lw
 html:not([data-bk=b3]) .lwhg{display:none}
 /* صفحة الحقيبة: طريقُ المحطّات */
 html[data-bk=b3] #app>section.scr.open:not(.lbs){background:linear-gradient(180deg,var(--lw-n1),var(--lw-n2) 55%,var(--lw-n3))!important;color:var(--lw-cr);min-height:100dvh}
-html[data-bk=b3] #app>section.scr.open .bn{font:700 46px/1.3 'HQ Ruqaa','Amiri',serif!important;color:var(--lw-am2)!important;text-align:center;text-shadow:0 0 22px rgba(242,184,75,.4)}
+html[data-bk=b3] #app>section.scr.open .bn{font:700 46px/1.3 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--lw-am2)!important;text-align:center;text-shadow:0 0 22px rgba(242,184,75,.4)}
 html[data-bk=b3] #app>section.scr.open .sub,html[data-bk=b3] #app>section.scr.open .lvh2{color:rgba(244,235,217,.8)!important;text-align:center}
 html[data-bk=b3] #app>section.scr.open .lvh2 b{color:var(--lw-am2)!important}
 html[data-bk=b3] #app>section.scr.open .slbar{background:rgba(255,255,255,.12)!important}html[data-bk=b3] #app>section.scr.open .slbar i{background:var(--lw-am)!important}
@@ -1352,7 +1352,7 @@ html[data-bk=b3] #app>section.scr.open .hic{display:none!important}
 html[data-bk=b3] #app>section.scr.open .bar :is(.x,.hqq){background:rgba(255,255,255,.1)!important;color:var(--lw-cr)!important;border:1px solid rgba(255,255,255,.18)!important}
 html[data-bk=b3] #app>section.scr.open .ti{position:relative;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,217,138,.25)!important;border-radius:20px!important;color:var(--lw-cr)!important;box-shadow:none!important;margin-inline-start:26px!important}
 html[data-bk=b3] #app>section.scr.open .ti::before{content:"";position:absolute;right:-22px;top:-14px;bottom:-14px;width:2px;background:repeating-linear-gradient(180deg,rgba(255,217,138,.6) 0 6px,transparent 6px 12px)}
-html[data-bk=b3] #app>section.scr.open .ti h3{font:700 22px/1.4 'HQ Ruqaa','Amiri',serif!important;color:var(--lw-cr)!important}
+html[data-bk=b3] #app>section.scr.open .ti h3{font:700 22px/1.4 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--lw-cr)!important}
 html[data-bk=b3] #app>section.scr.open .ti p{color:rgba(244,235,217,.65)!important}
 html[data-bk=b3] #app>section.scr.open .ti .n{background:var(--lw-am)!important;color:var(--lw-n1)!important;box-shadow:0 0 18px rgba(242,184,75,.55)}
 html[data-bk=b3] #app>section.scr.open .ti.lk{opacity:.6}
@@ -1369,6 +1369,12 @@ html[data-lw] #app>section.scr.open.nbs.lbs .lwst i{position:absolute!important;
 html[data-lw] .lwmoon{top:30px;left:22px}
 html[data-lw] #app>section.scr.open.nbs.lbs .nbd .ni{z-index:1;background:radial-gradient(circle at 50% 42%,#4a4470,#141a44 66%)!important}
 html[data-lw] #app>section.scr.open.nbs.lbs .nbd:last-child .ni{background:radial-gradient(circle at 50% 46%,#2f6b58,#12282a 66%)!important}
+/* كلّ شيءٍ مستقيم: لا خطّ مائل ولا رقعة في «المحطّة الأخيرة» */
+html:is([data-lw],[data-bk=b3]) :is(#app,#feed,.top) *{font-style:normal!important}
+html:is([data-lw],[data-bk=b3]) :is(#app,#feed) :is(.op,.n,.ti,.kind,.chip,.cta,.ghost,.nbd),html:is([data-lw],[data-bk=b3]) :is(#app,#feed) :is(.op,.n,.ti,.kind)::before{transform:none!important;rotate:none!important}
+#app>section.scr.open:has([data-laststop]) :is(.ti,.ti .n,.ti .n::before){transform:none!important;rotate:none!important;font-style:normal!important}
+html[data-bk=b8] #feed :is(.op,.kind,.n,.chip,.oc,.mi),html[data-bk=b8] #feed .op::before{transform:none!important;rotate:none!important}
+html[data-bk=b8] #feed *{font-style:normal!important}
 
 /* ==== css/144-saa-sunrise.css ==== */
 /* «إلّا ما سعى» (b14): شكل «شروق» (القالب ١). كريميّ دافئ، بطاقاتٌ بيضاء، وشمسٌ تطلع مع التقدّم. */
@@ -1389,7 +1395,7 @@ html[data-bk=b14] #feed .sl,html[data-bk=b14] #feed .sl .bgx{background:transpar
 html[data-bk=b14] body{background:var(--sa-bg)!important}
 html[data-bk=b14] #feed .sl .in{color:var(--sa-ink)!important;text-align:center!important;overflow-y:auto!important;zoom:1!important}
 /* الرأس */
-html[data-bk=b14] .top .ttl{font:700 26px/1.25 'HQ Ruqaa','Amiri',serif!important;color:var(--sa-ink)!important;display:flex;flex-direction:column;align-items:center}
+html[data-bk=b14] .top .ttl{font:700 26px/1.25 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--sa-ink)!important;display:flex;flex-direction:column;align-items:center}
 html[data-bk=b14] .top .ttl[data-step]::before{content:attr(data-step);font:700 12px/1 'HQ Tajawal','Tajawal',sans-serif;color:var(--sa-mu);margin-bottom:4px}
 html[data-bk=b14] .top .x{background:#fff!important;color:var(--sa-ink)!important;border:0!important;box-shadow:0 4px 12px rgba(74,38,34,.08)!important}
 html[data-bk=b14] #feed .sl .kind{background:var(--sa-ac)!important;color:var(--sa-ink)!important;border:0!important;font:700 13px/1 'HQ Tajawal','Tajawal',sans-serif!important;padding:8px 14px!important;border-radius:99px!important;margin-inline:auto!important}
@@ -1412,7 +1418,7 @@ html[data-bk=b14] #feed .sl :is(.op,.oc).no{background:#FDE6E1!important;border-
 html[data-bk=b14] #feed .sl .rv{background:#fff!important;border:0!important;border-radius:22px!important;color:var(--sa-ink)!important;box-shadow:0 8px 24px rgba(74,38,34,.07)!important}
 html[data-bk=b14] #feed .sl :is(.cta,button.cta){background:var(--sa-ink)!important;color:#fff!important;border:0!important}
 html[data-bk=b14] #feed .sl .ghost{background:#fff!important;color:var(--sa-ink)!important;border:1px solid var(--sa-a2)!important}
-html[data-bk=b14] #feed .sl :is(h2,h3){color:var(--sa-ink)!important;font-family:'HQ Ruqaa','Amiri',serif!important}
+html[data-bk=b14] #feed .sl :is(h2,h3){color:var(--sa-ink)!important;font-family:"Scheherazade New","Noto Naskh Arabic",serif!important}
 html[data-bk=b14] #feed .swipe b{background:var(--sa-ink)!important;color:#fff!important}
 /* صفحة الحقيبة: درج الخطوات */
 html[data-bk=b14] #app>section.scr.open{position:relative;background:var(--sa-bg)!important;color:var(--sa-ink);min-height:100dvh;overflow:hidden;isolation:isolate}
@@ -1420,12 +1426,12 @@ html[data-bk=b14] #app>section.scr.open::before,html[data-bk=b14] #app>section.s
 html[data-bk=b14] .sabg{position:absolute;left:50%;bottom:-170px;width:520px;height:340px;transform:translateX(-50%);border-radius:340px 340px 0 0;background:radial-gradient(circle at 50% 100%,#EE9F78 0 34%,#F3C4A6 34% 52%,#F7DCC8 52% 70%,transparent 70%);z-index:-1;pointer-events:none}
 html[data-bk=b14] #app>section.scr.open .hic{display:none!important}
 html[data-bk=b14] #app>section.scr.open .bar :is(.x,.hqq){background:#fff!important;color:var(--sa-ink)!important;border:0!important}
-html[data-bk=b14] #app>section.scr.open .bn{font:700 52px/1.3 'HQ Ruqaa','Amiri',serif!important;color:var(--sa-ink)!important;text-align:center}
+html[data-bk=b14] #app>section.scr.open .bn{font:700 52px/1.3 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--sa-ink)!important;text-align:center}
 html[data-bk=b14] #app>section.scr.open :is(.sub,.lvh2){color:var(--sa-mu)!important;text-align:center}
 html[data-bk=b14] #app>section.scr.open .lvh2 b{color:var(--sa-ac)!important}
 html[data-bk=b14] #app>section.scr.open .slbar{background:var(--sa-a1)!important}html[data-bk=b14] #app>section.scr.open .slbar i{background:var(--sa-ac)!important}
 html[data-bk=b14] #app>section.scr.open .ti{background:#fff!important;border:0!important;border-radius:22px!important;box-shadow:0 8px 22px rgba(74,38,34,.07)!important;color:var(--sa-ink)!important}
-html[data-bk=b14] #app>section.scr.open .ti h3{font:700 22px/1.4 'HQ Ruqaa','Amiri',serif!important;color:var(--sa-ink)!important}
+html[data-bk=b14] #app>section.scr.open .ti h3{font:700 22px/1.4 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--sa-ink)!important}
 html[data-bk=b14] #app>section.scr.open .ti p{color:var(--sa-mu)!important}
 html[data-bk=b14] #app>section.scr.open .ti .n{background:var(--sa-ac)!important;color:var(--sa-ink)!important;border-radius:50%!important}
 html[data-bk=b14] #app>section.scr.open .ti.lk{opacity:.7}
@@ -1434,4 +1440,8 @@ html[data-bk=b14] #app>section.scr.open .ti.lk .n{background:var(--sa-a1)!import
 html[data-bk=b14],html[data-bk=b14] #app{background:var(--sa-bg)!important}
 html[data-bk=b14] #app>.top,html[data-bk=b14] .top{background:transparent!important;box-shadow:none!important}
 html[data-bk=b14] #app>.top::before,html[data-bk=b14] #app>.top::after{display:none!important}
+/* كلّ شيءٍ مستقيم: لا خطّ مائل ولا رقعة في «إلّا ما سعى» */
+html[data-bk=b14] :is(#app,#feed,.top,#ov) *{font-style:normal!important}
+html[data-bk=b14] :is(#app,#feed,.top) :is(.bn,.ttl,h3,.tlh,.rvh){font-family:"Scheherazade New","Noto Naskh Arabic",serif!important;font-weight:700!important}
+html[data-bk=b14] :is(#app,#feed) :is(.op,.n,.sb,.mi,.oc,.ti,.kind,.rsc,.stb,.chip,.cta,.ghost),html[data-bk=b14] :is(#app,#feed) :is(.op,.n,.sb,.mi,.oc,.ti,.kind)::before,html[data-bk=b14] :is(#app,#feed) :is(.op,.n,.sb,.mi,.oc,.ti,.kind)::after{transform:none!important;rotate:none!important}
 
