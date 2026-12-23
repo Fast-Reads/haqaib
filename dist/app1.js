@@ -452,7 +452,7 @@ const isDone=(b,t)=>{if(S.dn&&S.dn[b.id+'/'+t.id])return true;if(!DUPID){const c
 function prog(){const L=[];let d=0,n=0,hz=null;
  BAGS.forEach((b,i)=>{
   if(b.kind==='prizes'){const P=S.pz||{},k=b.items.filter(x=>P[x.p]).length;L.push({i,b,d:k,n:b.items.length,u:'جائزة'});return}
-  if(b.kind==='puzzle'){const k=b.items.filter(z=>S.pzl&&S.pzl[z.id]&&S.pzl[z.id].n).length;L.push({i,b,d:k,n:b.items.length,u:'لغز'});return}
+  if(b.kind==='puzzle'){const k=b.items.filter(z=>S.pzl&&S.pzl[z.id]&&S.pzl[z.id].n).length;L.push({i,b,d:k,n:b.items.length,u:'لعبة'});return}
   if(!b.titles||!b.titles.length)return;
   const k=b.titles.filter(t=>isDone(b,t)).length;L.push({i,b,d:k,n:b.titles.length});d+=k;n+=b.titles.length;
   if(b.id==='b15'&&window.hfProg){let ti=0,h=null;b.titles.forEach((t,j)=>{const x=hfProg(t);if(x&&(!h||x.ay>h.ay)){h=x;ti=j}});if(h)hz={...h,i,ti,name:b.titles[ti].name}}});

@@ -172,27 +172,30 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/154-bd-book.js` | 12 | b17 «بين الدفّتين»: gear on the bag icon, reading mode «بطاقات»/«الكتاب كاملًا» (hqBdMode); full book from books/bayna-daffatayn.enc, loaded on demand; progress hqBdBook |
 | `css/155-rihlat-pass.css` | 0 | «رحلات» behind a password until reviewed (PASS_ON); hqRihKey2; also decrypts books/*.enc |
 | `js/feat/156-rihlat-pass.js` | 3 | «رحلات» behind a password until reviewed (PASS_ON); hqRihKey2; also decrypts books/*.enc |
+| `css/157-rest.css` | 16 | «استراحة المسافر» (b10): five games belt/word/tags/lamp/line; content is collected from all BAGS at play time (POOLS), so new bags join by themselves; locked b17 stays out until opened; replaces pzlHome |
+| `js/data/157-rest-extra.js` | 1 | DATA «استراحة المسافر»: optional hand-written extras for the five games (REST_EXTRA); rest:0 on a card/title/bag keeps it out |
+| `js/feat/158-rest.js` | 26 | «استراحة المسافر» (b10): five games belt/word/tags/lamp/line; content is collected from all BAGS at play time (POOLS), so new bags join by themselves; locked b17 stays out until opened; replaces pzlHome |
 
 ## Bags (files that mention each bag id)
 
 - **bs**: `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `067-seerah-bag.js`, `071-hqnav.js`, `073-nabi-merge.js`, `133-learn-fresh.js`
 - **b1**: `016-bags-b1.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `067-seerah-bag.js`, `073-nabi-merge.js`, `132-b1-design.js`, `133-learn-fresh.js`, `138-b1-read.js`
-- **b2**: `017-b2-prizes.js`, `026-state.js`, `043-events.js`, `044-fixes-1.js`, `046-fixes-2.js`, `096-bag-order.js`, `133-learn-fresh.js`, `141-b2-looks.js`
+- **b2**: `017-b2-prizes.js`, `026-state.js`, `043-events.js`, `044-fixes-1.js`, `046-fixes-2.js`, `096-bag-order.js`, `133-learn-fresh.js`, `141-b2-looks.js`, `157-rest-extra.js`
 - **b3**: `018-b3-iqtarabat.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `075-last-merge.js`, `133-learn-fresh.js`, `143-last-wow.js`
-- **b4**: `019-b4-114.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `074-sura-merge.js`, `133-learn-fresh.js`
-- **b5**: `020-b5-fainni-qarib.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `096-bag-order.js`, `112-du-lav.js`, `116-du-flow.js`, `129-du-yad.js`, `133-learn-fresh.js`
-- **b6**: `022-b6-sunna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `073-nabi-merge.js`, `133-learn-fresh.js`, `152-tashkeel.js`
+- **b4**: `019-b4-114.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `074-sura-merge.js`, `133-learn-fresh.js`, `158-rest.js`
+- **b5**: `020-b5-fainni-qarib.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `096-bag-order.js`, `112-du-lav.js`, `116-du-flow.js`, `129-du-yad.js`, `133-learn-fresh.js`, `157-rest-extra.js`
+- **b6**: `022-b6-sunna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `073-nabi-merge.js`, `133-learn-fresh.js`, `152-tashkeel.js`, `157-rest-extra.js`, `158-rest.js`
 - **b7**: `023-b7-tamaneena.js`, `026-state.js`, `034-puzzles.js`, `044-fixes-1.js`, `045-b7-nawm-ruqya.js`, `062-rewards.js`, `071-hqnav.js`, `096-bag-order.js`, `101-zk-show.js`, `108-zk-split.js`, `119-hifz-b7.js`, `125-zk-order.js`, `133-learn-fresh.js`
 - **b8**: `024-b8-jannah.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `075-last-merge.js`, `114-b8-garden.js`, `133-learn-fresh.js`
 - **b9**: `025-b9-qif-huna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `152-tashkeel.js`, `149-worlds.js`
-- **b10**: `026-state.js`, `032-b10-puzzle.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `149-worlds.js`
+- **b10**: `026-state.js`, `032-b10-puzzle.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `149-worlds.js`, `158-rest.js`
 - **b11**: `026-state.js`, `037-b11-rattil.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `046-fixes-2.js`, `071-hqnav.js`, `074-sura-merge.js`, `133-learn-fresh.js`
-- **b12**: `026-state.js`, `035-b12-nahnu-naqus.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `050-story-yusuf.js`, `062-rewards.js`, `074-sura-merge.js`, `133-learn-fresh.js`, `149-worlds.js`
+- **b12**: `026-state.js`, `035-b12-nahnu-naqus.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `050-story-yusuf.js`, `062-rewards.js`, `074-sura-merge.js`, `133-learn-fresh.js`, `149-worlds.js`, `157-rest-extra.js`
 - **b13**: `026-state.js`, `036-b13-mudgha.js`, `038-b14-illa-ma-saa.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `151-mudgha-motion.js`, `152-mudgha-tashkeel.js`
 - **b14**: `026-state.js`, `038-b14-illa-ma-saa.js`, `039-levels-cards.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `147-saa-map.js`, `152-tashkeel.js`
 - **b15**: `011-suwar.js`, `026-state.js`, `044-fixes-1.js`, `062-rewards.js`, `071-hqnav.js`, `074-sura-merge.js`, `119-hifz-b7.js`, `133-learn-fresh.js`
 - **b16**: `026-state.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`
-- **b17**: `026-state.js`, `033-b17-bayna-daffatayn.js`, `044-fixes-1.js`, `062-rewards.js`, `095-rihlat-hub.js`, `133-learn-fresh.js`, `154-bd-book.js`, `156-rihlat-pass.js`
+- **b17**: `026-state.js`, `033-b17-bayna-daffatayn.js`, `044-fixes-1.js`, `062-rewards.js`, `095-rihlat-hub.js`, `133-learn-fresh.js`, `154-bd-book.js`, `156-rihlat-pass.js`, `158-rest.js`
 
 ## Global functions that later files wrap or replace (defined in → changed in)
 
@@ -208,6 +211,7 @@ Other functions: grep `function NAME` in js/core.
 - `prize`: `047-prizes-2.js` → `141-b2-looks.js`
 - `prizes`: `047-prizes-2.js` → `141-b2-looks.js`
 - `pzReveal`: `047-prizes-2.js` → `141-b2-looks.js`
+- `pzlHome`: `034-puzzles.js` → `158-rest.js`
 - `pzlShell`: `034-puzzles.js` → `149-worlds.js`
 - `road`: `040-road-sunan-about.js` → `062-rewards.js`
 - `roadAt`: `040-road-sunan-about.js` → `062-rewards.js`
