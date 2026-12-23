@@ -1612,6 +1612,7 @@ html[data-wd=b4] .top .x{background:#F4F8FC!important;border-color:var(--wgd)!im
 html[data-wd=b4] #feed .sl .in{padding-inline:36px!important;padding-bottom:104px!important}
 html[data-wd=b4] #feed .sl .swipe{bottom:36px!important}
 html[data-wd=b4] #feed .sl .lines .ln+.ln{border-top:1px solid #C9D7EC!important;padding-top:12px!important}
+@media (max-height:600px){html[data-wd=b4]{--wt0:84px}html[data-wd=b4] #feed .sl .in{padding-inline:28px!important;padding-bottom:92px!important}html[data-wd=b4] #feed .sl .op{min-height:46px!important;padding:4px 10px!important;font-size:16px!important}html[data-wd=b4] #feed .sl .opts{gap:7px!important;margin-top:10px!important}html[data-wd=b4] #feed .sl .gq{font-size:19px!important;line-height:1.6!important}html[data-wd=b4] #feed .sl .rev{padding:8px 10px!important;margin-top:8px!important}html[data-wd=b4] #feed .sl .rev p.qr{font-size:17px!important;line-height:1.9!important}}
 
 /* ===== ورتِّل: موجة الصوت ===== */
 html[data-wd=b11]{--wb:#0C2F36;--wi:#EAF6F4;--wm:#9CC4C2;--wa:#FFC46B;--wat:#0C2F36;--wl:#3B6A70;--wp:#164149;--wop:#123A42;--wok:#8FE0D4;--wokt:#0C2F36;--wrb:#8FE0D4;--wno:#FF9C86;--wnt:#FFB3A2;--wr:10px;--wt0:176px}
