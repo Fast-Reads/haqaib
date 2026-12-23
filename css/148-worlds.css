@@ -177,11 +177,17 @@ html[data-wd=b12][data-wl=w]{--wb:#DCEDEF;--wbg:linear-gradient(#EAF4F4,#B9DCE0 
 html[data-wd=b12][data-wl=g]{--wb:#E8EFD9;--wbg:linear-gradient(#F3F6E8,#D3E2B4 88%);--wi:#22301A;--wm:#4F6142;--wa:#3E6420;--wl:#A9BE8C;--wp:#FBFDF5;--wop:#FBFDF5;--wq:#34561A;--wsn:#FBDD8C;--l1:#A9C57F;--l2:#6F9850;--l3:#3C6230}
 html[data-wd=b12][data-wl=n]{--wb:#1B1F3A;--wbg:linear-gradient(#12162D,#3B3560 88%);--wi:#F4EFE6;--wm:#C3BBD0;--wa:#F2C27C;--wat:#1B1F3A;--wl:#5B5684;--wp:#2A2C50;--wop:#24274A;--wq:#FFE3B8;--wok:#F2C27C;--wokt:#1B1F3A;--wrb:#F2C27C;--wno:#F08C78;--wnt:#F7AD9D;--wsn:#F6EBCB;--l1:#4A4475;--l2:#2F2C55;--l3:#12142B}
 html[data-wd=b12] .wland{left:0;right:0;bottom:0;width:100%;height:150px}html[data-wd=b12] .l1{fill:var(--l1)}html[data-wd=b12] .l2{fill:var(--l2)}html[data-wd=b12] .l3{fill:var(--l3)}
-html[data-wd=b12] .wsun{position:absolute;bottom:calc(136px - var(--d)*.8);width:46px;height:46px;margin-left:-23px;border-radius:50%;background:var(--wsn)}
+html[data-wd=b12] .wsun{position:absolute;bottom:calc(96px - var(--d)*.55);width:46px;height:46px;margin-left:-23px;border-radius:50%;background:var(--wsn)}
 html[data-wd=b12] #feed .sl .in{padding-bottom:112px!important}
 html[data-wd=b12] #feed .sl .swipe{bottom:26px!important}
+html[data-wd=b12] #feed .sl .sumt{margin-bottom:12px!important}
+html[data-wd=b12] #feed .sl .sum li::before{color:var(--wa)!important;border-color:var(--wl)!important}
+html[data-wd=b12] .trn{background:var(--wp)!important;border-color:var(--wl)!important;color:var(--wi)!important}html[data-wd=b12] .trn.mn{background:var(--wa)!important;border-color:var(--wa)!important;color:var(--wat)!important}
+html[data-wd=b12] .trl{color:var(--wa)!important;font-size:11.5px}html[data-wd=b12] .trcap{color:var(--wm)!important}
+html[data-wd=b12] .trv{background:var(--wa)}html[data-wd=b12] .trv.dot{background:none;border-color:var(--wa)}
+html[data-wd=b12] .trsp::before{display:none}html[data-wd=b12] .trc{position:relative}html[data-wd=b12] .trc::before{content:"";position:absolute;top:0;height:2px;background:var(--wa);inset-inline:calc(50% - 1px) -22px}html[data-wd=b12] .trc:last-child::before{inset-inline:-22px calc(50% - 1px)}
 html[data-wd=b12] #feed .sl .tale :is(.tlp){font-family:"Noto Naskh Arabic",serif!important}
-@media (max-height:720px){html[data-wd=b12] .wland{height:110px}html[data-wd=b12] .wsun{bottom:calc(100px - var(--d)*.6)}html[data-wd=b12] #feed .sl .in{padding-bottom:88px!important}}
+@media (max-height:720px){html[data-wd=b12] .wland{height:110px}html[data-wd=b12] .wsun{bottom:calc(66px - var(--d)*.45)}html[data-wd=b12] #feed .sl .in{padding-bottom:88px!important}}
 
 @media (max-height:720px){html[data-wd]:where(:not([data-wd=b10])) #feed .sl .op{min-height:50px!important;font-size:19px!important}html[data-wd]:where(:not([data-wd=b10])) #feed .sl :is(.gq,.oq){font-size:22px!important}html[data-wd]:where(:not([data-wd=b10])) #feed .sl .lines .ln{font-size:19px!important;line-height:1.6!important}html[data-wd]:where(:not([data-wd=b10])) #feed .sl .lines .ln:first-child:not(.qt){font-size:24px!important}html[data-wd]:where(:not([data-wd=b10])) #feed .sl .lines{gap:8px!important}html[data-wd]:where(:not([data-wd=b10])) #feed .sl .rev p{font-size:17px!important;line-height:1.7!important}}
 html[data-wd]:where(:not([data-wd=b10])) #feed .sl .tlp{text-align:center!important;text-wrap:pretty}
