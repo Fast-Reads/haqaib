@@ -162,7 +162,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/143-last-wow.js` | 3 | «المحطّة الأخيرة» night scene hub (portals: animated hourglass + glowing garden gate) and b3 «اقتربت الساعة» night/sand cards with progress hourglass |
 | `css/146-saa-map.css` | 24 | b14 «إلّا ما سعى» map look «خريطة السعي»: bag page = stations on one route over contour lines; inside: contour ground, route across the top that advances with the cards, ink opening cards |
 | `js/feat/147-saa-map.js` | 5 | b14 «إلّا ما سعى» map look «خريطة السعي»: bag page = stations on one route over contour lines; inside: contour ground, route across the top that advances with the cards, ink opening cards |
-| `js/data/152-tashkeel.js` | 7 | vowel-marks rule: hqTashkeel(bag,{hd,bw,keep}) = full marks on verses/hadiths only, 1-2 on easily misread words, none elsewhere (shadda kept); b14 texts here |
+| `js/data/152-tashkeel.js` | 15 | vowel-marks rule: hqTashkeel(bag,{hd,bw,keep}) = full marks on verses/hadiths only, 1-2 on easily misread words, none elsewhere (shadda kept); b14 texts here |
 | `css/148-worlds.css` | 30 | a world of its own inside each remaining bag (cards only, bag lists stay the same): b13 growing light, b9 verse first with a colour per verse, b6 sky of the day per title, b4 mushaf frame, b11 voice wave, b12 land per story, b10 courtyard; html[data-wd][data-wt] |
 | `js/feat/149-worlds.js` | 4 | a world of its own inside each remaining bag (cards only, bag lists stay the same): b13 growing light, b9 verse first with a colour per verse, b6 sky of the day per title, b4 mushaf frame, b11 voice wave, b12 land per story, b10 courtyard; html[data-wd][data-wt] |
 | `css/150-mudgha-motion.css` | 1 | b13 «المُضغة»: thin light strands with a slow passing glint; still with reduced motion |
@@ -181,7 +181,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - **b3**: `018-b3-iqtarabat.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `075-last-merge.js`, `133-learn-fresh.js`, `143-last-wow.js`
 - **b4**: `019-b4-114.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `074-sura-merge.js`, `133-learn-fresh.js`
 - **b5**: `020-b5-fainni-qarib.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `062-rewards.js`, `096-bag-order.js`, `112-du-lav.js`, `116-du-flow.js`, `129-du-yad.js`, `133-learn-fresh.js`
-- **b6**: `022-b6-sunna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `073-nabi-merge.js`, `133-learn-fresh.js`
+- **b6**: `022-b6-sunna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `073-nabi-merge.js`, `133-learn-fresh.js`, `152-tashkeel.js`
 - **b7**: `023-b7-tamaneena.js`, `026-state.js`, `034-puzzles.js`, `044-fixes-1.js`, `045-b7-nawm-ruqya.js`, `062-rewards.js`, `071-hqnav.js`, `096-bag-order.js`, `101-zk-show.js`, `108-zk-split.js`, `119-hifz-b7.js`, `125-zk-order.js`, `133-learn-fresh.js`
 - **b8**: `024-b8-jannah.js`, `026-state.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `075-last-merge.js`, `114-b8-garden.js`, `133-learn-fresh.js`
 - **b9**: `025-b9-qif-huna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `152-tashkeel.js`, `149-worlds.js`

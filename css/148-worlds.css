@@ -211,3 +211,5 @@ html[data-wd]:where(:not([data-wd=b10])) #feed .sl :is(.lines .ln.qa,.lines .ln.
 html[data-wd]:where(:not([data-wd=b10])) #feed .sl .rev p.qa{font-size:20px!important}
 html[data-wd]:where(:not([data-wd=b10])) #feed .sl .ln:first-child .qa{font-size:1.02em;font-weight:400!important}
 html[data-wd]:where(:not([data-wd=b10])) #feed .sl .qa .gw,html[data-wd] #feed .sl .cm .qa,html[data-wd] #feed .sl .cm .qa *{font-family:"Amiri Quran","Amiri",serif!important}
+/* شاشات قصيرة: شمسٌ أصغر كي لا تلمس عنوان البطاقة */
+@media (max-height:680px){html[data-wd=b6] .wsun{transform:scale(.56);margin-top:-37px}}
