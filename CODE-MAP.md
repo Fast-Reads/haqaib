@@ -110,7 +110,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/092-quran-font.css` | 0 | verses in ﴿﴾ get the Quran font |
 | `js/feat/093-quran-font.js` | 2 | verses in ﴿﴾ get the Quran font |
 | `css/094-rihlat-big.css` | 60 | «رحلات» / b17 big card designs |
-| `js/feat/095-rihlat-hub.js` | 8 | home bag «رحلات» (level 2 bags) |
+| `js/feat/095-rihlat-hub.js` | 9 | home bag «رحلات» (level 2 bags) |
 | `js/feat/096-bag-order.js` | 1 | order of bags on home (ORD) |
 | `css/097-nx-dir.css` | 0 | next arrow direction |
 | `css/098-zk-dir.css` | 0 | adhkar: vertical/horizontal swipe |
@@ -167,8 +167,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/150-mudgha-motion.css` | 1 | b13 «المُضغة»: thin light strands with a slow passing glint; still with reduced motion |
 | `js/feat/151-mudgha-motion.js` | 1 | b13 «المُضغة»: thin light strands with a slow passing glint; still with reduced motion |
 | `js/data/152-mudgha-tashkeel.js` | 7 | b13 vowel marks: full on verses and hadiths only, 1-2 marks on easily misread words, none elsewhere (shadda kept) |
-| `css/153-bd-book.css` | 7 | b17 «بين الدفّتين»: gear on the bag icon, reading mode «بطاقات»/«الكتاب كاملًا» (hqBdMode); full book from books/bayna-daffatayn.enc, loaded on demand; progress hqBdBook |
-| `js/feat/154-bd-book.js` | 13 | b17 «بين الدفّتين»: gear on the bag icon, reading mode «بطاقات»/«الكتاب كاملًا» (hqBdMode); full book from books/bayna-daffatayn.enc, loaded on demand; progress hqBdBook |
+| `css/153-bd-book.css` | 8 | b17 «بين الدفّتين»: gear on the bag icon, reading mode «بطاقات»/«الكتاب كاملًا» (hqBdMode); full book from books/bayna-daffatayn.enc, loaded on demand; progress hqBdBook |
+| `js/feat/154-bd-book.js` | 16 | b17 «بين الدفّتين»: gear on the bag icon, reading mode «بطاقات»/«الكتاب كاملًا» (hqBdMode); full book from books/bayna-daffatayn.enc, loaded on demand; progress hqBdBook |
 | `css/155-rihlat-pass.css` | 0 | «رحلات» behind a password until reviewed (PASS_ON); hqRihKey2; also decrypts books/*.enc |
 | `js/feat/156-rihlat-pass.js` | 3 | «رحلات» behind a password until reviewed (PASS_ON); hqRihKey2; also decrypts books/*.enc |
 | `css/157-rest.css` | 16 | «استراحة المسافر» (b10): five games belt/word/tags/lamp/line; content is collected from all BAGS at play time (POOLS), so new bags join by themselves; locked b17 stays out until opened; replaces pzlHome |

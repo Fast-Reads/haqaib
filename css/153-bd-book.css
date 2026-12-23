@@ -44,3 +44,9 @@ body:has(.bkf) .hqmore{display:none}
 .bdset-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font:700 16px "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),.9)}
 .bdset-x{border:0;background:none;width:34px;height:34px;font-size:16px;color:rgba(var(--k-inkr),.6)}
 .bdset .zdlbl{margin-top:6px}.bdset .zdseg{margin-bottom:10px}
+
+/* «أصلها ثابت»: الشكل نفسه، والأخضر مكان الأحمر، وشجرة على الغلاف */
+.bkf.bk-asl{--b-red:#1d5b3c}@media (prefers-color-scheme:dark){.bkf.bk-asl{--b-red:#7fc79b}}
+.bk-asl .bk-cover{padding-top:22px}.bk-asl .bk-cover p{margin-top:14px}.bk-asl .bk-cover small{color:var(--b-red);margin-top:6px;min-height:32px}
+.bk-asl .bk-cover svg{display:block;width:100%;max-width:300px;aspect-ratio:300/236;margin:0 auto -6px;color:var(--b-ink)}.bk-lf{fill:var(--b-bg);stroke:var(--b-red);stroke-width:.9}.bk-lf.on{fill:var(--b-red)}
+.bkf-idx .bk-off{color:var(--b-dim)}.bkf-idx .bk-off span:last-child{font-size:16px}

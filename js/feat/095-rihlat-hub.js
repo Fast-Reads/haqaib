@@ -1,5 +1,5 @@
 /*RIHLAT-HUB*/(function(){
-/* «رحلات» في الرئيسيّة: حقيبةٌ تجمع حقائب المستوى الثاني. فيها الآن «بينَ الدفّتين» (b17). البيانات والتقدّم كما هما، ويتغيّر العرض فقط. */
+/* «رحلات» في الرئيسيّة: حقيبةٌ تجمع حقائب المستوى الثاني. فيها الآن «بينَ الدفّتين» (b17)، و«أصلُها ثابت» [data-asl] ويفتحه 154-bd-book. البيانات والتقدّم كما هما، ويتغيّر العرض فقط. */
 if(typeof BAGS==='undefined'||typeof bag!=='function')return;
 const iB=()=>BAGS.findIndex(b=>b.id==='b17');
 if(iB()<0)return;
@@ -18,7 +18,8 @@ function hub(){try{if(typeof stop==='function')stop()}catch(e){}try{ROAD=null}ca
  <h2 class="bn">${T}</h2><p class="sub">رحلاتٌ أعمق من الحقائب</p>
  <div class="nbc">
  <button class="nbd${OPEN()?'':' rlkd'}" ${OPEN()?`data-bag="${iB()}"`:'disabled aria-disabled="true"'} style="--c:${B.color}"><span class="ni"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 18c-6-5-14-6-22-5v34c8-1 16 0 22 5 6-5 14-6 22-5V13c-8-1-16 0-22 5z"/><path d="M32 18v34"/></svg></span><span class="nt"><b>${B.name}</b><span>علوم القرآن: كيف نزل، وكيف جُمع وكُتب، وكيف نفهمه</span><small>${OPEN()?line(iB()):'مقفلة'}</small></span><i aria-hidden="true">‹</i></button>
- </div>${OPEN()?'<p class="nbn">ويُحفظ ما تتمّه من أبوابها.</p>':`<div class="rlkb">${LOCK}<b>مقفلة</b><span>تُفتح بعد أن تجتاز الامتحان الكامل.</span></div>`}</section>`;
+ <button class="nbd${OPEN()?'':' rlkd'}" ${OPEN()?'data-asl':'disabled aria-disabled="true"'} style="--c:#2f7a54"><span class="ni"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56V26M32 40c-9 0-14-5-14-13 9 0 14 5 14 13zM32 32c0-10 5-16 15-17 0 11-5 17-15 17zM20 56h24"/></svg></span><span class="nt"><b>أصلُها ثابت</b><span>التوحيد وأركان الإيمان، من «توحيد ربّ العبيد»</span><small>${OPEN()?'٧ أبواب، والباقي لاحقًا':'مقفلة'}</small></span><i aria-hidden="true">‹</i></button>
+ </div>${OPEN()?'<p class="nbn">ويُحفظ ما تتمّه من أبوابهما.</p>':`<div class="rlkb">${LOCK}<b>مقفلة</b><span>تُفتح بعد أن تجتاز الامتحان الكامل.</span></div>`}</section>`;
  window.scrollTo(0,0)}
 window.RIHLAT={open:hub};
 function patchHome(sec){const g=sec.querySelector('.bags');if(!g||g.dataset.rh)return;g.dataset.rh=1;
