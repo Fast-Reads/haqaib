@@ -8,10 +8,8 @@ html[data-wd=b13] #feed .sl:is([data-t=tale],[data-t=chat],[data-t=sum],[data-t=
 html[data-wd=b13] #feed .sl:is([data-t=game],[data-t=num]) .wst2{opacity:.75}
 @media (max-height:720px){.wst2{top:112px;height:calc(100% - 112px)}}
 @media (prefers-reduced-motion:no-preference){
-html[data-mg] .sl.mgo .wst2 .g path{animation:mgrun 6.5s calc(var(--i)*.83s + .5s) cubic-bezier(.4,.1,.5,1) infinite}
-html[data-mg] .sl.mgo .wst2 :is(.b,.g){animation:mgsway 9s ease-in-out infinite alternate}
-html[data-mg] .sl.mgo .wlt::before{animation:mgbr 4.6s ease-in-out infinite}
+html[data-mg] .sl.mgo .wst2 .g path{/* مرّة واحدة لكلّ بطاقة ثمّ سكون: كي لا تشتّت القارئ */animation:mgrun 4.2s calc(var(--i)*.14s + .4s) cubic-bezier(.4,.1,.5,1) 1 both}
+html[data-mg] .sl.mgo .wlt::before{animation:mgbr 4.2s .3s ease-in-out 1}
 }
-@keyframes mgrun{0%{stroke-dashoffset:7;opacity:0}12%{opacity:.95}60%{opacity:.7}78%,100%{stroke-dashoffset:-96;opacity:0}}
-@keyframes mgsway{from{transform:translateX(-2.5px)}to{transform:translateX(2.5px)}}
+@keyframes mgrun{0%{stroke-dashoffset:7;opacity:0}12%{opacity:.95}60%{opacity:.7}92%,100%{stroke-dashoffset:-96;opacity:0}}
 @keyframes mgbr{50%{transform:translate(-50%,-50%) scale(1.09)}}

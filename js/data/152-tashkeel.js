@@ -6,17 +6,19 @@
 function hqTashkeel(id,o){const b=BAGS.find(x=>x.id===id);if(!b)return;
  const bare=s=>s.replace(/[\u064B-\u0652]/g,''),EDGE=/^[«…\s]+|[»….!؟\s]+$/g,key=s=>bare(s).replace(EDGE,'');
  const M=new Map((o.hd||[]).map(h=>[key(h),h.replace(EDGE,'')])),MW=new Map((o.bw||[]).map(h=>[bare(h),h.split(' ')])),K=new Set(o.keep||[]),TK=new Set(o.titleKeep||[]);
- const light=(s,tl)=>s.replace(/[\u0621-\u0652]+/g,w=>(tl?TK:K).has(w)?w:w.replace(/[\u064B-\u0650\u0652]/g,''));
+ /* ما بين ﴿﴾ آيةٌ: لا يُمسّ أبدًا */
+ const light=(s,tl)=>s.split(/(﴿[^﴾]*﴾)/).map(p=>p[0]==='﴿'?p:p.replace(/[\u0621-\u0652]+/g,w=>(tl?TK:K).has(w)?w:w.replace(/[\u064B-\u0650\u0652]/g,''))).join('');
  const full=s=>{const h=M.get(key(s));return h?(s.match(/^[«…\s]+/)||[''])[0]+h+(s.match(/[»….!؟\s]+$/)||[''])[0]:null};
  /* hd=1: الأحاديث بين «» تُشكَّل كاملةً؛ غيرها يُخفَّف. الآيات بين ﴿﴾ لا تُمسّ */
  const txt=(s,hd)=>s.split(/(﴿[^﴾]*﴾)/).map(p=>p[0]==='﴿'?p:!hd?light(p):p.split(/(«[^«»]*»)/).map(x=>x[0]==='«'&&full(x)||light(x)).join('')).join('');
  const line=l=>typeof l==='string'?txt(l):l.p?{...l,p:txt(l.p)}:l.sm?{...l,sm:light(l.sm)}:l.q?{...l,q:full(l.q)||l.q,s:l.s&&light(l.s)}:l;
- b.titles.forEach(t=>{t.name=light(t.name,1);(t.cards||[]).concat(t.more||[]).forEach(c=>{
-  ['k','h'].forEach(f=>{if(typeof c[f]==='string')c[f]=light(c[f],1)});
+ const ttl=x=>/﴿/.test(x)?x:light(x,1);
+ b.titles.forEach(t=>{t.name=ttl(t.name);(t.cards||[]).concat(t.more||[]).forEach(c=>{
+  ['k','h'].forEach(f=>{if(typeof c[f]==='string')c[f]=ttl(c[f])});
   ['q','u'].forEach(f=>{if(typeof c[f]==='string')c[f]=txt(c[f])});
   ['r','x'].forEach(f=>{if(typeof c[f]==='string')c[f]=txt(c[f],1)});
   if(typeof c.s==='string')c.s=txt(c.s);
-  if(Array.isArray(c.o))c.o=c.o.map(x=>txt(x));
+  if(Array.isArray(c.o)&&!c.qf)c.o=c.o.map(x=>txt(x));
   if(Array.isArray(c.p))c.p=c.p.map(p=>p.map(x=>txt(x)));
   if(Array.isArray(c.b))c.b=c.b.map(x=>light(x,1));
   if(Array.isArray(c.m))c.m=c.m.map(m=>[m[0],txt(m[1])]);

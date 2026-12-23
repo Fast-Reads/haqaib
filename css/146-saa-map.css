@@ -167,3 +167,7 @@ html[data-bk=b14] #feed .sl .lines .ln:first-child:not(.qt){font:700 clamp(23px,
 html[data-bk=b14] #feed .sl :is(.rev small,.rsrc,.ste small,.stf span,.tlsm,.tlq small,.gwh,.lines .ln small){font:500 14px/1.8 "Noto Naskh Arabic",serif!important}
 html[data-bk=b14] #feed .endc p{font:500 17px/1.9 "Noto Naskh Arabic",serif!important}
 @media (max-height:720px){html[data-bk=b14] #feed .sl :is(.op,.oc){font-size:17px!important}html[data-bk=b14] #feed .sl :is(.rev p:not(.qr),.lines .ln:not(.qa,.qt,:first-child)){font-size:16.5px!important;line-height:1.8!important}}
+/* آيةٌ وحدها في سطر: بخطّ المصحف دائمًا */
+html[data-bk=b14] #feed .sl :is(.lines .ln.qa,.lines .ln.qa:first-child:not(.qt),.rev p.qa){font:400 23px/2.1 "Amiri Quran","Amiri",serif!important}
+html[data-bk=b14] #feed .sl .rev p.qa{font-size:20px!important}
+html[data-bk=b14] #feed .sl :is(.mi.qa,.mi .qa){font:400 18px/2 "Amiri Quran","Amiri",serif!important}

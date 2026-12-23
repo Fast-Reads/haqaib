@@ -1,4 +1,4 @@
-/* «المُضغة» (b13): خيوطُ ضوءٍ رفيعة تخرج من النور ويمرّ فيها بريقٌ هادئ. الكلام ثابت. ومن أوقف الحركة في جهازه يرى الخيوط ساكنة. */
+/* «المُضغة» (b13): خيوطُ ضوءٍ رفيعة تخرج من النور ويمرّ فيها بريقٌ هادئ مرّةً واحدة عند فتح البطاقة، ثمّ تسكن. الكلام ثابت. ومن أوقف الحركة في جهازه يرى الخيوط ساكنة. */
 (()=>{const D=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)');
 /* الخيوط: منحنياتٌ تبدأ عند النور وتنساب إلى الأسفل، متناظرةٌ تقريبًا كعروقٍ دقيقة */
 const strands=()=>{let base='',gl='';const T=[[-1,172,300,640],[-1,184,360,760],[-1,193,250,520],[-1,178,430,844],[1,174,320,700],[1,185,280,560],[1,193,390,790],[1,179,450,844]];
@@ -9,7 +9,7 @@ let io=null;
 const _r=run;run=function(){if(io){io.disconnect();io=null}const r=_r.apply(this,arguments);
  if(D.dataset.wd==='b13'){const f=document.getElementById('feed');if(!f)return r;
   f.querySelectorAll('.sl .bgx').forEach(b=>b.insertAdjacentHTML('beforeend',strands()));
-  if(!still.matches){D.dataset.mg='1';   io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('mgo',e.isIntersecting&&e.intersectionRatio>.3?true:e.target.classList.contains('mgo')&&e.intersectionRatio>0)}),{root:f,threshold:[0,.31]});
+  if(!still.matches){D.dataset.mg='1';   io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){e.target.classList.add('mgo');o.unobserve(e.target)}}),{root:f,threshold:[.61]});
    f.querySelectorAll('.sl').forEach(s=>io.observe(s))}else delete D.dataset.mg}
  return r};
 })();

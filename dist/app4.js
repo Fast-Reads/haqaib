@@ -2751,17 +2751,19 @@ const st=()=>{const a=document.getElementById('app');if(a)mo.observe(a,{childLis
 function hqTashkeel(id,o){const b=BAGS.find(x=>x.id===id);if(!b)return;
  const bare=s=>s.replace(/[\u064B-\u0652]/g,''),EDGE=/^[«…\s]+|[»….!؟\s]+$/g,key=s=>bare(s).replace(EDGE,'');
  const M=new Map((o.hd||[]).map(h=>[key(h),h.replace(EDGE,'')])),MW=new Map((o.bw||[]).map(h=>[bare(h),h.split(' ')])),K=new Set(o.keep||[]),TK=new Set(o.titleKeep||[]);
- const light=(s,tl)=>s.replace(/[\u0621-\u0652]+/g,w=>(tl?TK:K).has(w)?w:w.replace(/[\u064B-\u0650\u0652]/g,''));
+ /* ما بين ﴿﴾ آيةٌ: لا يُمسّ أبدًا */
+ const light=(s,tl)=>s.split(/(﴿[^﴾]*﴾)/).map(p=>p[0]==='﴿'?p:p.replace(/[\u0621-\u0652]+/g,w=>(tl?TK:K).has(w)?w:w.replace(/[\u064B-\u0650\u0652]/g,''))).join('');
  const full=s=>{const h=M.get(key(s));return h?(s.match(/^[«…\s]+/)||[''])[0]+h+(s.match(/[»….!؟\s]+$/)||[''])[0]:null};
  /* hd=1: الأحاديث بين «» تُشكَّل كاملةً؛ غيرها يُخفَّف. الآيات بين ﴿﴾ لا تُمسّ */
  const txt=(s,hd)=>s.split(/(﴿[^﴾]*﴾)/).map(p=>p[0]==='﴿'?p:!hd?light(p):p.split(/(«[^«»]*»)/).map(x=>x[0]==='«'&&full(x)||light(x)).join('')).join('');
  const line=l=>typeof l==='string'?txt(l):l.p?{...l,p:txt(l.p)}:l.sm?{...l,sm:light(l.sm)}:l.q?{...l,q:full(l.q)||l.q,s:l.s&&light(l.s)}:l;
- b.titles.forEach(t=>{t.name=light(t.name,1);(t.cards||[]).concat(t.more||[]).forEach(c=>{
-  ['k','h'].forEach(f=>{if(typeof c[f]==='string')c[f]=light(c[f],1)});
+ const ttl=x=>/﴿/.test(x)?x:light(x,1);
+ b.titles.forEach(t=>{t.name=ttl(t.name);(t.cards||[]).concat(t.more||[]).forEach(c=>{
+  ['k','h'].forEach(f=>{if(typeof c[f]==='string')c[f]=ttl(c[f])});
   ['q','u'].forEach(f=>{if(typeof c[f]==='string')c[f]=txt(c[f])});
   ['r','x'].forEach(f=>{if(typeof c[f]==='string')c[f]=txt(c[f],1)});
   if(typeof c.s==='string')c.s=txt(c.s);
-  if(Array.isArray(c.o))c.o=c.o.map(x=>txt(x));
+  if(Array.isArray(c.o)&&!c.qf)c.o=c.o.map(x=>txt(x));
   if(Array.isArray(c.p))c.p=c.p.map(p=>p.map(x=>txt(x)));
   if(Array.isArray(c.b))c.b=c.b.map(x=>light(x,1));
   if(Array.isArray(c.m))c.m=c.m.map(m=>[m[0],txt(m[1])]);
@@ -2825,7 +2827,7 @@ const st=()=>{const a=document.getElementById('app');if(a)mo.observe(a,{childLis
 
 ;
 /* ==== js/feat/151-mudgha-motion.js ==== */
-/* «المُضغة» (b13): خيوطُ ضوءٍ رفيعة تخرج من النور ويمرّ فيها بريقٌ هادئ. الكلام ثابت. ومن أوقف الحركة في جهازه يرى الخيوط ساكنة. */
+/* «المُضغة» (b13): خيوطُ ضوءٍ رفيعة تخرج من النور ويمرّ فيها بريقٌ هادئ مرّةً واحدة عند فتح البطاقة، ثمّ تسكن. الكلام ثابت. ومن أوقف الحركة في جهازه يرى الخيوط ساكنة. */
 (()=>{const D=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)');
 /* الخيوط: منحنياتٌ تبدأ عند النور وتنساب إلى الأسفل، متناظرةٌ تقريبًا كعروقٍ دقيقة */
 const strands=()=>{let base='',gl='';const T=[[-1,172,300,640],[-1,184,360,760],[-1,193,250,520],[-1,178,430,844],[1,174,320,700],[1,185,280,560],[1,193,390,790],[1,179,450,844]];
@@ -2836,7 +2838,7 @@ let io=null;
 const _r=run;run=function(){if(io){io.disconnect();io=null}const r=_r.apply(this,arguments);
  if(D.dataset.wd==='b13'){const f=document.getElementById('feed');if(!f)return r;
   f.querySelectorAll('.sl .bgx').forEach(b=>b.insertAdjacentHTML('beforeend',strands()));
-  if(!still.matches){D.dataset.mg='1';   io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('mgo',e.isIntersecting&&e.intersectionRatio>.3?true:e.target.classList.contains('mgo')&&e.intersectionRatio>0)}),{root:f,threshold:[0,.31]});
+  if(!still.matches){D.dataset.mg='1';   io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){e.target.classList.add('mgo');o.unobserve(e.target)}}),{root:f,threshold:[.61]});
    f.querySelectorAll('.sl').forEach(s=>io.observe(s))}else delete D.dataset.mg}
  return r};
 })();

@@ -103,7 +103,7 @@ html[data-wd=b13] #feed .sl:is([data-t=tale],[data-t=chat],[data-t=sum],[data-t=
 
 /* ===== قِف هنا: الآية أوّلًا، وكلّ آية بلونها ===== */
 html[data-wd=b9]{--wb:#fff;--wi:#16242B;--wm:#56666E;--wa:var(--w9);--wat:#fff;--wl:#C5CED2;--wp:#F0F4F5;--wop:#fff;--wr:4px;--wt0:0px;--w9:#0E4A4F}
-html[data-wt=t2]{--w9:#7A3413}html[data-wt=t3]{--w9:#1F2A44}html[data-wt=t4]{--w9:#5A3A1A}html[data-wt=t5]{--w9:#2D3F7A}html[data-wt=t6]{--w9:#4A5320}html[data-wt=t7]{--w9:#5B2140}html[data-wt=t8]{--w9:#0B5A45}html[data-wt=t9]{--w9:#2A4F6E}
+html[data-wt=t10]{--w9:#4B2E5A}html[data-wt=t2]{--w9:#7A3413}html[data-wt=t3]{--w9:#1F2A44}html[data-wt=t4]{--w9:#5A3A1A}html[data-wt=t5]{--w9:#2D3F7A}html[data-wt=t6]{--w9:#4A5320}html[data-wt=t7]{--w9:#5B2140}html[data-wt=t8]{--w9:#0B5A45}html[data-wt=t9]{--w9:#2A4F6E}
 html[data-wd=b9] .top .ttl{visibility:hidden}
 html[data-wd=b9] .top .x{color:#fff!important;border-color:rgba(255,255,255,.55)!important}
 html[data-wd=b9] #feed .sl[data-i=end]{--wbg:var(--w9)}html[data-wd=b9] #feed .sl[data-i=end] :is(h2,p){color:#fff!important}html[data-wd=b9] #feed .sl[data-i=end] .cta{background:#fff!important;color:var(--w9)!important}html[data-wd=b9] #feed .sl[data-i=end] .ghost{background:none!important;color:#fff!important;border-color:rgba(255,255,255,.6)!important}
@@ -206,3 +206,8 @@ html[data-wd=b10] .pzs .wc:not(.hv,.y,.n,.g){background:#FBFCF7;border-color:#A9
 html[data-wd=b10] .pzs .wk:not(.n,.hv,.y,.g){background:#FBFCF7!important;border:1px solid #A9B58F}
 html[data-wd=b10] .pzs .mc .mb{background:#3E4F2E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cpath d='M36 12l7 7h10v10l7 7-7 7v10H43l-7 7-7-7H19V43l-7-7 7-7V19h10zM36 24l12 12-12 12-12-12z' fill='none' stroke='%23C9D5AE' stroke-width='1.8'/%3E%3C/svg%3E") center/64px no-repeat!important;border:0!important}
 html[data-wd=b10] .pzs .mc .mb>*{display:none!important}html[data-wd=b10] .pzs .mc .mb{font-size:0!important}
+/* آيةٌ وحدها في سطر: بخطّ المصحف دائمًا */
+html[data-wd]:where(:not([data-wd=b10])) #feed .sl :is(.lines .ln.qa,.lines .ln.qa:first-child:not(.qt),.rev p.qa){font:400 23px/2.1 "Amiri Quran","Amiri",serif!important}
+html[data-wd]:where(:not([data-wd=b10])) #feed .sl .rev p.qa{font-size:20px!important}
+html[data-wd]:where(:not([data-wd=b10])) #feed .sl .ln:first-child .qa{font-size:1.02em;font-weight:400!important}
+html[data-wd]:where(:not([data-wd=b10])) #feed .sl .qa .gw,html[data-wd] #feed .sl .cm .qa,html[data-wd] #feed .sl .cm .qa *{font-family:"Amiri Quran","Amiri",serif!important}
