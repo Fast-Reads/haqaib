@@ -10,7 +10,7 @@ const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g
 const QUOTE='<svg viewBox="0 0 24 24"><path d="M10 6.5C6.6 7.6 4.5 10.3 4.5 13.9v3.6h5.2v-5.2H7.3c.2-1.9 1.4-3.3 3.3-3.9zm9.5 0c-3.4 1.1-5.5 3.8-5.5 7.4v3.6h5.2v-5.2h-2.4c.2-1.9 1.4-3.3 3.3-3.9z"/></svg>';
 const W={1:'مرّة واحدة',2:'مرّتان',3:'ثلاث مرّات',4:'أربع مرّات',5:'خمس مرّات',6:'ستّ مرّات',7:'سبع مرّات',8:'ثماني مرّات',9:'تسع مرّات',10:'عشر مرّات',100:'مئة مرّة'};
 const times=n=>W[n]||(ar(n)+(n<=10?' مرّات':' مرّة'));
-const th=()=>G&&G.t&&TH[G.t.id];
+const th=()=>G&&G.t&&G.t.hisn&&TH[G.t.id];/* hisn: أبواب «المُضغة» لها المعرّفات نفسها h1–h3 */
 const _h=zkHTML;
 zkHTML=function(c,i){const k=th();if(!k)return _h.apply(this,arguments);
  const L=zkList(G.t),p=L.findIndex(x=>x.c===c),q=!!c.q;
@@ -61,7 +61,7 @@ if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{clearTimeou
 /* بطاقة النهاية: أيقونة القسم فوق العنوان */
 const _e=end;end=function(){const r=_e.apply(this,arguments);const k=th();if(k){const e=document.querySelector('#endin .endc');if(e&&!e.querySelector('.zt-top'))e.insertAdjacentHTML('afterbegin',`<p class="zt-top">${ICON[k]}<span>طمأنينة</span></p>`)}return r};
 const _r=run;
-run=function(t,o){const k=t&&TH[t.id];if(k)document.documentElement.dataset.zt=k;else delete document.documentElement.dataset.zt;return _r.apply(this,arguments)};
+run=function(t,o){const k=t&&t.hisn&&TH[t.id];if(k)document.documentElement.dataset.zt=k;else delete document.documentElement.dataset.zt;return _r.apply(this,arguments)};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ztnx]');if(!b)return;e.stopPropagation();const f=document.getElementById('feed');if(f)f.scrollBy({top:f.clientHeight,behavior:'smooth'})},true);
 const app=document.getElementById('app');if(app)new MutationObserver(()=>{if(!document.getElementById('feed'))delete document.documentElement.dataset.zt}).observe(app,{childList:true});
 })();

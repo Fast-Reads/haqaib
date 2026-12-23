@@ -2198,7 +2198,7 @@ const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g
 const QUOTE='<svg viewBox="0 0 24 24"><path d="M10 6.5C6.6 7.6 4.5 10.3 4.5 13.9v3.6h5.2v-5.2H7.3c.2-1.9 1.4-3.3 3.3-3.9zm9.5 0c-3.4 1.1-5.5 3.8-5.5 7.4v3.6h5.2v-5.2h-2.4c.2-1.9 1.4-3.3 3.3-3.9z"/></svg>';
 const W={1:'مرّة واحدة',2:'مرّتان',3:'ثلاث مرّات',4:'أربع مرّات',5:'خمس مرّات',6:'ستّ مرّات',7:'سبع مرّات',8:'ثماني مرّات',9:'تسع مرّات',10:'عشر مرّات',100:'مئة مرّة'};
 const times=n=>W[n]||(ar(n)+(n<=10?' مرّات':' مرّة'));
-const th=()=>G&&G.t&&TH[G.t.id];
+const th=()=>G&&G.t&&G.t.hisn&&TH[G.t.id];/* hisn: أبواب «المُضغة» لها المعرّفات نفسها h1–h3 */
 const _h=zkHTML;
 zkHTML=function(c,i){const k=th();if(!k)return _h.apply(this,arguments);
  const L=zkList(G.t),p=L.findIndex(x=>x.c===c),q=!!c.q;
@@ -2249,7 +2249,7 @@ if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{clearTimeou
 /* بطاقة النهاية: أيقونة القسم فوق العنوان */
 const _e=end;end=function(){const r=_e.apply(this,arguments);const k=th();if(k){const e=document.querySelector('#endin .endc');if(e&&!e.querySelector('.zt-top'))e.insertAdjacentHTML('afterbegin',`<p class="zt-top">${ICON[k]}<span>طمأنينة</span></p>`)}return r};
 const _r=run;
-run=function(t,o){const k=t&&TH[t.id];if(k)document.documentElement.dataset.zt=k;else delete document.documentElement.dataset.zt;return _r.apply(this,arguments)};
+run=function(t,o){const k=t&&t.hisn&&TH[t.id];if(k)document.documentElement.dataset.zt=k;else delete document.documentElement.dataset.zt;return _r.apply(this,arguments)};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ztnx]');if(!b)return;e.stopPropagation();const f=document.getElementById('feed');if(f)f.scrollBy({top:f.clientHeight,behavior:'smooth'})},true);
 const app=document.getElementById('app');if(app)new MutationObserver(()=>{if(!document.getElementById('feed'))delete document.documentElement.dataset.zt}).observe(app,{childList:true});
 })();
@@ -2786,5 +2786,105 @@ hd:['نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ �
 bw:['وَلِكُلٍّ وِجْهَةٌ هُوَ مُوَلِّيهَا فَاسْتَبِقُوا الخَيْرَاتِ','احْرِصْ عَلَى مَا يُعْجِبُكَ وَاسْتَعِنْ بِاللهِ وَلَا تَعْجِزْ','احْرِصْ عَلَى مَا يَنْفَعُكَ وَاسْتَعِنْ بِاللهِ وَلَا تَعْجِزْ','إِنَّ اللهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّى يُغَيِّرُوا مَا بِأَنْفُسِهِمْ','وَأَنْ لَيْسَ لِلإِنْسَانِ إِلَّا مَا سَعَى'],
 cw:{'ينفعك':'يَنْفَعُكَ'},
 keep:['يُسأل','فيمَ','مَن','نبيَّه','الدينَ','دِيمة','قدَرُ','سُئلت','جِراب','فأيَّ','صاحبَ','فصُعق','يُرد','مَثَلٌ','متداوَل','جِدّوا','تُرجعك','يُسر','نرَ','انقطعتُ','فعلتُ','قرّرتَ','قرأتَها','أمسكتَ','أغلقتَ','وفتحتَ','أنهيتَ','وكنتَ','غيّرتَ','حفظتَه','عملتَ','تعِد'],titleKeep:['مَثَل']});
+
+;
+/* ==== js/feat/149-worlds.js ==== */
+/* عالمٌ لكلّ حقيبة من جوّا (القائمة تبقى موحّدة). html[data-wd=<الحقيبة>] و[data-wt=<الباب>] أثناء البطاقات فقط.
+   b13 المُضغة: نورٌ يشتدّ مع التقدّم · b9 قِف هنا: الآية أوّلًا · b6 سنّةٌ تعود: سماء اليوم من الفجر إلى النوم
+   b4 تعرّف على السور: صفحة مصحف بإطار · b11 ورتِّل: موجة الصوت · b12 نحن نقصُّ: أرض القصّة وأفقها · b10 الاستراحة: زخرفة الفناء */
+(()=>{const D=document.documentElement,W={b13:1};/* المنشور الآن: المُضغة فقط. الباقي جاهز وينتظر الموافقة: b9 b6 b4 b11 b12، وb10 في pzlShell أدناه */
+const wave=(w,h,y,a,n,ph)=>{let d=`M0 ${h}L0 ${y}`;for(let i=0;i<=40;i++){const x=i/40*w;d+=`L${x.toFixed(1)} ${(y+a*Math.sin(i/40*Math.PI*2*n+ph)+a*.4*Math.sin(i/40*Math.PI*2*n*2.3+ph*1.7)).toFixed(1)}`}return d+`L${w} ${h}Z`};
+const S=(vb,inn,cl='',par='xMidYMax slice')=>`<svg class="wsv ${cl}" viewBox="${vb}" preserveAspectRatio="${par}" aria-hidden="true">${inn}</svg>`;
+/* أرض القصّة: رمل، أو بحر، أو ليل، أو بستان، بحسب القصّة */
+const LAND={q1:'g',q1b:'s',q2:'w',q3:'s',q4:'n',q4b:'n',q5:'s',q6:'s',q7:'n',q8:'g',q8b:'s',q9:'w',q10:'w',q11:'w',q11b:'s',q11c:'n',q11e:'s',q11d:'s',q12:'w',q13:'g',q13b:'g',q14:'g',q14b:'w',q15:'s',q16:'n',q17:'g'};
+const DAY=['u1','u2','u3','u4','u5','u6','u7','u8'];
+const town=`<path d="M0 120V84h26V70h34v14h22V60h30v24h18V40l7-12 7 12v44h20V66q18-22 36 0v18h24V74h32v10h22V58h28v26h20V72h30v12h34v36z"/>`;
+const bg={
+ b13:(p)=>`<i class="wlt" style="--p:${p.toFixed(3)}"></i>`,
+ b9:()=>'',
+ b6:(p,t)=>{const k=Math.max(0,DAY.indexOf(t.id)),a=Math.PI*(.12+.76*k/7),x=50+42*Math.cos(a),y=30-20*Math.sin(a);return `<i class="wsun" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"></i>${k===7||k===0?'<i class="wst"></i>':''}${S('0 0 390 120',town,'wtown')}`},
+ b4:()=>'<i class="wfr"></i>'+['ctr','ctl','cbr','cbl'].map(c=>`<svg class="wcn ${c}" viewBox="0 0 40 40" aria-hidden="true"><path d="M40 0H0v40c0-9 5-14 12-14 0-8 6-14 14-14 0-7 5-12 14-12z"/><circle cx="9" cy="9" r="3"/></svg>`).join(''),
+ b11:(p,t,j)=>{let a='',b='';for(let i=0;i<=52;i++){const x=i/52,e=Math.sin(Math.PI*x),h=4+44*e*Math.abs(Math.sin(i*.93+j*1.7)*.62+Math.sin(i*.37+j)*.38),X=(382-x*374).toFixed(1),l=`M${X} ${(60-h/1).toFixed(1)}V${(60+h).toFixed(1)}`;if(x<=p+.02)a+=l;else b+=l}return S('0 0 390 120',`<path class="off" d="${b}"/><path class="on" d="${a}"/>`,'wwv','none')},
+ b12:(p,t)=>`<i class="wsun" style="left:${(84-68*p).toFixed(1)}%;--d:${(p*70).toFixed(0)}px"></i>`+S('0 0 390 230',`<path class="l1" d="${wave(390,230,74,20,1.1,.6)}"/><path class="l2" d="${wave(390,230,118,20,1.3,2.6)}"/><path class="l3" d="${wave(390,230,168,15,1.5,4.4)}"/>`,'wland','none')};
+const off=()=>{delete D.dataset.wd;delete D.dataset.wt;delete D.dataset.wl};
+function dress(id,t){const f=document.getElementById('feed');if(!f)return;const L=[...f.querySelectorAll('.sl')],n=L.length;
+ L.forEach((s,j)=>{const b=s.querySelector('.bgx');if(b)b.innerHTML=bg[id](n>1?j/(n-1):0,t,j);
+  if(id==='b9'&&s.dataset.i!=='end'){const inn=s.querySelector('.in'),v=inn&&inn.querySelector('.qv');if(!inn||inn.querySelector('.way'))return;const h=document.createElement('div');h.className='way';
+   if(v){h.appendChild(v)}else{const nm=t.name;h.innerHTML=/^﴿/.test(nm)?`<p class="qa">${nm}</p>`:`<p>${nm}</p>`}
+   inn.prepend(h)}})}
+const _r=run;run=function(t,o){const b=o&&o.bi!=null&&BAGS[o.bi],id=b&&W[b.id]&&!o.daily&&!o.rev&&!t.list?b.id:null;off();
+ if(id){D.dataset.wd=id;D.dataset.wt=t.id||'';if(id==='b12')D.dataset.wl=LAND[t.id]||'s'}
+ const r=_r.apply(this,arguments);if(id){dress(id,t);try{fitAll()}catch(e){}}return r};
+const _b=bag;bag=function(){off();return _b.apply(this,arguments)};
+const _h=home;home=function(){off();return _h.apply(this,arguments)};
+const B10=0;const _p=pzlShell;pzlShell=function(){off();if(B10)D.dataset.wd='b10';return _p.apply(this,arguments)};
+/* أيّ شاشة أخرى لا بطاقات فيها ولا لغز: يُرفع العالم */
+const mo=new MutationObserver(()=>{const a=document.getElementById('app');if(D.dataset.wd&&a&&!a.querySelector('#feed')&&!a.querySelector('.pzs'))off()});
+const st=()=>{const a=document.getElementById('app');if(a)mo.observe(a,{childList:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',st);else st();
+})();
+
+;
+/* ==== js/feat/151-mudgha-motion.js ==== */
+/* «المُضغة» (b13): خيوطُ ضوءٍ رفيعة تخرج من النور ويمرّ فيها بريقٌ هادئ. الكلام ثابت. ومن أوقف الحركة في جهازه يرى الخيوط ساكنة. */
+(()=>{const D=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)');
+/* الخيوط: منحنياتٌ تبدأ عند النور وتنساب إلى الأسفل، متناظرةٌ تقريبًا كعروقٍ دقيقة */
+const strands=()=>{let base='',gl='';const T=[[-1,172,300,640],[-1,184,360,760],[-1,193,250,520],[-1,178,430,844],[1,174,320,700],[1,185,280,560],[1,193,390,790],[1,179,450,844]];
+ T.forEach(([s,w,m,e],i)=>{const x=195,y=148,d=`M${x} ${y}C${x+s*w*.42} ${y+6+i%4*11} ${x+s*w*(.86+i%3*.06)} ${y+34+i%4*20} ${x+s*w} ${m}S${x+s*(w-7+i%3*7)} ${e-90} ${x+s*(w+3)} ${e}`;
+  base+=`<path d="${d}"/>`;gl+=`<path pathLength="100" style="--i:${i}" d="${d}"/>`});
+ return `<svg class="wst2" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="mgF" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="800"><stop offset="0" stop-color="#FFD9BC" stop-opacity=".62"/><stop offset=".45" stop-color="#F3B08F" stop-opacity=".22"/><stop offset="1" stop-color="#F3B08F" stop-opacity="0"/></linearGradient></defs><g class="b">${base}</g><g class="g">${gl}</g></svg>`};
+let io=null;
+const _r=run;run=function(){if(io){io.disconnect();io=null}const r=_r.apply(this,arguments);
+ if(D.dataset.wd==='b13'){const f=document.getElementById('feed');if(!f)return r;
+  f.querySelectorAll('.sl .bgx').forEach(b=>b.insertAdjacentHTML('beforeend',strands()));
+  if(!still.matches){D.dataset.mg='1';   io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('mgo',e.isIntersecting&&e.intersectionRatio>.3?true:e.target.classList.contains('mgo')&&e.intersectionRatio>0)}),{root:f,threshold:[0,.31]});
+   f.querySelectorAll('.sl').forEach(s=>io.observe(s))}else delete D.dataset.mg}
+ return r};
+})();
+
+;
+/* ==== js/data/152-mudgha-tashkeel.js ==== */
+/* تشكيل «المُضغة» (b13). القاعدة:
+   ١) تشكيلٌ كامل: الآيات والأحاديث فقط (HD أدناه).
+   ٢) حركةٌ أو حركتان: كلمةٌ قد تُقرأ خطأً (KEEP).
+   ٣) بلا حركات، والشدّة تبقى: المواقف والأسئلة والأزرار والعناوين. */
+(()=>{const b=BAGS.find(x=>x.id==='b13');if(!b)return;
+const H=/[\u064B-\u0650\u0652]/g,bare=s=>s.replace(/[\u064B-\u0652]/g,'');
+const HD=['أَلَا وَإِنَّ فِي الجَسَدِ مُضْغَةً، إِذَا صَلَحَتْ صَلَحَ الجَسَدُ كُلُّهُ، وَإِذَا فَسَدَتْ فَسَدَ الجَسَدُ كُلُّهُ، أَلَا وَهِيَ القَلْبُ',
+'إِنَّ اللهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ',
+'فَمَنْ هَمَّ بِحَسَنَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللهُ لَهُ عِنْدَهُ حَسَنَةً كَامِلَةً','وَمَنْ هَمَّ بِسَيِّئَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللهُ لَهُ عِنْدَهُ حَسَنَةً كَامِلَةً',
+'وَرَجُلٌ تَصَدَّقَ بِصَدَقَةٍ فَأَخْفَاهَا حَتَّى لَا تَعْلَمَ شِمَالُهُ مَا تُنْفِقُ يَمِينُهُ',
+'السَّاعِي عَلَى الأَرْمَلَةِ وَالمِسْكِينِ كَالمُجَاهِدِ فِي سَبِيلِ اللهِ، أَوِ القَائِمِ اللَّيْلَ الصَّائِمِ النَّهَارَ','وَأَنَا وَكَافِلُ اليَتِيمِ فِي الجَنَّةِ هَكَذَا',
+'وَاللهِ إِنِّي لَأَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ فِي اليَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةً',
+'لَلَّهُ أَشَدُّ فَرَحًا بِتَوْبَةِ عَبْدِهِ مِنْ أَحَدِكُمْ إِذَا اسْتَيْقَظَ عَلَى بَعِيرِهِ قَدْ أَضَلَّهُ بِأَرْضِ فَلَاةٍ',
+'إِنَّ اللهَ عَزَّ وَجَلَّ يَبْسُطُ يَدَهُ بِاللَّيْلِ لِيَتُوبَ مُسِيءُ النَّهَارِ، وَيَبْسُطُ يَدَهُ بِالنَّهَارِ لِيَتُوبَ مُسِيءُ اللَّيْلِ، حَتَّى تَطْلُعَ الشَّمْسُ مِنْ مَغْرِبِهَا',
+'فَقَتَلَهُ، فَكَمَّلَ بِهِ مِئَةً','إِنَّمَا الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى',
+'مَا يُصِيبُ المُسْلِمَ مِنْ نَصَبٍ وَلَا وَصَبٍ، وَلَا هَمٍّ وَلَا حُزْنٍ… حَتَّى الشَّوْكَةِ يُشَاكُهَا، إِلَّا كَفَّرَ اللهُ بِهَا مِنْ خَطَايَاهُ',
+'عَجَبًا لِأَمْرِ المُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، وَلَيْسَ ذَاكَ لِأَحَدٍ إِلَّا لِلْمُؤْمِنِ: إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ',
+'وَمَنْ يَتَصَبَّرْ يُصَبِّرْهُ اللهُ، وَمَا أُعْطِيَ أَحَدٌ عَطَاءً خَيْرًا وَأَوْسَعَ مِنَ الصَّبْرِ',
+'أَنْ تَعْبُدَ اللهَ كَأَنَّكَ تَرَاهُ، فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ','فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ',
+'احْفَظِ اللهَ يَحْفَظْكَ، احْفَظِ اللهَ تَجِدْهُ تُجَاهَكَ','يَا أَبَا بَكْرٍ، مَا ظَنُّكَ بِاثْنَيْنِ اللهُ ثَالِثُهُمَا',
+'لَوْ أَنَّكُمْ كُنْتُمْ تَوَكَّلُونَ عَلَى اللهِ حَقَّ تَوَكُّلِهِ، لَرُزِقْتُمْ كَمَا تُرْزَقُ الطَّيْرُ، تَغْدُو خِمَاصًا وَتَرُوحُ بِطَانًا',
+'هُمُ الَّذِينَ لَا يَسْتَرْقُونَ، وَلَا يَتَطَيَّرُونَ، وَلَا يَكْتَوُونَ، وَعَلَى رَبِّهِمْ يَتَوَكَّلُونَ',
+'قُلْ: آمَنْتُ بِاللهِ، فَاسْتَقِمْ','أَتْقَاهُمْ'];
+/* بطاقات الترتيب: كلمات الحديث أو الآية أو الدعاء */
+const BW=['إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى','لَا تَقْنَطُوا مِنْ رَحْمَةِ اللهِ إِنَّ اللهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا','إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُمْ بِغَيْرِ حِسَابٍ','اللَّهُمَّ إِنِّي أَسْأَلُكَ الهُدَى وَالتُّقَى وَالعَفَافَ وَالغِنَى'];
+const M=new Map(HD.map(h=>[bare(h),h])),MW=new Map(BW.map(h=>[bare(h),h.split(' ')]));
+const KEEP={'مضغة':'مُضغة','يكتب':'يُكتب','تكتب':'تُكتب','حسم':'حُسم','وزنت':'وُزنت','سئل':'سُئل','توفي':'تُوفّي','ذكر':0,'ودفن':'ودُفن','أدفن':'أُدفن','يشاكها':'يُشاكها','يعطاه':'يُعطاه','يعمل':0,'خماصا':'خِماصًا','بطانا':'بِطانًا','أطع':'أطِع','وصم':'وصُم','سأقدم':'سأُقدَّم','قلت':'قلتَ','أمرت':'أمرتُ','أدركت':'أدركتُ','وحمدت':'وحمدتُ','صمم':0,'تروى':'تُروى','عيال':0,'قف':'قِف','أذى':'أذًى','عذرتك':'عذرتُكِ','عليك':0,'آمنت':'آمنتُ','كنت':0,'فعلت':0};
+/* كلماتٌ يلتبس معناها أو إعرابها بلا حركتها، تبقى كما كُتبت */
+const AS=new Set(['مَن','ومَن','قاتلُ','قاتلَ','الموتُ','جبريلُ','النبيَّ','أجيرٌ','الملكَ','ذُكر','ذُكّر','يُقبل','يُعمل','كنتُ','وكنتُ','لصحبتُك']);
+const light=(s,tl)=>s.replace(/[\u0621-\u0652]+/g,w=>{if(!tl&&AS.has(w))return w;const k=KEEP[bare(w)];return k||w.replace(H,'')});
+const quote=s=>s.replace(/«([^«»]+)»/g,(a,x)=>{const e=(x.match(/[.!؟]$/)||[''])[0],h=M.get(bare(e?x.slice(0,-1):x));return h?'«'+h+e+'»':a});
+/* نصٌّ عاديّ: تُفصل عنه الآيات ﴿﴾ والأحاديث المعروفة قبل تخفيف التشكيل */
+const txt=(s,hd)=>s.split(/(﴿[^﴾]*﴾)/).map(p=>p[0]==='﴿'?p:hd?quote(p).split(/(«[^»]*»)/).map(x=>x[0]==='«'&&M.has(bare(x.replace(/[«».]/g,'')))?x:light(x)).join(''):light(p)).join('');
+b.titles.forEach(t=>{t.name=light(t.name,1);(t.cards||[]).concat(t.more||[]).forEach(c=>{
+ ['k','q','h','u'].forEach(f=>{if(typeof c[f]==='string')c[f]=txt(c[f])});
+ ['r','x'].forEach(f=>{if(typeof c[f]==='string')c[f]=txt(c[f],1)});
+ if(typeof c.s==='string')c.s=light(c.s);
+ if(Array.isArray(c.o))c.o=c.o.map(x=>txt(x));
+ if(c.p&&Array.isArray(c.p))c.p=c.p.map(p=>p.map(x=>light(x)));
+ if(c.m)c.m=c.m.map(m=>[m[0],txt(m[1])]);
+ if(c.w&&c.t==='build'){const w=MW.get(c.w.map(bare).join(' '));if(w)c.w=w}
+ if(c.l)c.l=c.l.map(l=>{if(typeof l==='string')return txt(l);if(l.p)return{...l,p:txt(l.p)};if(l.sm)return{...l,sm:light(l.sm)};if(l.q)return{...l,q:M.get(bare(l.q))||l.q,s:l.s&&light(l.s)};return l})})});
+})();
 
 ;
