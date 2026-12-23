@@ -1376,72 +1376,147 @@ html:is([data-lw],[data-bk=b3]) :is(#app,#feed) :is(.op,.n,.ti,.kind,.chip,.cta,
 html[data-bk=b8] #feed :is(.op,.kind,.n,.chip,.oc,.mi),html[data-bk=b8] #feed .op::before{transform:none!important;rotate:none!important}
 html[data-bk=b8] #feed *{font-style:normal!important}
 
-/* ==== css/144-saa-sunrise.css ==== */
-/* «إلّا ما سعى» (b14): شكل «شروق» (القالب ١). كريميّ دافئ، بطاقاتٌ بيضاء، وشمسٌ تطلع مع التقدّم. */
-html[data-bk=b14]{--sa-bg:#FBEFE2;--sa-ink:#4A2622;--sa-ac:#EE8B5A;--sa-mu:#8A4A3C;--sa-a1:#F7DCC8;--sa-a2:#F3C4A6;--sa-a3:#EE9F78}
-html[data-bk=b14] body,html[data-bk=b14] #feed{background:var(--sa-bg)!important}
-html[data-bk=b14] body::before,html[data-bk=b14] body::after{display:none!important}
-html[data-bk=b14] #feed .sl,html[data-bk=b14] #feed .sl .bgx{background:var(--sa-bg)!important;background-image:none!important}
+/* ==== css/146-saa-map.css ==== */
+/* «إلّا ما سعى» (b14): «خريطة السعي». حجريّ رصين، كحليّ، ونقطة طوبيّة لمكانك أنت. الخطّ «أميري» في كلّ شيء. */
+html[data-bk=b14]{--sm-bg:#E6EBE9;--sm-ink:#1D2B33;--sm-mu:#4A5B63;--sm-ac:#A03A1C;--sm-ln:#9FB0AD;--sm-top:36vh;--sm-f:"Amiri",serif}
+@supports (height:1dvh){html[data-bk=b14]{--sm-top:36dvh}}
+@media (max-height:700px){html[data-bk=b14]{--sm-top:27vh}}
+html[data-bk=b14],html[data-bk=b14] body,html[data-bk=b14] #app,html[data-bk=b14] #feed{background:var(--sm-bg)!important}
+html[data-bk=b14] body::before,html[data-bk=b14] body::after,html[data-bk=b14] #app>.top::before,html[data-bk=b14] #app>.top::after{display:none!important}
+html[data-bk=b14] .smbg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+html[data-bk=b14] :is(#app,#feed,.top) *{font-style:normal!important}
+/* ===== صفحة الحقيبة ===== */
+html[data-bk=b14] #app>section.smap{position:relative;isolation:isolate;background:var(--sm-bg)!important;color:var(--sm-ink);min-height:100dvh;overflow:hidden}
+html[data-bk=b14] #app>section.smap::before,html[data-bk=b14] #app>section.smap::after,html[data-bk=b14] #app>section.scr.open.smap .hic{display:none!important}
+.smap .smbg{z-index:-2}
+.smap .smrt{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.smap .smrt path{fill:none;stroke:#6B7C83;stroke-width:2.6;stroke-dasharray:.1 8;stroke-linecap:round}
+.smap .smrt path.on{stroke:#1D2B33;stroke-width:3;stroke-dasharray:none}
+html[data-bk=b14] #app>section.scr.open.smap .bar :is(.x,.hqq){background:var(--sm-bg)!important;color:var(--sm-ink)!important;border:1.5px solid var(--sm-ink)!important;box-shadow:none!important;width:44px;height:44px}
+html[data-bk=b14] #app>section.scr.open.smap .bn{font:700 50px/1.4 var(--sm-f)!important;color:var(--sm-ink)!important;text-align:center!important;margin:4px 0 0!important}
+html[data-bk=b14] #app>section.scr.open.smap .sub{text-align:center!important;color:var(--sm-ink)!important;opacity:1!important;margin:4px 0 0!important}
+html[data-bk=b14] #app>section.scr.open.smap .sub .qa{display:block;font:400 clamp(20px,6vw,24px)/2 "Amiri Quran","Amiri",serif!important;color:var(--sm-ink)!important;background:none!important}
+html[data-bk=b14] #app>section.scr.open.smap .sub small{display:block;font:400 15px/1.6 var(--sm-f)!important;color:var(--sm-mu)!important}
+html[data-bk=b14] #app>section.scr.open.smap .lvh2{font:400 17px/1.7 var(--sm-f)!important;color:var(--sm-mu)!important;text-align:center!important;margin:14px 0 22px!important}
+html[data-bk=b14] #app>section.scr.open.smap .lvh2 b{font:inherit!important;color:inherit!important}
+html[data-bk=b14] #app>section.scr.open.smap .slbar{display:none!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti,html[data-bk=b14] #app>section.scr.open.smap .ti:is(:active,:hover){display:flex!important;align-items:center;gap:20px!important;width:auto!important;min-height:84px!important;margin:0!important;padding:8px 6px!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:var(--sm-ink)!important;transform:none!important;outline-offset:-4px;text-align:right}
+html[data-bk=b14] #app>section.scr.open.smap .ti::before,html[data-bk=b14] #app>section.scr.open.smap .ti::after{display:none!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti:nth-of-type(1),html[data-bk=b14] #app>section.scr.open.smap .ti:nth-of-type(7){margin-inline-start:0!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti:nth-of-type(2){margin-inline-start:44px!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti:nth-of-type(3){margin-inline-start:4px!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti:nth-of-type(4){margin-inline-start:58px!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti:nth-of-type(5){margin-inline-start:14px!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti:nth-of-type(6){margin-inline-start:50px!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti:nth-of-type(8){margin-inline-start:30px!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti .n{flex:none;width:44px!important;height:44px!important;margin:0!important;border-radius:50%!important;display:grid!important;place-items:center;background:var(--sm-bg)!important;border:2px solid #6B7C83!important;color:var(--sm-mu)!important;font:700 20px/1 var(--sm-f)!important;box-shadow:0 0 0 6px var(--sm-bg)!important;transform:none!important;rotate:none!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti .n::before,html[data-bk=b14] #app>section.scr.open.smap .ti .n::after{display:none!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti.dn .n{background:var(--sm-ink)!important;border-color:var(--sm-ink)!important;color:#fff!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti.cu .n{background:var(--sm-ac)!important;border-color:var(--sm-ac)!important;color:#fff!important;box-shadow:0 0 0 6px var(--sm-bg),0 0 0 8px var(--sm-ac)!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti h3{font:700 24px/1.4 var(--sm-f)!important;color:var(--sm-ink)!important;margin:0!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti.cu h3{font-size:28px!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti p{font:400 16px/1.5 var(--sm-f)!important;color:var(--sm-mu)!important;margin:0!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti p:empty{display:none}
+html[data-bk=b14] #app>section.scr.open.smap .ti .stars{font:inherit!important;color:inherit!important;letter-spacing:0!important}
+html[data-bk=b14] #app>section.scr.open.smap .ti.cu p{color:var(--sm-ac)!important;font-weight:700!important}
+/* ===== داخل المحطّة ===== */
+html[data-bk=b14] .top{background:none!important;box-shadow:none!important}
+html[data-bk=b14] .top .ttl{display:flex;flex-direction:column;align-items:center;font:700 23px/1.35 var(--sm-f)!important;color:var(--sm-ink)!important}
+html[data-bk=b14] .top .ttl[data-step]::before{content:attr(data-step);font:400 14px/1.3 var(--sm-f);color:var(--sm-mu);margin-bottom:5px}
+html[data-bk=b14] .top .x{background:var(--sm-bg)!important;color:var(--sm-ink)!important;border:1.5px solid var(--sm-ink)!important;box-shadow:none!important}
+.smtr{position:fixed;z-index:5;top:calc(max(14px,env(safe-area-inset-top)) + 70px);left:50%;width:min(300px,76vw);transform:translateX(-50%);pointer-events:none}
+html:not([data-bk=b14]) .smtr{display:none}
+.smtr svg{display:block;width:100%;overflow:visible}
+.smtr path{fill:none;stroke:#8A9A9E;stroke-width:2;stroke-dasharray:.1 6;stroke-linecap:round}
+.smtr path.on{stroke:#1D2B33;stroke-width:2.4;stroke-dasharray:none}
+.smtr circle{fill:#E6EBE9;stroke:#6B7C83;stroke-width:1.5}
+.smtr circle.on{fill:#1D2B33;stroke:#1D2B33}
+.smtr .me{fill:#A03A1C;stroke:#E6EBE9;stroke-width:3;paint-order:stroke;transition:cx .5s cubic-bezier(.2,.8,.2,1),cy .5s}
+html[data-bk=b14] #feed .sl,html[data-bk=b14] #feed .sl .bgx{background:var(--sm-bg)!important;color:var(--sm-ink)!important}
 html[data-bk=b14] #feed .sl .bgx::before,html[data-bk=b14] #feed .sl .bgx::after,html[data-bk=b14] #feed .sl::before,html[data-bk=b14] #feed .sl::after{display:none!important}
-/* الشمس الطالعة */
-.sasun{position:fixed;left:50%;bottom:0;width:min(150vw,720px);height:min(75vw,360px);transform:translate(-50%,calc((1 - var(--p,0)) * 52%));z-index:0;pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.sasun i{position:absolute;left:50%;bottom:-50%;border-radius:50%;transform:translateX(-50%)}
-.sasun i:nth-child(1){width:100%;aspect-ratio:1;background:#F7DCC8}
-.sasun i:nth-child(2){width:76%;aspect-ratio:1;background:#F3C4A6;bottom:calc(-50% * .76)}
-.sasun i:nth-child(3){width:52%;aspect-ratio:1;background:#EE9F78;bottom:calc(-50% * .52);box-shadow:0 0 60px rgba(238,139,90,.5)}
-html:not([data-bk=b14]) .sasun{display:none}
-html[data-bk=b14] #feed{position:relative;z-index:1;background:transparent!important}
-html[data-bk=b14] #feed .sl,html[data-bk=b14] #feed .sl .bgx{background:transparent!important}
-html[data-bk=b14] body{background:var(--sa-bg)!important}
-html[data-bk=b14] #feed .sl .in{color:var(--sa-ink)!important;text-align:center!important;overflow-y:auto!important;zoom:1!important}
-/* الرأس */
-html[data-bk=b14] .top .ttl{font:700 26px/1.25 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--sa-ink)!important;display:flex;flex-direction:column;align-items:center}
-html[data-bk=b14] .top .ttl[data-step]::before{content:attr(data-step);font:700 12px/1 'HQ Tajawal','Tajawal',sans-serif;color:var(--sa-mu);margin-bottom:4px}
-html[data-bk=b14] .top .x{background:#fff!important;color:var(--sa-ink)!important;border:0!important;box-shadow:0 4px 12px rgba(74,38,34,.08)!important}
-html[data-bk=b14] #feed .sl .kind{background:var(--sa-ac)!important;color:var(--sa-ink)!important;border:0!important;font:700 13px/1 'HQ Tajawal','Tajawal',sans-serif!important;padding:8px 14px!important;border-radius:99px!important;margin-inline:auto!important}
+html[data-bk=b14] #feed .sl .in{color:var(--sm-ink)!important;zoom:1!important;overflow-y:auto!important;scrollbar-width:none;padding-top:calc(max(14px,env(safe-area-inset-top)) + 110px)!important;padding-bottom:88px!important;padding-inline:24px!important}
+html[data-bk=b14] #feed .sl .kind{align-self:flex-start!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;font:700 19px/1.5 var(--sm-f)!important;color:var(--sm-ac)!important;transform:none!important;width:auto!important}
 html[data-bk=b14] #feed .sl .kind::before,html[data-bk=b14] #feed .sl .kind::after{display:none!important}
-html[data-bk=b14] #feed .sl .rsc{background:#fff!important;border:0!important;border-radius:50%!important;width:84px!important;height:84px!important;min-height:0!important;margin:0 auto 12px!important;display:grid!important;place-items:center;box-shadow:0 8px 24px rgba(238,139,90,.25)!important}
-html[data-bk=b14] #feed .sl .rsc svg{width:54px;height:54px}
-/* البطاقة البيضاء */
-html[data-bk=b14] #feed .sl :is(.lines,.gq,.sq){background:#fff!important;border-radius:28px!important;padding:20px 18px!important;box-shadow:0 10px 30px rgba(74,38,34,.07)!important;margin:10px 0!important}
-html[data-bk=b14] #feed .sl :is(.lines .ln,.rv p,.tlp,.stx p){font-family:"Noto Naskh Arabic",serif!important;font-weight:500!important;color:var(--sa-ink)!important;text-align:center!important;line-height:1.85!important}
-html[data-bk=b14] #feed .sl .lines .ln{font-size:21px!important}
-html[data-bk=b14] #feed .sl .lines .ln:first-child{font:700 27px/1.5 "Scheherazade New","Noto Naskh Arabic",serif!important}
-html[data-bk=b14] #feed .sl .lines .ln.sm{font-size:18px!important;color:var(--sa-mu)!important}
-html[data-bk=b14] #feed .sl :is(.qt,.lines .ln.qt){font-family:'Amiri',serif!important;font-size:24px!important;line-height:2!important;color:var(--sa-ink)!important;background:var(--sa-bg)!important;border:0!important;border-radius:20px!important;padding:14px!important;margin:10px 0!important}
-html[data-bk=b14] #feed .sl :is(.qt small,small){color:var(--sa-mu)!important}
-html[data-bk=b14] #feed .sl :is(.gq,.sq){font:700 26px/1.55 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--sa-ink)!important;text-align:center!important}
-html[data-bk=b14] #feed .sl :is(.op,.sb,.mi,.oc){background:#fff!important;border:2px solid var(--sa-a1)!important;color:var(--sa-ink)!important;font:600 18px/1.5 "Noto Naskh Arabic",serif!important;border-radius:20px!important;box-shadow:0 4px 14px rgba(74,38,34,.06)!important}
-html[data-bk=b14] #feed .sl .op::before{background:var(--sa-ac)!important;color:var(--sa-ink)!important}
-html[data-bk=b14] #feed .sl :is(.op,.oc).ok{background:#E6F4E8!important;border-color:#5FAF73!important}
-html[data-bk=b14] #feed .sl :is(.op,.oc).no{background:#FDE6E1!important;border-color:#E0705A!important}
-html[data-bk=b14] #feed .sl .rv{background:#fff!important;border:0!important;border-radius:22px!important;color:var(--sa-ink)!important;box-shadow:0 8px 24px rgba(74,38,34,.07)!important}
-html[data-bk=b14] #feed .sl :is(.cta,button.cta){background:var(--sa-ink)!important;color:#fff!important;border:0!important}
-html[data-bk=b14] #feed .sl .ghost{background:#fff!important;color:var(--sa-ink)!important;border:1px solid var(--sa-a2)!important}
-html[data-bk=b14] #feed .sl :is(h2,h3){color:var(--sa-ink)!important;font-family:"Scheherazade New","Noto Naskh Arabic",serif!important}
-html[data-bk=b14] #feed .swipe b{background:var(--sa-ink)!important;color:#fff!important}
-/* صفحة الحقيبة: درج الخطوات */
-html[data-bk=b14] #app>section.scr.open{position:relative;background:var(--sa-bg)!important;color:var(--sa-ink);min-height:100dvh;overflow:hidden;isolation:isolate}
-html[data-bk=b14] #app>section.scr.open::before,html[data-bk=b14] #app>section.scr.open::after{display:none!important}
-html[data-bk=b14] .sabg{position:absolute;left:50%;bottom:-170px;width:520px;height:340px;transform:translateX(-50%);border-radius:340px 340px 0 0;background:radial-gradient(circle at 50% 100%,#EE9F78 0 34%,#F3C4A6 34% 52%,#F7DCC8 52% 70%,transparent 70%);z-index:-1;pointer-events:none}
-html[data-bk=b14] #app>section.scr.open .hic{display:none!important}
-html[data-bk=b14] #app>section.scr.open .bar :is(.x,.hqq){background:#fff!important;color:var(--sa-ink)!important;border:0!important}
-html[data-bk=b14] #app>section.scr.open .bn{font:700 52px/1.3 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--sa-ink)!important;text-align:center}
-html[data-bk=b14] #app>section.scr.open :is(.sub,.lvh2){color:var(--sa-mu)!important;text-align:center}
-html[data-bk=b14] #app>section.scr.open .lvh2 b{color:var(--sa-ac)!important}
-html[data-bk=b14] #app>section.scr.open .slbar{background:var(--sa-a1)!important}html[data-bk=b14] #app>section.scr.open .slbar i{background:var(--sa-ac)!important}
-html[data-bk=b14] #app>section.scr.open .ti{background:#fff!important;border:0!important;border-radius:22px!important;box-shadow:0 8px 22px rgba(74,38,34,.07)!important;color:var(--sa-ink)!important}
-html[data-bk=b14] #app>section.scr.open .ti h3{font:700 22px/1.4 "Scheherazade New","Noto Naskh Arabic",serif!important;color:var(--sa-ink)!important}
-html[data-bk=b14] #app>section.scr.open .ti p{color:var(--sa-mu)!important}
-html[data-bk=b14] #app>section.scr.open .ti .n{background:var(--sa-ac)!important;color:var(--sa-ink)!important;border-radius:50%!important}
-html[data-bk=b14] #app>section.scr.open .ti.lk{opacity:.7}
-html[data-bk=b14] #app>section.scr.open .ti.lk .n{background:var(--sa-a1)!important;color:var(--sa-mu)!important}
-@media (max-height:720px){html[data-bk=b14] #feed .sl .lines .ln{font-size:19px!important}html[data-bk=b14] #feed .sl .lines .ln:first-child,html[data-bk=b14] #feed .sl :is(.gq,.sq){font-size:23px!important}html[data-bk=b14] #feed .sl :is(.lines,.gq,.sq){padding:14px!important}}
-html[data-bk=b14],html[data-bk=b14] #app{background:var(--sa-bg)!important}
-html[data-bk=b14] #app>.top,html[data-bk=b14] .top{background:transparent!important;box-shadow:none!important}
-html[data-bk=b14] #app>.top::before,html[data-bk=b14] #app>.top::after{display:none!important}
-/* كلّ شيءٍ مستقيم: لا خطّ مائل ولا رقعة في «إلّا ما سعى» */
-html[data-bk=b14] :is(#app,#feed,.top,#ov) *{font-style:normal!important}
-html[data-bk=b14] :is(#app,#feed,.top) :is(.bn,.ttl,h3,.tlh,.rvh){font-family:"Scheherazade New","Noto Naskh Arabic",serif!important;font-weight:700!important}
-html[data-bk=b14] :is(#app,#feed) :is(.op,.n,.sb,.mi,.oc,.ti,.kind,.rsc,.stb,.chip,.cta,.ghost),html[data-bk=b14] :is(#app,#feed) :is(.op,.n,.sb,.mi,.oc,.ti,.kind)::before,html[data-bk=b14] :is(#app,#feed) :is(.op,.n,.sb,.mi,.oc,.ti,.kind)::after{transform:none!important;rotate:none!important}
+html[data-bk=b14] #feed .sl .frm{font:700 26px/1.5 var(--sm-f)!important;color:var(--sm-ink)!important;text-align:right!important;align-self:flex-start!important}
+html[data-bk=b14] #feed .sl :is(.gq,.sq,.mq,.bq,.sph){font:700 clamp(25px,7.4vw,30px)/1.65 var(--sm-f)!important;color:var(--sm-ink)!important;text-align:right!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:6px 0 0!important}
+html[data-bk=b14] #feed .sl .sph{font-size:22px!important}
+/* الخيارات: سطورٌ نظيفة */
+html[data-bk=b14] #feed .sl :is(.opts,.ordl,.stc){display:block!important;margin:28px 0 0!important;padding:0!important;border-top:1.5px solid var(--sm-ink)}
+html[data-bk=b14] #feed .sl :is(.op,.oc){position:relative;display:flex!important;align-items:center;justify-content:flex-start;gap:14px;width:100%;min-height:64px!important;margin:0!important;padding:8px 10px!important;text-align:right!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--sm-ln)!important;border-radius:0!important;box-shadow:none!important;color:var(--sm-ink)!important;font:400 22px/1.5 var(--sm-f)!important;transform:none!important;rotate:none!important;text-decoration:none!important}
+html[data-bk=b14] #feed .sl .op::before{display:none!important}
+html[data-bk=b14] #feed .sl :is(.op,.oc):active{background:#D6DEDC!important}
+html[data-bk=b14] #feed .sl :is(.op,.oc).ok{background:var(--sm-ink)!important;color:#fff!important;border-color:var(--sm-ink)!important}
+html[data-bk=b14] #feed .sl .op.ok::after{content:"الجواب"!important;position:static!important;margin-inline-start:auto;padding:0!important;border:0!important;background:none!important;color:#C9D5D2!important;font:400 16px/1 var(--sm-f)!important;transform:none!important;animation:none!important}
+html[data-bk=b14] #feed .sl .op.bad{color:var(--sm-ac)!important}
+html[data-bk=b14] #feed .sl .op.bad::after{content:"اختيارك"!important;display:block!important;position:static!important;margin-inline-start:auto;font:400 16px/1 var(--sm-f);color:var(--sm-ac)}
+html[data-bk=b14] #feed .sl .op.dim{opacity:1!important;color:var(--sm-mu)!important}
+html[data-bk=b14] #feed .sl .oc b{border:1.5px solid #6B7C83!important;background:none!important;color:var(--sm-ink)!important;font:700 17px/1 var(--sm-f)!important}
+html[data-bk=b14] #feed .sl .oc.ok b{border-color:#fff!important;color:#fff!important}
+/* الجواب */
+html[data-bk=b14] #feed .sl .rev{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:20px 0 0!important;text-align:right!important;color:var(--sm-ink)!important}
+html[data-bk=b14] #feed .sl .rev b{font:700 20px/1.5 var(--sm-f)!important;color:var(--sm-ink)!important}
+html[data-bk=b14] #feed .sl .rev.no b{color:var(--sm-ac)!important}
+html[data-bk=b14] #feed .sl .rev p{font:400 20px/1.8 var(--sm-f)!important;color:var(--sm-ink)!important;margin:2px 0 0!important;text-align:right!important}
+html[data-bk=b14] #feed .sl .rev p.qr{font-family:"Amiri Quran","Amiri",serif!important;line-height:2.1!important}
+html[data-bk=b14] #feed .sl :is(.rev small,.rsrc,.ste small,.stf span){font:400 16px/1.7 var(--sm-f)!important;color:var(--sm-mu)!important}
+/* وصّل */
+html[data-bk=b14] #feed .sl .mtc{flex:0 1 auto!important;margin-top:26px!important;gap:14px!important;overflow:visible!important;align-content:start!important}
+html[data-bk=b14] #feed .sl .mi{min-height:56px;background:#F4F7F6!important;border:1.5px solid var(--sm-ln)!important;border-radius:4px!important;box-shadow:none!important;color:var(--sm-ink)!important;font:400 20px/1.5 var(--sm-f)!important;padding:8px 10px!important;transform:none!important}
+html[data-bk=b14] #feed .sl .mi.sel{border-color:var(--sm-ac)!important;box-shadow:inset 0 0 0 1px var(--sm-ac)!important}
+html[data-bk=b14] #feed .sl .mi.ok{background:var(--sm-ink)!important;border-color:var(--sm-ink)!important;color:#fff!important}
+/* صنّف */
+html[data-bk=b14] #feed .sl .sow b{font:700 clamp(32px,10vw,44px)/1.6 var(--sm-f)!important;color:var(--sm-ink)!important;border-bottom:2px solid var(--sm-ac);padding:0 12px}
+html[data-bk=b14] #feed .sl .sob{gap:12px!important}
+html[data-bk=b14] #feed .sl .sb{display:grid!important;place-items:center;height:auto!important;min-height:64px!important;margin:0!important;background:#F4F7F6!important;border:1.5px solid var(--sm-ink)!important;border-radius:4px!important;box-shadow:none!important;color:var(--sm-ink)!important;font:700 22px/1.4 var(--sm-f)!important;transform:none!important}
+html[data-bk=b14] #feed .sl .sb.good{background:var(--sm-ink)!important;color:#fff!important}
+html[data-bk=b14] #feed .sl .sb.bad{border-color:var(--sm-ac)!important;color:var(--sm-ac)!important}
+html[data-bk=b14] #feed .sl .sod i{border-color:#6B7C83!important;background:none}html[data-bk=b14] #feed .sl .sod i.on{background:var(--sm-ink)!important;border-color:var(--sm-ink)!important}
+html[data-bk=b14] #feed .sl .sog em{display:block;font:700 19px/1.6 var(--sm-f)!important;color:var(--sm-ac)!important}
+/* رتّب الكلمات، واكتشف الخطأ، واختر نهايتك */
+html[data-bk=b14] #feed .sl .bdl{font:700 26px/2 var(--sm-f)!important;color:var(--sm-ink)!important}html[data-bk=b14] #feed .sl .bdl i{color:#6B7C83!important}
+html[data-bk=b14] #feed .sl .bw{min-height:46px;background:#F4F7F6!important;border:1.5px solid var(--sm-ln)!important;border-radius:4px!important;box-shadow:none!important;color:var(--sm-ink)!important;font:400 21px/1.5 var(--sm-f)!important;transform:none!important}
+html[data-bk=b14] #feed .sl .bw.qf{font-family:"Amiri Quran","Amiri",serif!important;line-height:1.9!important}
+html[data-bk=b14] #feed .sl .bw.bad{border-color:var(--sm-ac)!important;color:var(--sm-ac)!important}
+html[data-bk=b14] #feed .sl .spx{background:none!important;border:0!important;box-shadow:none!important;color:var(--sm-ink)!important;font:400 26px/2.1 var(--sm-f)!important}
+html[data-bk=b14] #feed .sl .stx p{font-family:var(--sm-f)!important;font-weight:400!important;color:var(--sm-ink)!important;text-align:right!important}
+html[data-bk=b14] #feed .sl .ste{background:#F4F7F6!important;border:0!important;border-top:2px solid var(--sm-ac)!important;border-radius:0!important;box-shadow:none!important}
+html[data-bk=b14] #feed .sl .ste p{font:400 19px/1.8 var(--sm-f)!important;color:var(--sm-ink)!important}
+html[data-bk=b14] #feed .sl .ste b{font:700 17px/1.4 var(--sm-f)!important;background:none!important;border:0!important;color:var(--sm-ac)!important;padding:0!important}
+/* المَثَل */
+html[data-bk=b14] #feed .sl .tale{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html[data-bk=b14] #feed .sl .tlh{font:700 30px/1.5 var(--sm-f)!important;color:var(--sm-ink)!important;text-align:right!important;margin:0 0 6px!important}
+html[data-bk=b14] #feed .sl :is(.tlp,.tlq){font-family:var(--sm-f)!important;font-size:21px!important;line-height:1.8!important;color:var(--sm-ink)!important;text-align:right!important;font-weight:400!important}
+html[data-bk=b14] #feed .sl .tlq.qa{font-family:"Amiri Quran","Amiri",serif!important;line-height:2.1!important}
+html[data-bk=b14] #feed .sl :is(.tlsm,.tlq small,.gwh){font:400 16px/1.7 var(--sm-f)!important;color:var(--sm-mu)!important;text-align:right!important}
+html[data-bk=b14] #feed .sl .tlnx{font:700 19px/1.4 var(--sm-f)!important;color:var(--sm-ac)!important}
+/* بطاقة الافتتاح والوقفة: خريطة فوق، وكلامٌ على كحليّ */
+html[data-bk=b14] #feed .sl[data-t=reel]{background:var(--sm-ink)!important}
+html[data-bk=b14] #feed .sl[data-t=reel] .bgx{background:linear-gradient(var(--sm-bg) var(--sm-top),var(--sm-ink) var(--sm-top))!important}
+html[data-bk=b14] #feed .sl[data-t=reel] .in{padding-top:var(--sm-top)!important;padding-inline:28px!important;color:#fff!important;overflow:visible!important}
+html[data-bk=b14] #feed .sl[data-t=reel] .rsc{display:block!important;position:absolute!important;top:0;left:50%;width:100vw!important;height:var(--sm-top)!important;min-height:0!important;margin:0!important;padding:0!important;transform:translateX(-50%)!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}
+html[data-bk=b14] #feed .sl[data-t=reel] .rsc svg{width:100%!important;height:100%!important;animation:none!important}
+html[data-bk=b14] #feed .sl[data-t=reel] .kind{color:#E9A68E!important;margin-top:24px!important}
+html[data-bk=b14] #feed .sl[data-t=reel] .lines{flex:0 1 auto!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;padding:0!important;margin:4px 0 0!important;background:none!important;box-shadow:none!important}
+html[data-bk=b14] #feed .sl .lines .ln{font:400 21px/1.75 var(--sm-f)!important;color:#D5DEDC!important;text-align:right!important;background:none!important;border:0!important;padding:0!important;margin:0!important;opacity:1!important}
+html[data-bk=b14] #feed .sl .lines .ln:first-child:not(.qt){font:700 clamp(27px,8vw,33px)/1.5 var(--sm-f)!important;color:#fff!important}
+html[data-bk=b14] #feed .sl .lines .ln.sm{font-size:19px!important;color:#E9A68E!important}
+html[data-bk=b14] #feed .sl .lines .ln.qt{font:400 25px/2 var(--sm-f)!important;color:#fff!important;border-top:1px solid #4A5B63!important;border-radius:0!important;box-shadow:none!important;padding-top:12px!important;margin-top:12px!important}
+html[data-bk=b14] #feed .sl .lines .ln.qt.qa{font-family:"Amiri Quran","Amiri",serif!important}
+html[data-bk=b14] #feed .sl .lines .ln.qt::before,html[data-bk=b14] #feed .sl .lines .ln.qt::after{border:0;background:none!important;height:auto!important;position:static!important;color:inherit!important}
+html[data-bk=b14] #feed .sl .lines .ln small{font:400 16px/1.6 var(--sm-f)!important;color:#B4C2C0!important;background:none!important}
+html[data-bk=b14] #feed .sl[data-t=reel] .rsrc{margin:auto 0 34px!important;padding-top:12px;text-align:center!important;color:#B4C2C0!important}
+/* الأزرار والنهاية */
+html[data-bk=b14] #feed .swipe{background:var(--sm-ac)!important;box-shadow:none!important;color:#fff!important;border:0!important}html[data-bk=b14] #feed .swipe::before{border-color:var(--sm-ac)!important}
+html[data-bk=b14] #feed .swipe b{background:none!important;color:#fff!important}
+html[data-bk=b14] #feed .sl :is(.cta,.ghost){min-height:54px;border-radius:6px!important;box-shadow:none!important;font:700 20px/1.4 var(--sm-f)!important;transform:none!important}
+html[data-bk=b14] #feed .sl .cta{background:var(--sm-ac)!important;color:#fff!important;border:0!important}
+html[data-bk=b14] #feed .sl .ghost{background:none!important;color:var(--sm-ink)!important;border:1.5px solid var(--sm-ink)!important}
+html[data-bk=b14] #feed .endc{color:var(--sm-ink)!important;background:none!important;box-shadow:none!important;border:0!important}
+html[data-bk=b14] #feed .endc .lvk{background:none!important;border:0!important;padding:0!important;font:400 18px/1.5 var(--sm-f)!important;color:var(--sm-mu)!important}
+html[data-bk=b14] #feed .endc h2{font:700 42px/1.4 var(--sm-f)!important;color:var(--sm-ink)!important}
+html[data-bk=b14] #feed .endc p{font:400 20px/1.8 var(--sm-f)!important;color:var(--sm-mu)!important}
+html[data-bk=b14] #feed .endc .big{font:700 54px/1.2 var(--sm-f)!important;color:var(--sm-ac)!important}html[data-bk=b14] #feed .endc .big small{font:400 22px/1 var(--sm-f)!important;color:var(--sm-mu)!important}
+@media (max-height:720px){html[data-bk=b14] #feed .sl :is(.op,.oc){min-height:52px!important;font-size:20px!important}html[data-bk=b14] #feed .sl :is(.opts,.ordl,.stc){margin-top:16px!important}html[data-bk=b14] #feed .sl .lines .ln{font-size:19px!important;line-height:1.6!important}html[data-bk=b14] #feed .sl .lines .ln.qt{font-size:22px!important;line-height:1.8!important}html[data-bk=b14] #feed .sl .mi{min-height:46px}}
+@media (prefers-reduced-motion:reduce){.smtr .me{transition:none}}
+@media (max-height:700px){html[data-bk=b14] #feed .sl[data-t=reel] .rsc svg{transform:translateY(20%) scale(1.02)!important}}
 
