@@ -1,0 +1,7 @@
+/* «رحلات»: خانة كلمة السرّ */
+.rpw{margin-top:18px;padding:16px;border-radius:16px;background:rgba(var(--k-paperr),.85);color:var(--k-2a241c)}
+.rpw label{display:block;font-size:15.5px;line-height:1.7;margin-bottom:10px}.rpw>div{display:flex;gap:8px}
+.rpw input{flex:1;min-width:0;min-height:48px;border:1px solid rgba(var(--k-inkr),.3);border-radius:12px;background:#fff;color:#111;font:16px/1.4 sans-serif;padding:0 14px;text-align:center}
+.rpw button{min-height:48px;padding:0 20px;border-radius:12px;background:var(--ac);color:#fff;font:700 16px 'Noto Naskh Arabic',serif}.rpw button:disabled{opacity:.6}
+.rpw p{margin:8px 0 0;min-height:22px;font-size:14.5px;color:#a3261b}
+.rhs .nbd.rlkd{opacity:.6}

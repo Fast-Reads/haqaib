@@ -1,0 +1,42 @@
+/* «بينَ الدفّتين»: عرض «الكتاب كاملًا» (hqBdMode=book) — ورقة بيضاء، حبر أسود، وعناوين حمراء */
+.bkf,.bkf-idx{--b-ink:#111;--b-dim:#5c5c5c;--b-hair:#cfcfcf;--b-red:#b3120c;color:var(--b-ink);font:400 20px/1.9 'Amiri',serif}
+.bkf{background:#fff;min-height:100dvh;padding:max(10px,env(safe-area-inset-top)) max(20px,calc(50% - 300px)) max(60px,env(safe-area-inset-bottom))}
+.bkf *,.bkf-idx *{box-sizing:border-box;min-width:0}.bkf :is(h1,h2,h3,p),.bkf-idx :is(h3,p){margin:0;text-align:start}
+.bkf button,.bkf-idx button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;cursor:pointer;box-shadow:none}
+.bkf-top{text-align:center}.bkf-top>div{display:flex;justify-content:space-between;align-items:center;font-size:18px}.bkf-top>div span{color:var(--b-dim)}
+.bkf .bk-lk{color:var(--b-red);min-height:44px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.bkf-top p{text-align:center!important;color:var(--b-red);font-size:19px}.bkf-top h1{text-align:center!important;font:700 33px/1.5 'Amiri',serif;margin-top:8px}
+.bkf-tabs{display:flex;position:sticky;top:0;z-index:5;background:#fff;margin:12px 0 18px;border-block:1px solid var(--b-ink)}.bkf-tabs button{flex:1;min-height:48px;font-size:19px;color:var(--b-dim)}.bkf-tabs button[aria-selected=true]{color:var(--b-red);font-weight:700}
+.bkf h3{font:700 23px/1.5 'Amiri',serif;margin:26px 0 4px;color:var(--b-red);scroll-margin-top:66px}
+.bkf .bk-rd p{margin:0 0 10px;scroll-margin-top:66px}.bkf .bk-rd p.bk-li{padding-inline-start:20px}.bkf .bk-ay{font-weight:700}.bkf .bk-here{background:#f3ece0}
+.bkf .bk-key,.bkf .bk-n{color:var(--b-dim);font-size:17px}.bkf .bk-key{margin-bottom:12px}
+.bkf .bk-toc{margin-bottom:14px}.bkf .bk-toc summary{color:var(--b-red);min-height:44px;cursor:pointer}.bkf .bk-toc button{display:block;width:100%;text-align:start;min-height:42px;line-height:1.6;padding:3px 0}
+.bkf .bk-nx{display:flex;justify-content:space-between;gap:10px;margin-top:30px;border-top:1px solid var(--b-ink);padding-top:12px}
+.bkf .bk-qa{border-bottom:1px solid var(--b-hair);padding:10px 0}.bkf .bk-qa summary{font-weight:700;line-height:1.7;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px;cursor:pointer}.bkf .bk-qa summary::-webkit-details-marker{display:none}.bkf .bk-qa summary::after{content:'+';color:var(--b-red);font-size:26px;line-height:1.2}.bkf .bk-qa[open] summary::after{content:'−'}.bkf .bk-qa p{line-height:1.8;padding-bottom:6px}.bkf .bk-qa p b{color:var(--b-red)}
+.bkf h2{font:700 23px/1.5 'Amiri',serif;margin-bottom:8px!important}.bkf .bk-now{border:1px solid var(--b-ink);padding:18px 12px;text-align:center;font-size:23px;font-weight:700;line-height:1.6}
+.bkf .bk-bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}.bkf .bk-bk button{width:100%;min-height:52px;border:1px solid var(--b-ink);font-weight:700;line-height:1.4}.bkf .bk-bk ul{list-style:none;padding:6px 0;margin:0;font-size:17px;line-height:1.7;color:var(--b-dim)}
+.bkf .bk-opt{display:flex;gap:10px;width:100%;text-align:start;min-height:52px;padding:8px 2px;border-bottom:1px solid var(--b-hair);line-height:1.7}.bkf .bk-opt::before{content:attr(data-bkfm);color:var(--b-red);flex:none;min-width:22px}
+.bkf .bk-good{font-weight:700;text-decoration:underline;text-underline-offset:7px}.bkf .bk-bad{color:var(--b-dim)}.bkf .bk-bad::after{content:'✗';margin-inline-start:auto;color:var(--b-red)}
+.bkf .bk-msg{min-height:58px;padding:10px 0;line-height:1.7}.bkf .bk-btn{min-height:48px;padding:4px 22px;border:1px solid var(--b-ink);font-weight:700;margin:12px 0 0 8px}
+.bkf :focus-visible,.bkf-idx :focus-visible{outline:2px solid var(--b-red);outline-offset:3px}
+/* الفهرس داخل صفحة الحقيبة */
+.bkf-idx{background:#fff;border-radius:6px;padding:16px 18px 20px;margin-top:14px}
+.bkf-idx h3{color:var(--b-red);font:700 20px/1.5 'Amiri',serif;margin-top:18px!important}
+.bkf-idx .bk-row{display:flex;align-items:baseline;width:100%;min-height:46px;text-align:start;line-height:1.6;padding:5px 0}.bkf-idx .bk-row i{flex:1;border-bottom:2px dotted var(--b-hair);margin:0 8px;min-width:14px}.bkf-idx .bk-row span:last-child{flex:none;color:var(--b-dim);font-size:18px}
+.bkf-idx input{width:100%;min-height:48px;border:0;border-bottom:1px solid var(--b-ink);border-radius:0;background:none;font:inherit;font-size:19px;color:inherit;padding:4px 2px}
+.bkf-idx .bk-hit{display:block;width:100%;text-align:start;padding:10px 0;border-bottom:1px solid var(--b-hair);line-height:1.7}.bkf-idx .bk-hit small{color:var(--b-red);display:block;font-size:16px}
+.bkf-idx .bk-lk{color:var(--b-red);min-height:44px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.scr.bkfon>.ti{display:none}body:has(.bkf) .hqmore,body:has(.bkf-idx) .hqmore{display:none}
+.hic.bdset-btn{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bdskin .zsk{width:22px;height:22px;border-radius:7px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.bdskin .c1{background:linear-gradient(135deg,#74cfdd 50%,#e8642c 50%)}
+.bdskin .c2{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 7h10' stroke='%23b3120c' stroke-width='2'/%3E%3Cpath d='M4 11h14M4 14h14M4 17h9' stroke='%23111' stroke-width='1.2'/%3E%3C/svg%3E") center/100% no-repeat}
+
+/* لوحة الإعدادات: شكل «إعدادات الأذكار» نفسه، بأصنافٍ مستقلّة */
+.bdset{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;padding:16px 14px calc(16px + env(safe-area-inset-bottom));background:rgba(20,14,6,.35);opacity:0;transition:opacity .2s}
+.bdset.on{opacity:1}
+.bdset-c{width:100%;max-width:440px;background:var(--k-fffaf2,#fffaf2);border-radius:22px;padding:14px 16px 18px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.25);transform:translateY(16px);transition:transform .25s}
+.bdset.on .bdset-c{transform:none}
+.bdset-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font:700 16px "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),.9)}
+.bdset-x{border:0;background:none;width:34px;height:34px;font-size:16px;color:rgba(var(--k-inkr),.6)}
+.bdset .zdlbl{margin-top:6px}.bdset .zdseg{margin-bottom:10px}

@@ -1,0 +1,84 @@
+/*BD-BOOK*/(function(){
+/* «بينَ الدفّتين» (b17): «إعدادات بينَ الدفّتين» خلف أيقونة الحقيبة، وفيها طريقة القراءة: «بطاقات» (الحاليّ) أو «الكتاب كاملًا».
+   الكتاب: نصّ «المفيد في علوم الكتاب المجيد» مع مراجعة وتمرين واختبار لكلّ باب، من books/bayna-daffatayn.enc (مشفَّر بكلمة سرّ «رحلات»، يُنزَّل عند الطلب فقط).
+   يُحفظ على الجهاز: hqBdMode، hqBdBook (التقدّم). لا يمسّ البطاقات ولا تقدّمها. */
+const DATA='books/bayna-daffatayn.enc?v=dd42a2fa28';
+if(typeof BAGS==='undefined'||typeof bag!=='function')return;
+const iB=()=>BAGS.findIndex(b=>b.id==='b17');if(iB()<0)return;
+const app=document.getElementById('app'),KM='hqBdMode',KS='hqBdBook',N=30;
+const mode=()=>{try{return localStorage.getItem(KM)==='book'}catch(e){return false}};
+let S={d:{},last:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KS)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KS,JSON.stringify(S))}catch(e){}};
+const ar=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[c]);
+const ay=s=>ar(esc(s)).replace(/﴿(?![٠-٩])[^﴾]*﴾/g,'<span class="bk-ay">$&</span>');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.replace(/[\u064b-\u065f\u0670\u0640\u06d6-\u06ed\u200e\u200f]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const ORD='الأوّل الثاني الثالث الرابع الخامس السادس السابع الثامن التاسع العاشر'.split(' '),ONE='الحادي الثاني الثالث الرابع الخامس السادس السابع الثامن التاسع'.split(' ');
+const bab=c=>'الباب '+(c<=10?ORD[c-1]:c<20?ONE[c-11]+' عشر':c===20?'العشرون':c<30?ONE[c-21]+' والعشرون':'الثلاثون');
+let D=null,P=null,cur=0,tab='r',jump=null,ret=0;
+const load=()=>P||(P=fetch(DATA).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>RIHPASS.dec(t)).then(t=>D=JSON.parse(t)).catch(e=>{P=null;throw e}));
+const nam=c=>c?D.l[c].n:'مقدّمة';
+const $=s=>app.querySelector(s);
+
+/* ===== الإعدادات ===== */
+const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
+const close=()=>document.querySelectorAll('.bdset').forEach(x=>x.remove());
+function openSet(){close();const b=mode(),el=document.createElement('div');el.className='bdset';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','إعدادات بينَ الدفّتين');
+ el.innerHTML=`<div class="bdset-c"><div class="bdset-h"><b>إعدادات بينَ الدفّتين</b><button class="bdset-x" data-bdx aria-label="إغلاق">✕</button></div><p class="zdlbl">طريقة القراءة</p><div class="zdseg bdskin" role="group" aria-label="طريقة القراءة"><button data-bdm="" class="${b?'':'on'}" aria-pressed="${!b}"><i class="zsk c1" aria-hidden="true"></i>بطاقات</button><button data-bdm="book" class="${b?'on':''}" aria-pressed="${b}"><i class="zsk c2" aria-hidden="true"></i>الكتاب كاملًا</button></div></div>`;
+ document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'))}
+
+/* ===== الفهرس في صفحة الحقيبة ===== */
+function index(sec){sec.classList.add('bkfon');if(sec.querySelector('.bkf-idx'))return;
+ const w=document.createElement('div');w.className='bkf-idx';w.innerHTML='<p>يُحمَّل الكتاب…</p>';const f=sec.querySelector('.ti');sec.insertBefore(w,f);
+ load().then(()=>{if(!w.isConnected)return;const row=(c,n)=>`<button class="bk-row" data-bk="${c}"><span>${nam(c)}</span><i></i><span>${S.d[c]!=null?'تمّ':n}</span></button>`;
+  w.innerHTML=`<input type="search" placeholder="بحث في الكتاب" aria-label="بحث في الكتاب"><div class="bkf-h"></div><div class="bkf-l">${S.last?`<button class="bk-lk" data-bk="${S.last}">تابع من: ${nam(S.last)}</button>`:''}${row(0,'')}${D.p.map(p=>`<h3>${p.n}</h3>`+p.c.map(c=>row(c,ar(c))).join('')).join('')}</div>`;
+  let tm;w.querySelector('input').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>find(w,e.target.value),200)};
+  if(ret){scrollTo(0,ret);ret=0}},()=>{w.innerHTML='<p>لم يُحمَّل الكتاب. تأكّد من الاتصال، ثم أعد فتح الصفحة.</p>'})}
+function find(w,q){const v=norm(q.trim()),on=v.length>1;w.querySelector('.bkf-l').hidden=on;const h=w.querySelector('.bkf-h');if(!on){h.innerHTML='';return}
+ const r=D.b.map((x,i)=>[x,i]).filter(([x])=>norm(x[1]).includes(v));
+ h.innerHTML=`<p>${r.length?`عدد المواضع: ${ar(r.length)}${r.length>40?'، وهذه الأربعون الأولى':''}`:'لا نتائج.'}</p>`+r.slice(0,40).map(([x,i])=>`<button class="bk-hit" data-bkh="${i}"><small>${nam(x[0])}</small>${ar(esc(x[1].length>170?x[1].slice(0,170)+'…':x[1]))}</button>`).join('')}
+
+/* ===== الباب ===== */
+function show(c,t){cur=c;tab=t||'r';if(c){S.last=c;save()}const l=D.l[c];
+ const T=c?[['r','المتن'],['f','مراجعة'],...(l.g?[['g','تمرين']]:[]),['q','اختبار']]:[];
+ app.innerHTML=`<section class="bkf"><header class="bkf-top"><div><button class="bk-lk" data-bkx aria-label="رجوع">الفهرس</button><span>بينَ الدفّتين</span></div>${c?`<p>${bab(c)}</p>`:''}<h1>${nam(c)}</h1></header>${c?`<div class="bkf-tabs" role="tablist">${T.map(([k,n])=>`<button role="tab" data-bkt="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>`:''}<div class="bkf-b" aria-live="polite"></div></section>`;
+ ({r:read,f:rev,g:l&&l.g&&l.g.k==='order'?order:sort,q:quiz})[tab]();
+ if(jump==null)scrollTo(0,0);else{const e=document.getElementById('bk'+jump);jump=null;if(e){e.classList.add('bk-here');e.scrollIntoView({block:'center'})}}
+ if(window.SYSBACK)SYSBACK.sync()}
+const body=h=>{const b=$('.bkf-b');b.innerHTML=h;return b};
+function read(){const c=cur,hs=[];const t=D.b.map((r,i)=>[r,i]).filter(([r])=>r[0]===c).map(([r,i])=>{const p=r[1],h=/[:؟]$/.test(p)&&p.length<75&&!/^[-\d]/.test(p)&&!/[﴿«]/.test(p);if(h)hs.push([i,p.replace(/:$/,'')]);
+  return h?`<h3 id="bk${i}">${ay(p.replace(/:$/,''))}</h3>`:`<p id="bk${i}"${/^(-|\d+[-.])/.test(p)?' class="bk-li"':''}>${ay(p.replace(/^-\s*/,'– '))}</p>`}).join('');
+ body(`<div class="bk-rd">${hs.length>4?`<details class="bk-toc"><summary>عناوين الباب</summary>${hs.map(([i,x])=>`<button data-bkto="${i}">${ar(esc(x))}</button>`).join('')}</details>`:''}${c?'':'<p class="bk-key">كتاب «المفيد في علوم الكتاب المجيد» لحسن علي عبد الرحمن.</p>'}${t}<div class="bk-nx">${c?`<button class="bk-lk" data-bk="${c-1}">السابق</button>`:'<span></span>'}${c<N?`<button class="bk-lk" data-bk="${c+1}">${nam(c+1)}</button>`:''}</div></div>`)}
+function rev(){body('<p class="bk-key">أسئلة مبسّطة على أهمّ ما في الباب، وليست من نصّ المؤلّف. اضغط على السؤال لترى جوابه.</p>'+D.l[cur].f.map(([a,b])=>`<details class="bk-qa"><summary>${ay(a)}</summary><p><b>الجواب:</b> ${ay(b)}</p></details>`).join(''))}
+const again='<button class="bk-btn" data-bkt="g">إعادة</button>';
+function sort(){const g=D.l[cur].g,it=mix(g.i);let k=0,m=0;
+ const b=body(`<div><h2>${g.t}</h2><div class="bk-now"></div><p class="bk-msg">اختر الخانة المناسبة.</p><div class="bk-bk">${g.b.map((x,i)=>`<div><button data-bkfb="${i}">${ay(x)}</button><ul></ul></div>`).join('')}</div><div class="bk-fin"></div></div>`),q=s=>b.querySelector(s),st=()=>{q('.bk-now').innerHTML=ay(it[k][0])};st();
+ b.firstChild.onclick=e=>{const x=e.target.closest('[data-bkfb]');if(!x||k>=it.length)return;if(+x.dataset.bkfb!==it[k][1]){m++;q('.bk-msg').textContent='غير صحيح.';return}
+  x.nextElementSibling.insertAdjacentHTML('beforeend',`<li>${ay(it[k][0])}</li>`);k++;q('.bk-msg').textContent=k<it.length?`صحيح. بقي ${ar(it.length-k)}.`:'';if(k<it.length)st();else{q('.bk-now').textContent=m?`انتهى التمرين. عدد الأخطاء: ${ar(m)}`:'انتهى التمرين بلا خطأ';q('.bk-fin').innerHTML=again}}}
+function order(){const g=D.l[cur].g;let k=0;
+ const b=body(`<div><h2>${g.t}</h2><p class="bk-msg">اختر الأوّل، ثم الذي يليه.</p>${mix(g.i).map(x=>`<button class="bk-opt" data-bkfm="–" data-bkfo="${g.i.indexOf(x)}"><span>${ay(x)}</span></button>`).join('')}<div class="bk-fin"></div></div>`),q=s=>b.querySelector(s);
+ b.firstChild.onclick=e=>{const x=e.target.closest('[data-bkfo]');if(!x||x.dataset.bkfok)return;if(+x.dataset.bkfo!==k){q('.bk-msg').textContent='غير صحيح. هناك ما يسبقه.';return}
+  k++;x.dataset.bkfok=1;x.dataset.bkfm=ar(k);x.style.fontWeight=700;q('.bk-msg').textContent=k<g.i.length?'صحيح. ما الذي يليه؟':'انتهى الترتيب.';if(k===g.i.length){[...b.querySelectorAll('[data-bkfo]')].sort((a,c)=>a.dataset.bkfo-c.dataset.bkfo).forEach(y=>q('.bk-fin').before(y));q('.bk-fin').innerHTML=again}}}
+function quiz(){const c=cur,qs=D.l[c].q;let k=0,ok=0;
+ const draw=()=>{const Q=qs[k],b=body(`<div><p class="bk-n">السؤال ${ar(k+1)} من ${ar(qs.length)}</p><h2>${ay(Q[0])}</h2>${mix([1,2,3]).map((i,m)=>`<button class="bk-opt" data-bkfm="${'أبج'[m]}" data-bkfi="${i}"><span>${ay(Q[i])}</span></button>`).join('')}<div class="bk-msg"></div></div>`);
+  b.firstChild.onclick=e=>{const x=e.target.closest('[data-bkfi]');if(!x||x.disabled)return;const r=x.dataset.bkfi==='1';b.querySelectorAll('[data-bkfi]').forEach(y=>{y.disabled=true;if(y.dataset.bkfi==='1')y.classList.add('bk-good')});if(r)ok++;else x.classList.add('bk-bad');
+   const m=b.querySelector('.bk-msg');m.innerHTML=`<p><b>${r?'صحيح.':'خطأ.'}</b> ${ay(Q[4])}</p><button class="bk-btn">${k+1<qs.length?'السؤال التالي':'النتيجة'}</button>`;m.querySelector('.bk-btn').onclick=()=>{k++;k<qs.length?draw():end()}}};
+ const end=()=>{S.d[c]=Math.max(S.d[c]||0,ok);save();body(`<p>النتيجة: <b>${ar(ok)} من ${ar(qs.length)}</b></p>${c<N?`<button class="bk-btn" data-bk="${c+1}">${nam(c+1)}</button>`:''}<button class="bk-btn" data-bkt="q">إعادة الاختبار</button>`)};draw()}
+
+/* ===== الربط ===== */
+function scan(){const s=$(':scope>.scr.open');if(!s||!s.querySelector(`[data-play^="${iB()}."]`)){if(!s)close();return}
+ const h=s.querySelector('.bar .hic');if(h&&!h.classList.contains('bdset-btn')){h.classList.add('bdset-btn');h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-label','إعدادات بينَ الدفّتين');h.insertAdjacentHTML('beforeend','<i class="zkset-g" aria-hidden="true">'+GEAR+'</i>')}
+ if(mode())index(s)}
+document.addEventListener('click',e=>{const x=s=>e.target.closest&&e.target.closest(s);let b;const stop=()=>{e.stopPropagation();e.preventDefault()};
+ if(x('.hic.bdset-btn')){stop();openSet();return}
+ if(b=x('[data-bdm]')){stop();try{if(b.dataset.bdm)localStorage.setItem(KM,'book');else localStorage.removeItem(KM)}catch(_){}close();bag(iB());return}
+ const p=x('.bdset');if(p&&(x('[data-bdx]')||!x('.bdset-c'))){stop();close();return}
+ if(x('[data-bkx]')){e.stopPropagation();bag(iB());return}
+ if(b=x('[data-bk]')){e.stopPropagation();if(b.closest('.bkf-idx'))ret=scrollY;show(+b.dataset.bk);return}
+ if(b=x('[data-bkh]')){e.stopPropagation();jump=+b.dataset.bkh;show(D.b[jump][0]);return}
+ if(b=x('[data-bkt]')){e.stopPropagation();show(cur,b.dataset.bkt);return}
+ if(b=x('[data-bkto]')){e.stopPropagation();$('.bkf .bk-toc').open=false;document.getElementById('bk'+b.dataset.bkto).scrollIntoView({block:'start'})}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')close();const a=document.activeElement;if((e.key==='Enter'||e.key===' ')&&a&&a.classList&&a.classList.contains('bdset-btn')){e.preventDefault();openSet()}});
+new MutationObserver(scan).observe(app,{childList:true});scan();
+})();

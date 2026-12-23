@@ -168,6 +168,10 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/150-mudgha-motion.css` | 1 | b13 «المُضغة»: thin light strands with a slow passing glint; still with reduced motion |
 | `js/feat/151-mudgha-motion.js` | 1 | b13 «المُضغة»: thin light strands with a slow passing glint; still with reduced motion |
 | `js/data/152-mudgha-tashkeel.js` | 7 | b13 vowel marks: full on verses and hadiths only, 1-2 marks on easily misread words, none elsewhere (shadda kept) |
+| `css/153-bd-book.css` | 6 | b17 «بين الدفّتين»: gear on the bag icon, reading mode «بطاقات»/«الكتاب كاملًا» (hqBdMode); full book from books/bayna-daffatayn.enc, loaded on demand; progress hqBdBook |
+| `js/feat/154-bd-book.js` | 12 | b17 «بين الدفّتين»: gear on the bag icon, reading mode «بطاقات»/«الكتاب كاملًا» (hqBdMode); full book from books/bayna-daffatayn.enc, loaded on demand; progress hqBdBook |
+| `css/155-rihlat-pass.css` | 0 | «رحلات» behind a password until reviewed (PASS_ON); hqRihKey2; also decrypts books/*.enc |
+| `js/feat/156-rihlat-pass.js` | 3 | «رحلات» behind a password until reviewed (PASS_ON); hqRihKey2; also decrypts books/*.enc |
 
 ## Bags (files that mention each bag id)
 
@@ -188,13 +192,13 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - **b14**: `026-state.js`, `038-b14-illa-ma-saa.js`, `039-levels-cards.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `147-saa-map.js`, `152-tashkeel.js`
 - **b15**: `011-suwar.js`, `026-state.js`, `044-fixes-1.js`, `062-rewards.js`, `071-hqnav.js`, `074-sura-merge.js`, `119-hifz-b7.js`, `133-learn-fresh.js`
 - **b16**: `026-state.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`
-- **b17**: `026-state.js`, `033-b17-bayna-daffatayn.js`, `044-fixes-1.js`, `062-rewards.js`, `095-rihlat-hub.js`, `133-learn-fresh.js`
+- **b17**: `026-state.js`, `033-b17-bayna-daffatayn.js`, `044-fixes-1.js`, `062-rewards.js`, `095-rihlat-hub.js`, `133-learn-fresh.js`, `154-bd-book.js`, `156-rihlat-pass.js`
 
 ## Global functions that later files wrap or replace (defined in → changed in)
 
 Other functions: grep `function NAME` in js/core.
 
-- `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`, `132-b1-design.js`, `141-b2-looks.js`, `143-last-wow.js`, `147-saa-map.js`, `149-worlds.js`
+- `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`, `132-b1-design.js`, `141-b2-looks.js`, `143-last-wow.js`, `147-saa-map.js`, `149-worlds.js`, `156-rihlat-pass.js`
 - `duaHTML`: `039-levels-cards.js` → `104-dua-tash.js`, `112-du-lav.js`, `129-du-yad.js`
 - `end`: `042-flow.js` → `062-rewards.js`, `107-zk-theme.js`, `116-du-flow.js`, `147-saa-map.js`
 - `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `138-b1-read.js`, `140-zk-align.js`
@@ -207,7 +211,7 @@ Other functions: grep `function NAME` in js/core.
 - `pzlShell`: `034-puzzles.js` → `149-worlds.js`
 - `road`: `040-road-sunan-about.js` → `062-rewards.js`
 - `roadAt`: `040-road-sunan-about.js` → `062-rewards.js`
-- `run`: `042-flow.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`, `118-sura-read.js`, `132-b1-design.js`, `141-b2-looks.js`, `143-last-wow.js`, `147-saa-map.js`, `149-worlds.js`, `151-mudgha-motion.js`
+- `run`: `042-flow.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`, `118-sura-read.js`, `132-b1-design.js`, `141-b2-looks.js`, `143-last-wow.js`, `147-saa-map.js`, `149-worlds.js`, `151-mudgha-motion.js`, `156-rihlat-pass.js`
 - `slideHTML`: `030-cards.js` → `107-zk-theme.js`
 - `sunList`: `040-road-sunan-about.js` → `105-sl-tash.js`
 - `taleHTML`: `039-levels-cards.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `114-b8-garden.js`
