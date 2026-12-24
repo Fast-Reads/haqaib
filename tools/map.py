@@ -49,7 +49,7 @@ DESC = {
  'long-read':'long texts in Naskh','dua-tash':'b5 duas vowelled + word meanings','sl-tash':'«سننُ يومك» vowelled + meanings','zk-theme':'طمأنينة card design (ورد اليوم, Ruqaa title…)',
  'zk-split':'طمأنينة: الإخلاص والمعوّذتان each on its own card','zk-basmala':'طمأنينة: basmala on its own line','du-lav':'b5 «فإنّي قريب» design, colour per title d1–d6',
  'b8-garden':'b8 design «ربيع», colour per title','du-flow':'b5: smooth move to the next title (bridge slide) + no «رجوع إلى الحقيبة» on end card',
- 'sura-bag-font':'b15 «السور» bag page (surah list, read/hifz rows) in Noto Naskh',
+ 'sura-bag-font':'b15 «السور» bag page (surah list, read/hifz rows): titles in Amiri like طمأنينة rows',
  'suwar-madina':'b15 «السُّوَر» verses (reading pages + hifz) in the Madinah mushaf font DigitalKhatt (fonts/)',
  'sura-read':'b15 «السور» reading pages: calm page, verse number glued to its last word, closer lines, readable sub-title',
  'hifz-b7':'b15 «السور» opens from a last row inside طمأنينة (b7); its back goes to طمأنينة',
