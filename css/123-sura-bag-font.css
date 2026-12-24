@@ -1,11 +1,9 @@
 /*SURA-BAG-FONT*/
-/* صفحة حقيبة «السور» (قائمة السور وخانتا «اقرأها» و«احفظها»): العناوين بخطّ «أميري» مثل سطر «أذكار الصباح» في طمأنينة، والسطور الصغيرة بالنسخ */
-#app>section:has(.hfsu) :is(h2.bn,.hfsn,.ti h3){font-family:"Amiri",serif!important;letter-spacing:0}
-#app>section:has(.hfsu) h2.bn{font-size:36px!important;font-weight:700!important}
-#app>section:has(.hfsu) .hfsn{font-size:32px!important;font-weight:700!important;line-height:1.4}
-#app>section:has(.hfsu) .ti h3{font-size:20px!important;font-weight:700!important;line-height:1.4}
-#app>section:has(.hfsu) .ti .n{font-family:"Noto Naskh Arabic",sans-serif!important;font-size:19px!important;font-weight:700!important}
-/* السطور الصغيرة: أكبر قليلًا وأوضح */
-#app>section:has(.hfsu) :is(.ti p,.hfsm,p.sub){font-family:"Noto Naskh Arabic",sans-serif!important;font-weight:500!important}
-#app>section:has(.hfsu) .ti p{font-size:13.5px!important;line-height:1.6}
-#app>section:has(.hfsu) .hfsm{font-size:13px!important}
+/* صفحة حقيبة «السور»: اختيار واحد فوق (قراءة / حفظ)، وتحته سطر لكلّ سورة. العناوين بخطّ «أميري» مثل سطر «أذكار الصباح» في طمأنينة */
+#app>section.srl :is(h2.bn,.ti h3){font-family:"Amiri",serif!important;letter-spacing:0}
+#app>section.srl .ti{text-align:start}
+#app>section.srl .ti p{font-size:13.5px!important;line-height:1.6}
+.srseg{display:flex;gap:6px;margin:6px 0 10px;padding:5px;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:0 4px 0 rgba(54,66,78,.05)}
+.srseg button{flex:1;min-height:46px;border:0;border-radius:999px;background:none;font:700 17px "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),.8);-webkit-tap-highlight-color:transparent}
+.srseg button.on{background:#bf4724;color:#fff}
+#app>section.srl p.sub{margin:0 0 16px}
