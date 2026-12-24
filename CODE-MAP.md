@@ -60,7 +60,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/core/042-flow.js` | 11 | ENGINE: run() builds a title's feed, daily feed, enter/advance/answer, end() card |
 | `js/core/043-events.js` | 5 | ENGINE: the main click handler (data-* buttons) |
 | `js/data/044-fixes-1.js` | 16 | DATA patches: XBAGS merge, b1 g9, b14 najjar, colours, de-dup, b11 tajweed extra, disputed adhkar filter |
-| `js/data/045-b7-nawm-ruqya.js` | 26 | DATA b7 «طمأنينة»: أذكار النوم h2 + الرقية h3 |
+| `js/data/045-b7-nawm-ruqya.js` | 28 | DATA b7 «طمأنينة»: أذكار النوم h2 + الرقية h3 |
 | `js/data/046-fixes-2.js` | 4 | DATA patches: b11 تلاوة حيّة, b2 renamed «حقيبةٌ ثقيلة» |
 | `js/core/047-prizes-2.js` | 7 | ENGINE: prizes() page, pzOpts, prize, pzReveal (current versions) |
 | `js/core/048-boot.js` | 0 | ENGINE: start (daily feed or home) + new-day check. HQ_DAILY_OFF=true hides «زاد اليوم» (set false to bring it back) |
@@ -140,7 +140,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/119-hifz-b7.js` | 1 | b15 «السور» opens from a last row inside طمأنينة (b7); its back goes to طمأنينة |
 | `css/124-zk-order.css` | 4 | أذكار الصباح والمساء: user order from «إعدادات الأذكار» (drag/arrows, reset), saved hqZkOrd_h0/h1, applied in zkPrep |
 | `js/feat/125-zk-order.js` | 11 | أذكار الصباح والمساء: user order from «إعدادات الأذكار» (drag/arrows, reset), saved hqZkOrd_h0/h1, applied in zkPrep |
-| `css/123-sura-bag-font.css` | 0 | b15 «السور» bag page (one read/hifz switch, one row per surah): titles in Amiri like طمأنينة rows |
+| `css/123-sura-bag-font.css` | 1 | b15 «السور» bag page (one read/hifz switch, one row per surah): titles in real Amiri (HQ Amiri) |
 | `css/126-zk-calm.css` | 6 | طمأنينة: «تصميم البطاقات» ملوّن/هادئ (white book-like page) in «إعدادات الأذكار», hqZkSkin, html[data-zs=calm] |
 | `js/feat/127-zk-calm.js` | 1 | طمأنينة: «تصميم البطاقات» ملوّن/هادئ (white book-like page) in «إعدادات الأذكار», hqZkSkin, html[data-zs=calm] |
 | `css/128-du-yad.css` | 3 | b5 «فإنّي قريب»: titles d7–d21 from the book «من يدعوني؟» (no duplicates), colours reuse d1–d6 |

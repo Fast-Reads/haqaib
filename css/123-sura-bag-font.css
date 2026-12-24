@@ -1,9 +1,11 @@
 /*SURA-BAG-FONT*/
-/* صفحة حقيبة «السور»: اختيار واحد فوق (قراءة / حفظ)، وتحته سطر لكلّ سورة. العناوين بخطّ «أميري» مثل سطر «أذكار الصباح» في طمأنينة */
-#app>section.srl :is(h2.bn,.ti h3){font-family:"Amiri",serif!important;letter-spacing:0}
+/* صفحة حقيبة «السور»: اختيار واحد فوق (قراءة / حفظ)، وتحته سطر لكلّ سورة. العناوين بخطّ «أميري» الحقيقيّ («HQ Amiri»؛ أمّا اسم «Amiri» فيستبدله 079-zahi-font.js بخطّ آخر) */
+#app>section.srl :is(h2.bn,.ti h3){font-family:"HQ Amiri","Noto Naskh Arabic",serif!important;letter-spacing:0}
 #app>section.srl .ti{text-align:start}
 #app>section.srl .ti p{font-size:13.5px!important;line-height:1.6}
 .srseg{display:flex;gap:6px;margin:6px 0 10px;padding:5px;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:0 4px 0 rgba(54,66,78,.05)}
 .srseg button{flex:1;min-height:46px;border:0;border-radius:999px;background:none;font:700 17px "Noto Naskh Arabic",sans-serif;color:rgba(var(--k-inkr),.8);-webkit-tap-highlight-color:transparent}
 .srseg button.on{background:#bf4724;color:#fff}
 #app>section.srl p.sub{margin:0 0 16px}
+#app>section.srl h2.bn{font-size:38px!important;font-weight:700!important;line-height:1.4!important}
+#app>section.srl .ti h3{font-size:21px!important;font-weight:700!important;line-height:1.45!important}

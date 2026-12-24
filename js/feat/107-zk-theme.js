@@ -1,10 +1,11 @@
 /*ZK-THEME*/(function(){
 /* تصميم أذكار الصباح والمساء والنوم: ورد اليوم، عنوان بخطّ الرقعة، بطاقة بعلامة اقتباس، شارتا العدد والمصدر */
-const TH={h0:'m',h1:'e',h2:'n',h3:'r'};
+const TH={h0:'m',h1:'e',h2:'n',h3:'r',h4:'r'};
 const ICON={m:'<svg viewBox="0 0 24 24" fill="none" stroke="#ee8a55" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#ee8a55"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>',
 e:'<svg viewBox="0 0 24 24"><path d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2z" fill="#e9c46a"/></svg>',
 n:'<svg viewBox="0 0 24 24"><path d="M14.5 3.5A8.5 8.5 0 1 0 20.5 15 6.8 6.8 0 0 1 14.5 3.5z" fill="#e9c46a"/><path d="M19 3.6l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" fill="#c9b6ff"/></svg>'};
 ICON.r='<svg viewBox="0 0 24 24"><path d="M12 3.2c3.4 3.6 5.6 6.8 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.8 2.2-6 5.6-9.6z" fill="#3f9c88"/><path d="M9.6 13.4a2.6 2.6 0 0 0 2.4 2.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+ICON.s='<svg viewBox="0 0 24 24" fill="none" stroke="#3f9c88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11.5" rx="2.5"/><path d="M9 8V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6V8M8.5 8v11.5M15.5 8v11.5"/></svg>';
 const BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7M9 11h5"/></svg>';
 const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const QUOTE='<svg viewBox="0 0 24 24"><path d="M10 6.5C6.6 7.6 4.5 10.3 4.5 13.9v3.6h5.2v-5.2H7.3c.2-1.9 1.4-3.3 3.3-3.9zm9.5 0c-3.4 1.1-5.5 3.8-5.5 7.4v3.6h5.2v-5.2h-2.4c.2-1.9 1.4-3.3 3.3-3.9z"/></svg>';
@@ -16,7 +17,7 @@ zkHTML=function(c,i){const k=th();if(!k)return _h.apply(this,arguments);
  const L=zkList(G.t),p=L.findIndex(x=>x.c===c),q=!!c.q;
  const src=/﴿/.test(c.s)||ref(c.s)||/^سورة /.test(c.s)?c.s:'رواه '+c.s,ok=c.g==='صحيح'&&!c.ng;
  const lbl=c.rd?`الجولة ${ar(c.rd)} من ${ar(c.rdN)}`:times(c.n);
- return `<div class="ztin"><p class="zt-top">${ICON[k]}<span>وِرد اليوم</span></p>
+ return `<div class="ztin"><p class="zt-top">${G.t.id==='h4'?ICON.s:ICON[k]}<span>${G.t.top||'وِرد اليوم'}</span></p>
  <h2 class="zt-title">${G.t.name}</h2>
  <div class="zt-card"><span class="zt-q">${QUOTE}</span><p class="zt-h">${c.h}</p>
  <div class="zx${q?' zq':''}${c.x.split(/\s+/).length<=7?' ztc':''}">${c.x}</div>
