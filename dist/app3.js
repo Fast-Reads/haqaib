@@ -47,15 +47,20 @@ const fsOf=len=>len<110?27:len<220?24.5:len<360?22:len<520?20:18.5;
 const _bag=bag;
 bag=function(i){const b=BAGS[i];if(!b||!(b.titles||[]).some(hasMus))return _bag(i);
  stop();ROAD=null;
- app.innerHTML=`<section class="scr open pop"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="hic" style="--c:${b.color}"><svg viewBox="0 0 64 64"><use href="#bagL"/></svg></span></div>
- <h2 class="bn">${b.name}</h2><p class="sub">ما في داخل الحقيبة</p>
- ${b.titles.map((t,j)=>{if(!hasMus(t))return `<button class="ti" data-play="${i}.${j}"><span class="n">${ar(j+1)}</span><span><h3>${t.name}</h3></span></button>`;
-  const D=hfData(t),s=sum(D),N=D.ay.length;
-  return `<div class="hfsu"><h3 class="hfsn">سورة ${t.name}</h3><p class="hfsm">${D.meta}</p>
-  <button class="ti hfti" data-play="${i}.${j}"><span class="n">١</span><span><h3>اقرأها صفحةً صفحة</h3><p>${ar(D.t.cards.filter(c=>c.t==='mus').length)} صفحة · مع معاني الكلمات</p></span></button>
-  ${D.ok?`<button class="ti hfti hfon" data-hf="open.${i}.${j}"><span class="n">٢</span><span><h3>احفظها خطوةً خطوة</h3><p>${s.learned?`حفظتَ ${ar(s.ay)} من ${ar(N)} آية${s.due.length?` · <b>${s.due.length===1?'مقطعٌ':s.due.length===2?'مقطعان':ar(s.due.length)+' '+pl(s.due.length)} للمراجعة اليوم</b>`:''}`:'مقاطع صغيرة · وتعود إليك في وقتها'}</p></span></button>`:''}
-  </div>`}).join('')}
+ const m=srMode();
+ app.innerHTML=`<section class="scr open pop srl"><div class="bar"><button class="x" data-home aria-label="رجوع">›</button><span class="hic" style="--c:${b.color}"><svg viewBox="0 0 64 64"><use href="#bagL"/></svg></span></div>
+ <h2 class="bn">${b.name}</h2>
+ <div class="srseg" role="group" aria-label="قراءة أو حفظ">${[['r','قراءة'],['h','حفظ']].map(x=>`<button data-srm="${x[0]}.${i}" class="${m===x[0]?'on':''}" aria-pressed="${m===x[0]}">${x[1]}</button>`).join('')}</div>
+ <p class="sub">${m==='h'?'مقطعًا مقطعًا، ويعود إليك للمراجعة في وقته':'صفحةً صفحة، مع معاني الكلمات'}</p>
+ ${b.titles.map((t,j)=>{const n=`<span class="n">${ar(j+1)}</span>`;if(!hasMus(t))return `<button class="ti" data-play="${i}.${j}">${n}<span><h3>${t.name}</h3></span></button>`;
+  const D=hfData(t),s=sum(D),N=D.ay.length,k=D.parts.length,g=D.t.cards.filter(c=>c.t==='mus').length,h=m==='h'&&D.ok;
+  const sub=h?(s.learned?`حفظتَ ${ar(s.ay)} من ${ar(N)} آية${s.due.length?` · <b>${s.due.length===1?'مقطعٌ':s.due.length===2?'مقطعان':ar(s.due.length)+' '+pl(s.due.length)} للمراجعة اليوم</b>`:''}`:`${ar(N)} آية · ${k>2?ar(k)+' ':''}${pl(k)}`):`${D.meta} · ${ar(g)} ${g<=10?'صفحات':'صفحة'}`;
+  return `<button class="ti" ${h?`data-hf="open.${i}.${j}"`:`data-play="${i}.${j}"`}>${n}<span><h3>سورة ${t.name}</h3><p>${sub}</p></span></button>`}).join('')}
  </section>`};
+/* «قراءة» أو «حفظ»: اختيار واحد فوق القائمة لكلّ السور، ويُحفظ */
+function srMode(){try{return localStorage.getItem('hqSurM')==='h'?'h':'r'}catch(e){return 'r'}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-srm]');if(!t)return;const v=t.dataset.srm.split('.');try{localStorage.setItem('hqSurM',v[0])}catch(x){}
+ const y=window.scrollY;bag(+v[1]);const sec=document.querySelector('#app>.srl');if(sec)sec.classList.remove('pop');window.scrollTo(0,y);const f=document.querySelector(`[data-srm="${t.dataset.srm}"]`);if(f)f.focus({preventScroll:true})});
 
 /* ---------- زرّ في الصفحة الرئيسة بعد أن يبدأ الحفظ ---------- */
 function homeBtn(){const h=document.querySelector('.home');if(!S.showHf||!h||h.querySelector('.hfhb'))return;
