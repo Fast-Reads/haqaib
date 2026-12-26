@@ -150,7 +150,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/132-b1-design.js` | 2 | b1 «كأنّك معه ﷺ» design «نعناع» (header box + footer on every card), colour per title hub/g1–g9 |
 | `js/feat/133-learn-fresh.js` | 4 | «ماذا في الحقائب؟» in home order with grouped bags and their doors, updated texts, hides زاد اليوم when off |
 | `css/134-learn-fresh.css` | 0 | styles for grouped rows in «ماذا في الحقائب؟» |
-| `css/133-b1-looks.css` | 6 | b1 «كأنّك معه ﷺ» look «فسيفساء» (Tpl-15): diamond rows, coloured title box per title, white cards with navy border; sits on 131 b1-design |
+| `css/133-b1-looks.css` | 8 | b1 «كأنّك معه ﷺ» look «فسيفساء» (Tpl-15): diamond rows, coloured title box per title, white cards with navy border; sits on 131 b1-design |
 | `js/feat/134-b1-looks.js` | 0 | b1 «كأنّك معه ﷺ» look «فسيفساء» (Tpl-15): diamond rows, coloured title box per title, white cards with navy border; sits on 131 b1-design |
 | `css/137-b1-read.css` | 1 | b1 «كأنّك معه ﷺ» reading font like «بين الدفّتين» (Noto Naskh / Scheherazade), no text shrinking |
 | `js/feat/138-b1-read.js` | 0 | b1 «كأنّك معه ﷺ» reading font like «بين الدفّتين» (Noto Naskh / Scheherazade), no text shrinking |
@@ -220,6 +220,7 @@ Other functions: grep `function NAME` in js/core.
 - `roadAt`: `040-road-sunan-about.js` → `062-rewards.js`
 - `run`: `042-flow.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `099-zk-dir.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `116-du-flow.js`, `118-sura-read.js`, `132-b1-design.js`, `141-b2-looks.js`, `147-saa-map.js`, `149-worlds.js`, `151-mudgha-motion.js`, `156-rihlat-pass.js`
 - `slideHTML`: `030-cards.js` → `107-zk-theme.js`
+- `stFit`: — → `132-b1-design.js`
 - `sunList`: `040-road-sunan-about.js` → `105-sl-tash.js`
 - `taleHTML`: `039-levels-cards.js` → `095-rihlat-hub.js`, `095-rihlat-hub.js`, `114-b8-garden.js`
 - `trip`: `026-state.js` → `060-keepsakes.js`, `062-rewards.js`

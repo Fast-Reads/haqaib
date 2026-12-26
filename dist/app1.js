@@ -798,24 +798,19 @@ const DL={async save({filename,data}){const f=new File([data],filename,{type:'im
  const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove()}};const DLp=Promise.resolve(DL);
 const STAR=new Path2D('M44.0 41.0A11 15.5 0 0 1 44.0 10.0A11 15.5 0 0 1 44.0 41.0ZM46.9 43.1A11 15.5 72 0 1 76.3 33.5A11 15.5 72 0 1 46.9 43.1ZM45.8 46.4A11 15.5 144 0 1 64.0 71.5A11 15.5 144 0 1 45.8 46.4ZM42.2 46.4A11 15.5 216 0 1 24.0 71.5A11 15.5 216 0 1 42.2 46.4ZM41.1 43.1A11 15.5 288 0 1 11.7 33.5A11 15.5 288 0 1 41.1 43.1ZM51 44A7 7 0 1 1 37 44A7 7 0 1 1 51 44Z');
 async function drawCard(name){
- try{await Promise.all([document.fonts.load('700 120px Amiri'),document.fonts.load('400 40px Amiri'),document.fonts.load('500 30px "Noto Naskh Arabic"')])}catch(e){}
- const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
- let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2c1622');g.addColorStop(1,'#10070c');x.fillStyle=g;x.fillRect(0,0,W,H);
- g=x.createRadialGradient(W/2,0,0,W/2,0,900);g.addColorStop(0,'rgba(233,196,106,.32)');g.addColorStop(1,'rgba(233,196,106,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
- x.save();x.strokeStyle='rgba(233,196,106,.08)';x.lineWidth=1.2;
- for(let yy=0;yy<H;yy+=132)for(let xx=0;xx<W;xx+=132){x.save();x.translate(xx,yy);x.scale(1.5,1.5);x.stroke(STAR);x.restore()}x.restore();
- x.strokeStyle='rgba(233,196,106,.55)';x.lineWidth=3;x.beginPath();x.roundRect(40,40,W-80,H-80,36);x.stroke();
- x.strokeStyle='rgba(233,196,106,.22)';x.lineWidth=1.5;x.beginPath();x.roundRect(58,58,W-116,H-116,26);x.stroke();
- x.direction='rtl';x.textAlign='center';x.textBaseline='middle';const cx=W/2;
- const line=(y,w)=>{const lg=x.createLinearGradient(cx-w,0,cx+w,0);lg.addColorStop(0,'rgba(233,196,106,0)');lg.addColorStop(.5,'rgba(233,196,106,.85)');lg.addColorStop(1,'rgba(233,196,106,0)');x.fillStyle=lg;x.fillRect(cx-w,y,w*2,2)};
- line(250,150);
- if(name){x.fillStyle='rgba(251,246,234,.9)';x.font='700 68px Amiri';x.fillText('يا '+name+'،',cx,380)}
- x.fillStyle='#e9c46a';x.font='700 150px Amiri';x.fillText('إنّي أحبّك',cx,name?560:500);x.fillText('في الله',cx,name?740:690);
- line(name?880:850,110);
- x.fillStyle='rgba(251,246,234,.88)';x.font='400 44px Amiri';
- const hy=name?975:945;x.fillText('«إذا أحبّ الرجلُ أخاه',cx,hy);x.fillText('فليُخبره أنّه يحبّه»',cx,hy+68);
- x.fillStyle='rgba(251,246,234,.55)';x.font='500 30px "Noto Naskh Arabic"';x.fillText('رواه أبو داود والترمذي',cx,hy+150);
- x.fillStyle='rgba(233,196,106,.6)';x.font='700 34px Amiri';x.fillText('حقائب المسافر',cx,H-120);
+ try{await Promise.all([document.fonts.load('700 120px "HQ Amiri"','أ'),document.fonts.load('400 40px "HQ Amiri"','أ'),document.fonts.load('500 30px "Noto Naskh Arabic"','أ')])}catch(e){}
+ /* بشكل «فسيفساء» مثل حقيبتها (css/133-b1-looks.css): أرضيّة كريميّة، صفّا مثلّثات، ومربّع برتقاليّ */
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),N='#1E3A5F',AM='"HQ Amiri",Amiri,serif';
+ x.fillStyle='#FFFDF7';x.fillRect(0,0,W,H);
+ const C=[N,'#E26D3D','#2F9C8F','#F2C14E'];for(let i=0;i<12;i++){const l=i*90;x.fillStyle=C[i%4];x.beginPath();x.moveTo(l,0);x.lineTo(l+45,45);x.lineTo(l+90,0);x.fill();x.fillStyle=C[(i+3)%4];x.beginPath();x.moveTo(l,H);x.lineTo(l+45,H-45);x.lineTo(l+90,H);x.fill()}
+ x.direction='rtl';x.textAlign='center';x.textBaseline='middle';const cx=W/2,y0=name?300:200;
+ if(name){x.fillStyle=N;let f=76;do{x.font='700 '+f+'px '+AM}while(x.measureText('يا '+name+'،').width>W-160&&(f-=4)>30);x.fillText('يا '+name+'،',cx,190)}
+ x.fillStyle=N;x.beginPath();x.roundRect(100,y0+14,W-186,500,44);x.fill();
+ x.fillStyle='#E26D3D';x.strokeStyle=N;x.lineWidth=7;x.beginPath();x.roundRect(90,y0,W-186,500,44);x.fill();x.stroke();
+ x.fillStyle=N;x.font='700 158px '+AM;x.fillText('إنّي أحبّك',cx-3,y0+185);x.fillText('في الله',cx-3,y0+365);
+ const hy=y0+610;x.font='700 54px '+AM;x.fillText('«إذا أحبّ الرجلُ أخاه',cx,hy);x.fillText('فليُخبره أنّه يحبّه»',cx,hy+88);
+ x.fillStyle='#3E5A7F';x.font='500 32px "Noto Naskh Arabic"';x.fillText('رواه أبو داود والترمذي',cx,hy+180);
+ x.fillStyle='#B4481F';x.font='700 38px '+AM;x.fillText('حقائب المسافر',cx,H-110);
  return await new Promise(r=>cv.toBlob(r,'image/png'));
 }
 const lvURL={};let lvT;

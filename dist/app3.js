@@ -285,7 +285,7 @@ const css=`.sty{position:fixed;inset:0;z-index:60;display:flex;flex-direction:co
 .stn::before,.stn::after{content:"";width:28px;height:1px;background:var(--k-e2d8c4)}
 .stc{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;position:relative;scrollbar-width:none;padding:6px 2px}
 .stc::-webkit-scrollbar{display:none}
-.stin{margin:auto 0;display:flex;flex-direction:column;gap:14px;padding:10px 0}
+.stin:not(.in){margin:auto 0;display:flex;flex-direction:column;gap:14px;padding:10px 0}
 .stin.fw{animation:stfw .45s cubic-bezier(.2,.8,.3,1) both}.stin.bk{animation:stbk .45s cubic-bezier(.2,.8,.3,1) both}
 @keyframes stfw{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes stbk{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:none}}
