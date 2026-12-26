@@ -41,3 +41,17 @@ html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mi{background:#
 html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mcol.r .mi{background:color-mix(in srgb,var(--m-box) 18%,#fff)!important}
 html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mi.sel{background:var(--m-box)!important}
 html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mi.ok,html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .mi.done{background:#dff2ea!important;color:#1f5a36!important}
+
+/* بعد الجواب ونهاية القصّة: مربّع أبيض بإطار كحليّ وظلّ بلون الباب، مثل باقي البطاقات */
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) :is(.rev,.ste){background:#fff!important;border:2px solid #1E3A5F!important;border-radius:16px!important;box-shadow:4px 4px 0 var(--m-box)!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) :is(.rev,.ste) p{font-family:"Noto Naskh Arabic",serif!important;font-weight:600!important;font-size:18px!important;line-height:1.85!important;color:#1E3A5F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) :is(.rev,.ste) small{color:#3E5A7F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .ste b{background:#1E3A5F!important;color:#FFFDF7!important;border:0!important;font:700 13px/1.5 'HQ Tajawal','Tajawal',sans-serif!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .stx.fin{flex:0 0 auto!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important;padding-bottom:0!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .stf{margin:auto 0 0!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .stf span{color:#3E5A7F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl:not([data-i="end"]) .stf .ghost{background:#fff!important;color:#1E3A5F!important;border:2px solid #1E3A5F!important;box-shadow:3px 3px 0 #1E3A5F!important;border-radius:999px!important;font:700 15px 'HQ Tajawal','Tajawal',sans-serif!important}
+/* بطاقة «إنّي أحبّك في الله» */
+html[data-bk=b1][data-b1v=mosaic] #feed .sl .lvn{background:#fff!important;border:2px solid #1E3A5F!important;color:#1E3A5F!important}
+html[data-bk=b1][data-b1v=mosaic] #feed .sl .lvimg img{background:#FFFDF7!important;border:2px solid #1E3A5F!important;box-shadow:4px 4px 0 var(--m-box)!important}
+@media (max-height:720px){html[data-bk=b1][data-b1v=mosaic] #feed .sl .lvimg img{height:min(40dvh,420px)!important}}

@@ -14,6 +14,8 @@ const _r=run;
 run=function(t,o){const b=o&&o.bi!=null&&BAGS[o.bi],d=document.documentElement;
  if(b&&b.id==='b1'&&t&&IDS.test(t.id||'')){d.dataset.bk='b1';d.dataset.b1=t.id}else if(d.dataset.bk==='b1'){delete d.dataset.bk;delete d.dataset.b1}
  const r=_r.apply(this,arguments);if(on()){deco();setTimeout(()=>{deco();try{fitAll()}catch(e){}},30)}return r};
+/* القصّة تُعيد رسم بطاقتها بعد كلّ اختيار، فيضيع مربّع العنوان والهوامش: نرجّعهما (ولا تصغير هنا، فالبطاقة تنزل) */
+const _sf=stFit;stFit=function(sl){if(!on())return _sf.apply(this,arguments);const inn=sl&&sl.querySelector('.in');if(inn)inn.style.padding='';deco()};
 const _b=bag;bag=function(){const d=document.documentElement;if(d.dataset.bk==='b1'){delete d.dataset.bk;delete d.dataset.b1}return _b.apply(this,arguments)};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-b1nx]');if(!b)return;e.stopPropagation();const f=document.getElementById('feed');if(f)f.scrollBy({top:f.clientHeight,behavior:'smooth'})},true);
 })();
