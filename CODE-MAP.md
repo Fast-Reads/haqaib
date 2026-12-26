@@ -178,6 +178,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/160-masbaha.js` | 9 | prayer beads inside «طمأنينة»: tap moves one bead, count above, chosen target, saved in S.msb |
 | `css/161-b12-read.css` | 3 | b12 «نحن نقصُّ عليك» reading font like «بين الدفّتين», bigger text (tale 22, ayah 26, question 27, sum 20), no shrink; Yusuf story text bigger |
 | `js/feat/162-b12-read.js` | 0 | b12 «نحن نقصُّ عليك» reading font like «بين الدفّتين», bigger text (tale 22, ayah 26, question 27, sum 20), no shrink; Yusuf story text bigger |
+| `css/163-qibla.css` | 3 | styles of the qibla button and compass page |
+| `js/feat/164-qibla.js` | 12 | qibla compass page, opened from the prayer times page (data-qbl); true-north fix with WMM2025; location saved in hqQbl |
 
 ## Bags (files that mention each bag id)
 

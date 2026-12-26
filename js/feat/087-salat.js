@@ -86,6 +86,7 @@ function page(msg){const p=place(),now=new Date(),dt=new Date(now);dt.setDate(dt
  ${sp?`<div class="s2c"><div class="s2t">${dial()}<div class="s2n"><small>${pn(sp.b.k,sp.b.t)} بعد</small><b class="s2cd">${hms(sp.b.t-now)}</b><small>الساعة الآن <span class="s2now">${clk(now)}</span></small></div></div>
  <div class="s2pg"><span>${pn(sp.a.k,sp.a.t)} ${hm(sp.a.t)}</span><i><u></u></i><span>${pn(sp.b.k,sp.b.t)} ${hm(sp.b.t)}</span></div>
  <p class="s2iq">إقامة ${pn(sp.b.k,sp.b.t)} بعد الأذان بـ${E(IQ[sp.b.k])} دقيقة: <b>${hm(iq)}</b></p></div>`:''}
+ <button class="qbtn" data-qbl><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></i><span>اتجاه القبلة</span>${CHV('M15 6l-6 6 6 6')}</button>
  <div class="s2d"><button data-sld="-1" aria-label="اليوم السابق">${CHV('M9 6l6 6-6 6')}</button><b>${dl}</b><button data-sld="1" aria-label="اليوم التالي">${CHV('M15 6l-6 6 6 6')}</button></div>
  <ul class="s2l">${rows}</ul>
  <div class="s2f"><span><i>${SVS.moon}</i>منتصف الليل<b>${hm(ng.mid)}</b></span><span><i>${SVS.moon}</i>الثلث الأخير<b>${hm(ng.third)}</b></span></div>
@@ -115,5 +116,5 @@ const H=home;home=function(){const r=H.apply(this,arguments);paint();return r};w
 setInterval(()=>{if(document.hidden)return;if(document.querySelector('#app .home'))paint();else{const s=document.querySelector('#app .slp');if(s&&!s.classList.contains('sl2')&&!s.querySelector('[data-slgps]').textContent.includes('…')&&!s.querySelector('.slmg'))page()}},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.querySelector('#app .home'))paint()});
 paint();
-window.hqSalat={day,place,night};
+window.hqSalat={day,place,night,me,open:()=>page(),city:()=>{const c=CITIES[place().i];return{n:c[1],lat:c[2],lng:c[3]}}};
 })();

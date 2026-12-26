@@ -5,6 +5,7 @@ Descriptions live in DESC below; a new file without a description gets '?' — a
 import re, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESC = {
+ 'qibla':'qibla compass page, opened from the prayer times page (data-qbl); true-north fix with WMM2025; location saved in hqQbl','qibla-css':'styles of the qibla button and compass page',
  'masbaha':'prayer beads inside «طمأنينة»: tap moves one bead, count above, chosen target, saved in S.msb','masbaha-css':'styles of the prayer beads page',
  'learn-fresh':'«ماذا في الحقائب؟» in home order with grouped bags and their doors, updated texts, hides زاد اليوم when off','learn-fresh-css':'styles for grouped rows in «ماذا في الحقائب؟»',
  'tokens':'colour tokens (--k-*) used everywhere','theme-engine':'app colours chosen by the user (palettes, derived colours); runs first',

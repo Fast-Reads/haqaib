@@ -1962,3 +1962,36 @@ html[data-wd=b12] #feed .sl *{font-style:normal!important}
 @media (max-height:720px){.sty .stp{font-size:19.5px!important}.sty .sth{font-size:28px!important}}
 html[data-wd=b12] #feed .sl :is(.opts,.oo,.stc,.mtc,.ord,.bld) :is(.op,.oc,.mi,.sb),html[data-wd=b12] #feed .sl button.op{font-size:19px!important;font-weight:600!important;font-family:"Noto Naskh Arabic",serif!important}
 
+/* ==== css/163-qibla.css ==== */
+/*QIBLA*/
+/* «اتجاه القبلة»: زرّ في صفحة المواقيت، وصفحة البوصلة */
+.sl2 .qbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin:0 0 14px;padding:9px 16px;border-radius:16px;border:1px solid rgba(var(--k-inkr),.08);background:var(--k-fbf7ee);color:var(--k-2a241c);font:700 19px/1.4 "Amiri",serif;text-align:start;cursor:pointer}
+.sl2 .qbtn i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--k-8b5e3c);color:#fff}
+.sl2 .qbtn i svg{width:24px;height:24px}
+.sl2 .qbtn span{flex:1}
+.qbl{--qa:var(--k-8b5e3c);--qf:var(--k-fbf7ee);--qi:var(--k-2a241c);--qm:var(--k-7a6a55);text-align:center;color:var(--qi)}
+.qbl :is(p,button,span,h2){font-family:'HQ Num',"Noto Naskh Arabic",serif}
+.qbl .qh{margin:-6px 0 2px;font:700 27px/1.4 "Noto Naskh Arabic",serif;color:var(--qi)}
+.qbl .qst{margin:0 0 6px;min-height:1.5em;font-size:23px;font-weight:700;line-height:1.5;color:var(--qa)}
+.qbl .qdial{display:block;width:min(100%,340px,52vh);margin:0 auto;overflow:visible}
+.qbl .qface{fill:var(--qf);stroke:var(--qa);stroke-width:3;transition:stroke .25s,fill .25s}
+.qbl .qt{stroke:var(--qm);stroke-width:1.4;opacity:.55}.qbl .qb{stroke:var(--qi);stroke-width:2.6}
+.qbl text{font:700 22px "Noto Naskh Arabic",serif;fill:var(--qm)}.qbl text.qn{fill:#c0392b}
+.qbl .qtop,.qbl .qarm,.qbl .qc{fill:var(--qa);transition:fill .25s}.qbl .qc{fill:var(--qf)}
+.qbl .qkc{fill:var(--qf);stroke:var(--qa);stroke-width:3;transition:stroke .25s}
+.qbl.hit{--qa:#2e7d4f}.qbl.hit .qface{stroke-width:7}
+.qbl .qdeg{margin:10px 0 0;font-size:16px;font-weight:600;line-height:1.7}
+.qbl .qtip{margin:2px 0 0;font-size:15px;line-height:1.7;color:var(--qm)}.qbl .qtip:empty,.qbl .qlm:empty{display:none}
+.qbl .qgo{display:block;width:min(100%,300px);min-height:54px;margin:12px auto 4px;border:0;border-radius:18px;background:var(--qa);color:#fff;font-weight:700;font-size:19px;cursor:pointer}.qbl .qgo[hidden]{display:none}
+.qbl .qloc{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 0;padding:8px 16px;border-radius:16px;background:var(--qf);border:1px solid rgba(var(--k-inkr),.08);font-size:16px;font-weight:600;text-align:start}
+.qbl .qloc button{flex:none;min-height:44px;padding:6px 4px;border:0;background:none;color:var(--qa);font-size:16px;font-weight:700;cursor:pointer}
+.qbl .qlm{margin:8px 0 0;font-size:14.5px;line-height:1.7;color:var(--qm)}
+.qbl .qnote{margin:14px 0 26px;font-size:14.5px;line-height:1.9;color:var(--qm)}
+html[data-hqfl] .sl2 .qbtn{background:#fff;border:0;border-radius:20px;color:var(--fn);box-shadow:0 4px 0 rgba(54,66,78,.07)}html[data-hqfl] .sl2 .qbtn i{background:var(--fo);border-radius:12px 15px 13px 16px;transform:rotate(-4deg)}
+html[data-hqfl] .qbl:not(.hit){--qa:#c9461f}html[data-hqfl] .qbl{--qf:#fff;--qi:var(--fn);--qm:#5d6975}html[data-hqfl] .qbl .qloc{border:0;box-shadow:0 4px 0 rgba(54,66,78,.07)}
+html[data-hqmf] .sl2 .qbtn,html[data-hqmf] .qbl .qloc{background:#fff;border:2px solid var(--mk)}html[data-hqmf] .sl2 .qbtn i{background:var(--mp);color:var(--mk)}
+html[data-hqmf] .qbl{--qf:#fff}html[data-hqmf] .qbl:not(.hit){--qa:var(--mk)}
+html[data-hqst] .sl2 .qbtn,html[data-hqst] .qbl .qloc{background:#3a3b3e;border:1.5px solid #55575b;border-radius:6px;color:#f4f1ea}html[data-hqst] .sl2 .qbtn i{background:#ff7d62;color:#2e2f31;border-radius:6px}
+html[data-hqst] .qbl{--qf:#3a3b3e;--qi:#f4f1ea;--qm:#c9c6be}html[data-hqst] .qbl:not(.hit){--qa:#ff7d62}html[data-hqst] .qbl.hit{--qa:#6fcf97}html[data-hqst] .qbl text.qn{fill:#ff9d88}html[data-hqst] .qbl .qgo{color:#2e2f31}
+@media (prefers-reduced-motion:reduce){.qbl *{transition:none!important}}
+
