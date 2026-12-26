@@ -102,7 +102,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `css/084-read-designs.css` | 3 | reading designs CSS |
 | `css/085-pzh-big.css` | 0 | puzzle header look |
 | `css/086-salat.css` | 12 | prayer times page «مواقيت الصلاة» |
-| `js/feat/087-salat.js` | 49 | prayer times page «مواقيت الصلاة» |
+| `js/feat/087-salat.js` | 45 | prayer times page «مواقيت الصلاة» |
 | `css/088-title-hier.css` | 0 | title sizes on bag pages |
 | `js/feat/089-lib-link.js` | 0 | «مكتبتي» link on home |
 | `css/090-opt-designs.css` | 3 | answer options look (stickers) |
