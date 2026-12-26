@@ -1,0 +1,34 @@
+/* «نحن نقصُّ عليك» (b12): خطّ القراءة متل «بين الدفّتين» وكلامٌ أكبر.
+   الكلام Noto Naskh Arabic 500، العناوين والأسئلة Scheherazade New 700، الآيات Amiri. لا يُصغَّر الخطّ ليتّسع: البطاقة الطويلة تنزل لتحت. */
+html[data-wd=b12] #feed .sl:not([data-i="end"]) .in{overflow-y:auto!important;zoom:1!important}
+html[data-wd=b12] #feed .sl .tale{font-size:22px!important}
+html[data-wd=b12] #feed .sl :is(.tale,.gate) .tlp{font-family:"Noto Naskh Arabic",serif!important;font-weight:500!important;font-size:22px!important;line-height:1.9!important;text-align:center!important}
+html[data-wd=b12] #feed .sl .tale .tlh,html[data-wd=b12] #feed .sl .sumt{font-family:"Scheherazade New","Noto Naskh Arabic",serif!important;font-weight:700!important;font-size:31px!important;line-height:1.35!important}
+html[data-wd=b12] #feed .sl .tale .tlq{font-family:'Amiri',serif!important;font-size:26px!important;line-height:2!important}
+html[data-wd=b12] #feed .sl .tale .tlq small{font-size:14px!important}
+html[data-wd=b12] #feed .sl .tale .tlsm{font-size:16px!important}
+html[data-wd=b12] #feed .sl :is(.gq,.bq,.sq){font-family:"Scheherazade New","Noto Naskh Arabic",serif!important;font-weight:700!important;font-size:27px!important;line-height:1.55!important}
+html[data-wd=b12] #feed .sl .qv{font-size:26px!important}
+html[data-wd=b12] #feed .sl :is(.op,.oc,.mi,.sb){font-family:"Noto Naskh Arabic",serif!important;font-weight:600!important;font-size:19px!important;line-height:1.55!important}
+html[data-wd=b12] #feed .sl .rv,html[data-wd=b12] #feed .sl .rv p{font-family:"Noto Naskh Arabic",serif!important;font-weight:500!important;font-size:19.5px!important;line-height:1.85!important}
+html[data-wd=b12] #feed .sl .sum li{font-family:"Noto Naskh Arabic",serif!important;font-weight:500!important;font-size:20px!important;line-height:1.7!important}
+html[data-wd=b12] #feed .sl .sum small{font-size:15px!important}
+html[data-wd=b12] #feed .sl .kind{font-family:"Scheherazade New","Noto Naskh Arabic",serif!important;font-weight:700!important}
+html[data-wd=b12] #feed .sl *{font-style:normal!important}
+@media (max-height:720px){
+ html[data-wd=b12] #feed .sl :is(.tale,.gate) .tlp{font-size:20px!important}
+ html[data-wd=b12] #feed .sl .tale .tlh,html[data-wd=b12] #feed .sl .sumt{font-size:27px!important}
+ html[data-wd=b12] #feed .sl .tale .tlq{font-size:23px!important}
+ html[data-wd=b12] #feed .sl :is(.gq,.bq,.sq){font-size:24px!important}
+ html[data-wd=b12] #feed .sl .sum li{font-size:18px!important}
+ html[data-wd=b12] #feed .sl .sum small{font-size:13px!important}
+}
+/* قصّة يوسف… مشهدًا مشهدًا (تفتح من صفحة الحقيبة) */
+.sty .stp{font:500 21px/1.9 "Noto Naskh Arabic",serif!important}
+.sty :is(.sth,.stq){font-family:"Scheherazade New","Noto Naskh Arabic",serif!important;font-weight:700!important}
+.sty .sth{font-size:32px!important}
+.sty .stq{font-size:clamp(25px,7vw,29px)!important}
+.sty .stv small,.sty .stk{font-size:14px!important}
+.sty *{font-style:normal!important}
+@media (max-height:720px){.sty .stp{font-size:19.5px!important}.sty .sth{font-size:28px!important}}
+html[data-wd=b12] #feed .sl :is(.opts,.oo,.stc,.mtc,.ord,.bld) :is(.op,.oc,.mi,.sb),html[data-wd=b12] #feed .sl button.op{font-size:19px!important;font-weight:600!important;font-family:"Noto Naskh Arabic",serif!important}
