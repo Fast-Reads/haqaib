@@ -67,7 +67,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/049-hifz.js` | 25 | memorisation mode for b15 surahs |
 | `js/feat/050-story-yusuf.js` | 21 | story «يوسف» player |
 | `js/feat/051-sysback.js` | 1 | phone back button = on-screen back |
-| `js/feat/052-sw-register.js` | 1 | registers sw.js |
+| `js/feat/052-sw-register.js` | 2 | registers sw.js |
 | `js/feat/053-seerah-hijra.js` | 57 | seerah story «الهجرة» (data+player) |
 | `js/feat/054-seerah-madina.js` | 47 | seerah story «المدينة» |
 | `js/feat/055-seerah-badr.js` | 84 | seerah story «بدر» |
@@ -176,6 +176,8 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 | `js/feat/158-rest.js` | 23 | «استراحة المسافر» (b10): five games belt/word/tags/lamp/line; content is collected from all BAGS at play time (POOLS), so new bags join by themselves; locked b17 stays out until opened; replaces pzlHome |
 | `css/159-masbaha.css` | 4 | styles of the prayer beads page |
 | `js/feat/160-masbaha.js` | 9 | prayer beads inside «طمأنينة»: tap moves one bead, count above, chosen target, saved in S.msb |
+| `css/161-b12-read.css` | 3 | b12 «نحن نقصُّ عليك» reading font like «بين الدفّتين», bigger text (tale 22, ayah 26, question 27, sum 20), no shrink; Yusuf story text bigger |
+| `js/feat/162-b12-read.js` | 0 | b12 «نحن نقصُّ عليك» reading font like «بين الدفّتين», bigger text (tale 22, ayah 26, question 27, sum 20), no shrink; Yusuf story text bigger |
 
 ## Bags (files that mention each bag id)
 
@@ -191,7 +193,7 @@ All files are classic scripts sharing one global scope: a later file may wrap a 
 - **b9**: `025-b9-qif-huna.js`, `026-state.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `152-tashkeel.js`, `149-worlds.js`
 - **b10**: `026-state.js`, `032-b10-puzzle.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `149-worlds.js`, `158-rest.js`
 - **b11**: `026-state.js`, `037-b11-rattil.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `046-fixes-2.js`, `071-hqnav.js`, `074-sura-merge.js`, `133-learn-fresh.js`, `152-tashkeel.js`
-- **b12**: `026-state.js`, `035-b12-nahnu-naqus.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `050-story-yusuf.js`, `062-rewards.js`, `074-sura-merge.js`, `133-learn-fresh.js`, `152-tashkeel.js`, `149-worlds.js`, `157-rest-extra.js`
+- **b12**: `026-state.js`, `035-b12-nahnu-naqus.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `042-flow.js`, `044-fixes-1.js`, `050-story-yusuf.js`, `062-rewards.js`, `074-sura-merge.js`, `133-learn-fresh.js`, `152-tashkeel.js`, `149-worlds.js`, `157-rest-extra.js`, `162-b12-read.js`
 - **b13**: `026-state.js`, `036-b13-mudgha.js`, `038-b14-illa-ma-saa.js`, `039-levels-cards.js`, `040-road-sunan-about.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `151-mudgha-motion.js`, `152-mudgha-tashkeel.js`
 - **b14**: `026-state.js`, `038-b14-illa-ma-saa.js`, `039-levels-cards.js`, `044-fixes-1.js`, `096-bag-order.js`, `133-learn-fresh.js`, `147-saa-map.js`, `152-tashkeel.js`
 - **b15**: `011-suwar.js`, `026-state.js`, `044-fixes-1.js`, `062-rewards.js`, `071-hqnav.js`, `074-sura-merge.js`, `119-hifz-b7.js`, `133-learn-fresh.js`
@@ -205,7 +207,7 @@ Other functions: grep `function NAME` in js/core.
 - `bag`: `027-home-bag.js` → `049-hifz.js`, `050-story-yusuf.js`, `053-seerah-hijra.js`, `054-seerah-madina.js`, `055-seerah-badr.js`, `056-seerah-uhud.js`, `057-seerah-ahzab.js`, `058-seerah-hudaybiya.js`, `059-seerah-makka.js`, `062-rewards.js`, `065-stats.js`, `067-seerah-bag.js`, `071-hqnav.js`, `112-du-lav.js`, `114-b8-garden.js`, `132-b1-design.js`, `141-b2-looks.js`, `147-saa-map.js`, `149-worlds.js`, `154-bd-book.js`, `156-rihlat-pass.js`
 - `duaHTML`: `039-levels-cards.js` → `104-dua-tash.js`, `112-du-lav.js`, `129-du-yad.js`
 - `end`: `042-flow.js` → `062-rewards.js`, `107-zk-theme.js`, `116-du-flow.js`, `147-saa-map.js`
-- `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `138-b1-read.js`, `140-zk-align.js`
+- `fitAll`: `042-flow.js` → `099-zk-dir.js`, `101-zk-show.js`, `107-zk-theme.js`, `107-zk-theme.js`, `112-du-lav.js`, `114-b8-garden.js`, `138-b1-read.js`, `140-zk-align.js`, `162-b12-read.js`
 - `home`: `027-home-bag.js` → `049-hifz.js`, `062-rewards.js`, `070-theme-ui.js`, `087-salat.js`, `089-lib-link.js`, `141-b2-looks.js`, `147-saa-map.js`, `149-worlds.js`
 - `learn`: `026-state.js` → `062-rewards.js`, `133-learn-fresh.js`
 - `musHTML`: `039-levels-cards.js` → `118-sura-read.js`
